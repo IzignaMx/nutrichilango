@@ -13,6 +13,7 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.complete).toBe(true);
     expect(result.subtotal).toBeCloseTo(16.63636, 4);
     expect(result.basketCost).toBeCloseTo(112.2);
+    expect(result.lowerOutlay).toBeNull();
     expect(result.rows[2].offer?.id).toBe('walmart-cj-vinegar-1l');
   });
   it('calcula sólo tres ingredientes de bebida de almendra; no cobra agua filtrada sin evidencia', () => {
@@ -33,6 +34,23 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.rows[2].offer?.id).toBe('walmart-murralh-250');
     expect(result.subtotal).toBeCloseTo(55.94666667);
     expect(result.basketCost).toBeCloseTo(378.5);
+    expect(result.lowerOutlay?.basketCost).toBeCloseTo(253.5);
+    expect(result.lowerOutlay?.subtotal).toBeCloseTo(56.84666667);
+    expect(result.lowerOutlay?.rows[2].offer?.id).toBe('walmart-murralh-125');
+    expect(result.lowerOutlay?.rows[1].offer).toBeUndefined();
+    expect(result.lowerOutlay?.purchases.find(purchase => purchase.offer.id === 'walmart-murralh-125')?.packages).toBe(1);
+  });
+  it('cuenta todos los paquetes necesarios antes de elegir el menor desembolso', () => {
+    const ingredient = { name: 'Ingrediente', amount: 200, unit: 'g', pricePerUnit: 0, totalCost: 0, source: '' };
+    const common = { name: 'Ingrediente', unit: 'g' as const, source: 'Tienda', url: 'https://example.com/item', consultedOn: '2026-11-28', availability: 'listed' as const };
+    const small = { ...common, id: 'small', amount: 100, priceMXN: 20 };
+    const big = { ...common, id: 'big', amount: 500, priceMXN: 70 };
+    const matches = [{ recipeId: 'fixture', name: ingredient.name, amount: ingredient.amount, unit: ingredient.unit, offers: [small, big] }];
+    const result = recipeCostEvidence({ id: 'fixture', ingredients: [ingredient] }, matches)!;
+    expect(result.basketCost).toBe(70);
+    expect(result.lowerOutlay?.basketCost).toBe(40);
+    expect(result.lowerOutlay?.purchases).toEqual([{ offer: small, packages: 2 }]);
+    expect(recipeCostEvidence({ id: 'fixture', ingredients: [ingredient, ingredient] }, matches)!.lowerOutlay).toBeNull();
   });
   it('no infiere otra receta, ni transforma unidades ni cantidades alteradas', () => {
     expect(recipeCostEvidence({ ...recipe, id: 'other' })).toBeNull();

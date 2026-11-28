@@ -51,26 +51,49 @@ export const recipeIngredientMatches: readonly IngredientMatch[] = [
   ] },
 ];
 
-export function recipeCostEvidence(recipe: Pick<Recipe, 'id' | 'ingredients'>, matches = recipeIngredientMatches) {
-  const rows = recipe.ingredients.map(ingredient => {
-    const match = matches.find(item => item.recipeId === recipe.id && item.name === ingredient.name && item.amount === ingredient.amount && item.unit === ingredient.unit);
-    const candidates = (match?.offers ?? []).filter(offer => offer.availability === 'listed' &&
-      offer.unit === ingredient.unit && Number.isFinite(offer.priceMXN) && offer.priceMXN > 0 &&
-      Number.isFinite(offer.amount) && offer.amount > 0 && Number.isFinite(ingredient.amount) && ingredient.amount > 0);
-    candidates.sort((a, b) => a.priceMXN / a.amount - b.priceMXN / b.amount || a.priceMXN - b.priceMXN || a.id.localeCompare(b.id));
-    const offer = candidates[0];
-    return { ingredient, offer, proportionalCost: offer ? ingredient.amount * offer.priceMXN / offer.amount : null };
-  });
-  const matched = rows.filter(row => row.offer !== undefined);
-  if (matched.length === 0) return null;
-  const subtotal = matched.reduce((sum, row) => sum + (row.proportionalCost ?? 0), 0);
+type IngredientRow = {
+  ingredient: Recipe['ingredients'][number];
+  offer: IngredientOffer | undefined;
+  proportionalCost: number | null;
+};
+
+function summarizeRows(rows: IngredientRow[]) {
+  const subtotal = rows.reduce((sum, row) => sum + (row.proportionalCost ?? 0), 0);
   const requirements = new Map<string, { offer: IngredientOffer; amount: number }>();
-  for (const row of matched) {
+  for (const row of rows) {
     if (!row.offer) continue;
     const previous = requirements.get(row.offer.id);
     requirements.set(row.offer.id, { offer: row.offer, amount: (previous?.amount ?? 0) + row.ingredient.amount });
   }
-  const basketCost = [...requirements.values()].reduce((sum, { offer, amount }) =>
-    sum + Math.ceil(amount / offer.amount) * offer.priceMXN, 0);
-  return { rows, matched: matched.length, complete: matched.length === rows.length, subtotal, basketCost };
+  const purchases = [...requirements.values()].map(({ offer, amount }) => ({
+    offer, packages: Math.ceil(amount / offer.amount),
+  }));
+  const basketCost = purchases.reduce((sum, { offer, packages }) => sum + packages * offer.priceMXN, 0);
+  return { rows, subtotal, purchases, basketCost };
+}
+
+export function recipeCostEvidence(recipe: Pick<Recipe, 'id' | 'ingredients'>, matches = recipeIngredientMatches) {
+  const byUnit = (a: IngredientOffer, b: IngredientOffer) =>
+    a.priceMXN / a.amount - b.priceMXN / b.amount || a.priceMXN - b.priceMXN || a.id.localeCompare(b.id);
+  const selections = recipe.ingredients.map(ingredient => {
+    const match = matches.find(item => item.recipeId === recipe.id && item.name === ingredient.name && item.amount === ingredient.amount && item.unit === ingredient.unit);
+    const candidates = (match?.offers ?? []).filter(offer => offer.availability === 'listed' &&
+      offer.unit === ingredient.unit && Number.isFinite(offer.priceMXN) && offer.priceMXN > 0 &&
+      Number.isFinite(offer.amount) && offer.amount > 0 && Number.isFinite(ingredient.amount) && ingredient.amount > 0);
+    const row = (offer: IngredientOffer | undefined): IngredientRow => ({
+      ingredient, offer, proportionalCost: offer ? ingredient.amount * offer.priceMXN / offer.amount : null,
+    });
+    const unitOffer = [...candidates].sort(byUnit)[0];
+    const packageCost = (offer: IngredientOffer) => Math.ceil(ingredient.amount / offer.amount) * offer.priceMXN;
+    const outlayOffer = [...candidates].sort((a, b) => packageCost(a) - packageCost(b) || byUnit(a, b))[0];
+    return { unit: row(unitOffer), outlay: row(outlayOffer) };
+  });
+  const unit = summarizeRows(selections.map(selection => selection.unit));
+  const matched = unit.rows.filter(row => row.offer !== undefined).length;
+  if (matched === 0) return null;
+  const alternative = summarizeRows(selections.map(selection => selection.outlay));
+  // Selecting packages independently can miss savings from sharing packages across rows.
+  // Only show the alternative when its grouped basket actually costs less.
+  const lowerOutlay = alternative.basketCost < unit.basketCost ? alternative : null;
+  return { ...unit, matched, complete: matched === unit.rows.length, lowerOutlay };
 }
