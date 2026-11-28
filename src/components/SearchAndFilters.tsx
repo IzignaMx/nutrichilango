@@ -9,6 +9,13 @@ import { Search, Filter, X, SlidersHorizontal } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { productCategories } from '@/data';
 
+const comparisonTypeLabels: Record<string, string> = {
+  'animal-vs-commercial': 'Animal vs Comercial',
+  'animal-vs-homemade': 'Animal vs Casero',
+  'commercial-vs-homemade': 'Comercial vs Casero',
+  'commercial-vs-commercial': 'Comercial vs Comercial',
+};
+
 interface SearchAndFiltersProps {
   onSearchChange: (query: string) => void;
   onSortChange: (sortBy: string) => void;
@@ -48,7 +55,7 @@ const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
             <span className="sm:hidden">Buscar</span>
           </CardTitle>
           <Badge variant="secondary" className="text-sm">
-            {totalResults} resultados
+            {totalResults} {totalResults === 1 ? 'comparación' : 'comparaciones'}
           </Badge>
         </div>
       </CardHeader>
@@ -110,18 +117,18 @@ const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
 
               {/* Comparison Type */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="comparison-type" className="block text-sm font-medium text-gray-700 mb-2">
                   Tipo de Comparación
                 </label>
                 <Select value={comparisonFilter} onValueChange={onComparisonFilterChange}>
-                  <SelectTrigger>
+                  <SelectTrigger id="comparison-type">
                     <SelectValue placeholder="Todas las comparaciones" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Todas las Comparaciones</SelectItem>
-                    <SelectItem value="animal-vs-commercial">Animal vs Comercial</SelectItem>
-                    <SelectItem value="animal-vs-homemade">Animal vs Casero</SelectItem>
-                    <SelectItem value="commercial-vs-homemade">Comercial vs Casero</SelectItem>
+                    {Object.entries(comparisonTypeLabels).map(([value, label]) => (
+                      <SelectItem key={value} value={value}>{label}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -171,7 +178,7 @@ const SearchAndFilters: React.FC<SearchAndFiltersProps> = ({
               
               {comparisonFilter !== 'all' && (
                 <Badge variant="secondary" className="gap-1 pl-2 pr-1 py-1">
-                  {comparisonFilter}
+                  {comparisonTypeLabels[comparisonFilter] ?? comparisonFilter}
                   <Button
                     variant="ghost"
                     size="sm"

@@ -148,6 +148,21 @@ try {
     assert.equal(await page.getByText(/¡OFERTA ESPECIAL!/).count(), 0);
     console.log('Chromium: promociones históricas no se muestran como activas sin evidencia.');
 
+    const comparisonRegion = page.getByRole('region', { name: 'Tabla de comparaciones de productos' });
+    const pairHeadings = comparisonRegion.getByRole('heading', { name: / vs / });
+    const allPairs = await pairHeadings.count();
+    assert.ok(allPairs > 0);
+    await page.getByText(allPairs + ' comparaciones', { exact: true }).waitFor();
+    await page.getByRole('button', { name: /Filtros/i }).click();
+    await page.getByRole('combobox', { name: 'Tipo de Comparación' }).click();
+    await page.getByRole('option', { name: 'Comercial vs Comercial', exact: true }).click();
+    const commercialCount = await pairHeadings.count();
+    assert.ok(commercialCount > 0 && commercialCount < allPairs);
+    await page.getByText(commercialCount + ' comparaciones', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Limpiar Todo' }).click();
+    await page.getByText(allPairs + ' comparaciones', { exact: true }).waitFor();
+    console.log('Chromium: contador y filtro comercial verificados.');
+
     // Tomar los valores de la fuente versionada; no inmovilizar una observación futura válida.
     const stores = JSON.parse(await readFile(new URL('../src/data/stores/conventional.json', import.meta.url), 'utf8'));
     const store = stores.find(({ id }) => id === 'soriana-1');

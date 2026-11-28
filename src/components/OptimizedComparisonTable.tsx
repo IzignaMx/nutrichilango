@@ -1,8 +1,7 @@
 import { compareGroupedUnitPrice } from '@/data/price-normalization.mjs';
 
 import React, { useMemo, useState } from 'react';
-import { Store, Recipe } from '@/data/types';
-import { useBestPriceComparisons } from '@/hooks/useBestPriceComparisons';
+import { OptimizedComparison, Recipe } from '@/data/types';
 import RecipeModal from './RecipeModal';
 import NutritionalReferenceInfo from './NutritionalReferenceInfo';
 import ComparisonFilters from './comparison/ComparisonFilters';
@@ -12,17 +11,15 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, AlertTriangle } from 'lucide-react';
 
 interface OptimizedComparisonTableProps {
-  data: Store[];
+  comparisons: OptimizedComparison[];
   sortBy: string;
-  comparisonFilter?: string;
   isLoading?: boolean;
   error?: string | null;
 }
 
 const OptimizedComparisonTable: React.FC<OptimizedComparisonTableProps> = ({ 
-  data, 
+  comparisons, 
   sortBy, 
-  comparisonFilter = 'all',
   isLoading = false,
   error = null
 }) => {
@@ -30,14 +27,13 @@ const OptimizedComparisonTable: React.FC<OptimizedComparisonTableProps> = ({
   const [isRecipeModalOpen, setIsRecipeModalOpen] = useState(false);
   const [expandedNutrition, setExpandedNutrition] = useState<string | null>(null);
   
-  const optimizedComparisons = useBestPriceComparisons(data, comparisonFilter);
 
   const sortedProducts = useMemo(() => {
-    if (!optimizedComparisons || optimizedComparisons.length === 0) {
+    if (!comparisons || comparisons.length === 0) {
       return [];
     }
     
-    return [...optimizedComparisons].sort((a, b) => {
+    return [...comparisons].sort((a, b) => {
       switch (sortBy) {
         case 'price-diff':
           return a.priceDifferencePercent - b.priceDifferencePercent;
@@ -51,7 +47,7 @@ const OptimizedComparisonTable: React.FC<OptimizedComparisonTableProps> = ({
           return a.priceDifferencePercent - b.priceDifferencePercent;
       }
     });
-  }, [optimizedComparisons, sortBy]);
+  }, [comparisons, sortBy]);
 
   const handleRecipeClick = (recipe: Recipe) => {
     setSelectedRecipe(recipe);
