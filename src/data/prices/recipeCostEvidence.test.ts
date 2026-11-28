@@ -13,6 +13,7 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.complete).toBe(true);
     expect(result.subtotal).toBeCloseTo(16.63636, 4);
     expect(result.basketCost).toBeCloseTo(112.2);
+    expect(result.lowerOutlay).toBeNull();
     expect(result.rows[2].offer?.id).toBe('walmart-cj-vinegar-1l');
   });
   it('calcula sólo tres ingredientes de bebida de almendra; no cobra agua filtrada sin evidencia', () => {
@@ -33,6 +34,10 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.rows[2].offer?.id).toBe('walmart-murralh-250');
     expect(result.subtotal).toBeCloseTo(55.94666667);
     expect(result.basketCost).toBeCloseTo(378.5);
+    expect(result.lowerOutlay?.basketCost).toBeCloseTo(253.5);
+    expect(result.lowerOutlay?.subtotal).toBeCloseTo(56.84666667);
+    expect(result.lowerOutlay?.rows[2].offer?.id).toBe('walmart-murralh-125');
+    expect(result.lowerOutlay?.rows[1].offer).toBeUndefined();
   });
   it('no infiere otra receta, ni transforma unidades ni cantidades alteradas', () => {
     expect(recipeCostEvidence({ ...recipe, id: 'other' })).toBeNull();
