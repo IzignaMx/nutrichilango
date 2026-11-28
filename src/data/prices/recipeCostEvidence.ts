@@ -36,6 +36,19 @@ export const recipeIngredientMatches: readonly IngredientMatch[] = [
   { recipeId: 'homemade-tofu-1', name: 'Sal', amount: 5, unit: 'g', offers: [
     { id: 'walmart-lafina-salt-1100', name: 'Sal yodada La Fina', priceMXN: 30, amount: 1100, unit: 'g', source: 'Walmart en línea', url: 'https://www.walmart.com.mx/ip/sal-yodada-la-fina-fluorurada-natural-1-1-kg/00003458709158?classType=REGULAR', consultedOn: date, availability: 'listed' },
   ] },
+  { recipeId: 'almond-milk-1', name: 'Almendras crudas', amount: 200, unit: 'g', offers: [
+    {"id":"clickabasto-almond-250","name":"Almendra cruda pelada","priceMXN":62.5,"amount":250,"unit":"g","source":"Click Abasto","url":"https://clickabasto.com/collections/despensa/products/almendra-pelada-250-g","consultedOn":"2026-11-28","availability":"listed"},
+    {"id":"walmart-lamerced-almond-180","name":"La Merced almendra natural sin tostar","priceMXN":75,"amount":180,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/Almendras-La-Merced-naturales-sin-tostar-180-g/00750104720129","consultedOn":"2026-11-28","availability":"listed"},
+  ] },
+  { recipeId: 'almond-milk-1', name: 'Vainilla natural', amount: 5, unit: 'ml', offers: [
+    {"id":"walmart-murralh-125","name":"Murralh extracto natural de vainilla","priceMXN":170,"amount":125,"unit":"ml","source":"Walmart Marketplace (Productores de Vainilla de Cachiki)","url":"https://www.walmart.com.mx/ip/extracto-de-vainilla-100-natural-vainilla-murralh-125-ml/00750032627711?classType=REGULAR","consultedOn":"2026-11-28","availability":"listed"},
+    {"id":"walmart-murralh-250","name":"Murralh extracto natural de vainilla","priceMXN":295,"amount":250,"unit":"ml","source":"Walmart Marketplace (Productores de Vainilla de Cachiki)","url":"https://www.walmart.com.mx/ip/extracto-natural-de-vainilla-de-papantla-250-ml-vainilla-murralh/00750032627712?classType=REGULAR","consultedOn":"2026-11-28","availability":"listed"},
+    {"id":"walmart-demipueblo-100","name":"De Mi Pueblo extracto de vainilla","priceMXN":81,"amount":100,"unit":"ml","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/extracto-de-vainilla-de-mi-pueblo-100-ml/00750302025771","consultedOn":"2026-11-28","availability":"unavailable"},
+    {"id":"zoco-zanilli-60","name":"Zanilli extracto natural de vainilla","priceMXN":109,"amount":60,"unit":"ml","source":"Zoco Fresh (Roma Norte, CDMX)","url":"https://www.zocofresh.com.mx/shop/7503011472338-extracto-natural-de-vainilla-60-ml-zanilli-5109","consultedOn":"2026-11-28","availability":"unknown"},
+  ] },
+  { recipeId: 'almond-milk-1', name: 'Sal marina', amount: 2, unit: 'g', offers: [
+    {"id":"walmart-salsol-900","name":"Sal Sol sal de mar fina yodada fluorada","priceMXN":21,"amount":900,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/Sal-de-Mar-Sal-Sol-grano-fino-yodada-fluorada-900-g/00750303041212","consultedOn":"2026-11-28","availability":"listed"},
+  ] },
 ];
 
 export function recipeCostEvidence(recipe: Pick<Recipe, 'id' | 'ingredients'>, matches = recipeIngredientMatches) {

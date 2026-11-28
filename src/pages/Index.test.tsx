@@ -12,16 +12,23 @@ describe('Portada de NutriChilango', () => {
   });
   it('cuenta los pares visibles y no las tiendas, incluso al filtrar por tipo', () => {
     act(() => useNutriStore.getState().resetFilters());
-    render(<MemoryRouter><Index /></MemoryRouter>);
-    const table = () => screen.getByRole('region', { name: 'Tabla de comparaciones de productos' });
-    const count = () => within(table()).getAllByRole('heading').filter(h => h.textContent?.includes(' vs ')).length;
-    expect(count()).toBeGreaterThan(0);
-    expect(screen.getByText(count() + ' comparaciones', { exact: true })).toBeTruthy();
+    const { container } = render(<MemoryRouter><Index /></MemoryRouter>);
+    const search = within(container.querySelector<HTMLElement>('#search')!);
+    // Avoid repeatedly computing accessible names for every nested element in JSDOM.
+    // The browser smoke test independently verifies visible headings and the real selector.
+    const count = () => [...container.querySelectorAll('[aria-label="Tabla de comparaciones de productos"] h3')]
+      .filter(h => h.textContent?.includes(' vs ')).length;
+    const all = count();
+    expect(all).toBeGreaterThan(0);
+    expect(search.getByText(all + ' comparaciones', { exact: true })).toBeTruthy();
     act(() => useNutriStore.getState().setComparisonFilter('commercial-vs-commercial'));
-    expect(count()).toBeGreaterThan(0);
-    expect(screen.getByText(count() + ' comparaciones', { exact: true })).toBeTruthy();
+    const filtered = count();
+    expect(filtered).toBeGreaterThan(0);
+    expect(filtered).toBeLessThan(all);
+    expect(search.getByText(filtered + ' comparaciones', { exact: true })).toBeTruthy();
     act(() => useNutriStore.getState().setSearchQuery('producto inexistente xyz'));
-    expect(screen.getByText('0 comparaciones')).toBeTruthy();
+    expect(count()).toBe(0);
+    expect(search.getByText('0 comparaciones', { exact: true })).toBeTruthy();
   });
   it('presenta precios de referencia sin atribuir ahorros ni resultados de salud a usuarios', () => {
     const { container } = render(<MemoryRouter><Index /></MemoryRouter>);

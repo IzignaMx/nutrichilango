@@ -3,7 +3,7 @@ import { recipeCostEvidence, recipeIngredientMatches } from './recipeCostEvidenc
 
 const recipe = {
   id: 'homemade-tofu-1',
-  ingredients: recipeIngredientMatches.map(match => ({
+  ingredients: recipeIngredientMatches.filter(match => match.recipeId === 'homemade-tofu-1').map(match => ({
     name: match.name, amount: match.amount, unit: match.unit, pricePerUnit: 0, totalCost: 0, source: '',
   })),
 };
@@ -14,6 +14,25 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.subtotal).toBeCloseTo(16.63636, 4);
     expect(result.basketCost).toBeCloseTo(112.2);
     expect(result.rows[2].offer?.id).toBe('walmart-cj-vinegar-1l');
+  });
+  it('calcula sólo tres ingredientes de bebida de almendra; no cobra agua filtrada sin evidencia', () => {
+    const almondRecipe = {
+      id: 'almond-milk-1',
+      ingredients: [
+        { name: 'Almendras crudas', amount: 200, unit: 'g' },
+        { name: 'Agua filtrada', amount: 1000, unit: 'ml' },
+        { name: 'Vainilla natural', amount: 5, unit: 'ml' },
+        { name: 'Sal marina', amount: 2, unit: 'g' },
+      ].map(ingredient => ({ ...ingredient, pricePerUnit: 0, totalCost: 0, source: '' })),
+    };
+    const result = recipeCostEvidence(almondRecipe)!;
+    expect(result.complete).toBe(false);
+    expect(result.matched).toBe(3);
+    expect(result.rows[0].offer?.id).toBe('clickabasto-almond-250');
+    expect(result.rows[1].proportionalCost).toBeNull();
+    expect(result.rows[2].offer?.id).toBe('walmart-murralh-250');
+    expect(result.subtotal).toBeCloseTo(55.94666667);
+    expect(result.basketCost).toBeCloseTo(378.5);
   });
   it('no infiere otra receta, ni transforma unidades ni cantidades alteradas', () => {
     expect(recipeCostEvidence({ ...recipe, id: 'other' })).toBeNull();
