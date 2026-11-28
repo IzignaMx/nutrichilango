@@ -1,10 +1,28 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import Index from './Index';
+import { useNutriStore } from '@/store/useNutriStore';
 
 describe('Portada de NutriChilango', () => {
+  afterEach(() => {
+    cleanup();
+    act(() => useNutriStore.getState().resetFilters());
+  });
+  it('cuenta los pares visibles y no las tiendas, incluso al filtrar por tipo', () => {
+    act(() => useNutriStore.getState().resetFilters());
+    render(<MemoryRouter><Index /></MemoryRouter>);
+    const table = () => screen.getByRole('region', { name: 'Tabla de comparaciones de productos' });
+    const count = () => within(table()).getAllByRole('heading').filter(h => h.textContent?.includes(' vs ')).length;
+    expect(count()).toBeGreaterThan(0);
+    expect(screen.getByText(count() + ' comparaciones', { exact: true })).toBeTruthy();
+    act(() => useNutriStore.getState().setComparisonFilter('commercial-vs-commercial'));
+    expect(count()).toBeGreaterThan(0);
+    expect(screen.getByText(count() + ' comparaciones', { exact: true })).toBeTruthy();
+    act(() => useNutriStore.getState().setSearchQuery('producto inexistente xyz'));
+    expect(screen.getByText('0 comparaciones')).toBeTruthy();
+  });
   it('presenta precios de referencia sin atribuir ahorros ni resultados de salud a usuarios', () => {
     const { container } = render(<MemoryRouter><Index /></MemoryRouter>);
 

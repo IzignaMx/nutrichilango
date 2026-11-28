@@ -11,3 +11,6 @@ Datos exactos auditados: 18 comercios, 47 pares, 94 lados de comparación, 54 fe
 
 ## Pruebas y próxima etapa
 Vitest valida catálogo actual y casos de duplicidad, fecha futura, desalineación de fecha global, precio normalizado errado, unidad inválida y cantidad/porción inválida; verifica entrada inmutable. Los avisos nuevos se cotejan contra registro de deuda exacto. Pruebas de UI para costo y completitud. CI existente ejecuta Vitest en PR y despliegue. Los campos de procedencia exacta (fuente, fecha/canal/sucursal, moneda y evidencia) requieren un contrato separado para observaciones nuevas NUT-020/021; no se puede inferir procedencia de datos antiguos. Pendiente normalización editorial de costos NUT-002, nutrientes NUT-040 y vinculación de despensa NUT-030.
+
+## Contador y filtro por tipo (NUT-001/NUT-051)
+El resultado visible es un par agrupado, no un comercio. La misma colección filtrada alimenta la lista y su contador, incluido el estado vacío. El menú permite seleccionar las cuatro clases existentes, incluida Comercial vs Comercial; la etiqueta visible no expone el identificador interno. Se conserva la selección histórica de variantes, precios y fuentes. La prueba de portada contrasta el contador con las tarjetas antes y después del filtro por tipo y una búsqueda sin resultados; Chromium comprueba el acceso al filtro y la vuelta al catálogo completo.

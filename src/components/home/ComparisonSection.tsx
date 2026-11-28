@@ -3,6 +3,7 @@ import React from 'react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Info } from 'lucide-react';
 import OptimizedComparisonTable from '@/components/OptimizedComparisonTable';
+import { useBestPriceComparisons } from '@/hooks/useBestPriceComparisons';
 import SearchAndFilters from '@/components/SearchAndFilters';
 import { Store } from '@/data';
 import { siteMetadata } from '@/data/metadata';
@@ -35,6 +36,7 @@ const ComparisonSection: React.FC<ComparisonSectionProps> = ({
   onResetFilters,
   isLoading
 }) => {
+  const comparisons = useBestPriceComparisons(filteredData, comparisonFilter);
   return (
     <main className="py-8 md:py-12 lg:py-16 px-4 sm:px-6" role="main">
       <div className="container mx-auto max-w-7xl space-y-6 md:space-y-8">
@@ -50,7 +52,7 @@ const ComparisonSection: React.FC<ComparisonSectionProps> = ({
           sortBy={sortBy}
           comparisonFilter={comparisonFilter}
           selectedCategory={selectedCategory}
-          totalResults={filteredData.length}
+          totalResults={comparisons.length}
         />
 
         {/* Information Alert */}
@@ -74,9 +76,8 @@ const ComparisonSection: React.FC<ComparisonSectionProps> = ({
           </div>
           
           <OptimizedComparisonTable
-            data={filteredData}
+            comparisons={comparisons}
             sortBy={sortBy}
-            comparisonFilter={comparisonFilter}
             isLoading={isLoading}
           />
         </section>

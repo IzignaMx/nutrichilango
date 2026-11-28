@@ -57,7 +57,8 @@ const getComparisonTypeName = (type: string) => {
   const names = {
     'animal-vs-commercial': 'Animal vs Comercial',
     'animal-vs-homemade': 'Animal vs Casero',
-    'commercial-vs-homemade': 'Comercial vs Casero'
+    'commercial-vs-homemade': 'Comercial vs Casero',
+    'commercial-vs-commercial': 'Comercial vs Comercial'
   };
   return names[type as keyof typeof names] || type;
 };
