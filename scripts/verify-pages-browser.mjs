@@ -259,6 +259,7 @@ try {
     await tofuCosts.getByText('Desembolso si compras todos estos paquetes desde cero: $112.20 MXN', { exact: true }).waitFor();
     assert.equal(await tofuCosts.getByRole('link', { name: /Click Abasto/ }).getAttribute('href'), 'https://clickabasto.com/products/frijol-soya-por-1-kg');
     await tofuCosts.getByText(/El rendimiento final no se ha medido/).waitFor();
+    assert.equal(await tofuCosts.getByRole('region', { name: 'Alternativa de menor desembolso' }).count(), 0);
     await page.keyboard.press('Escape');
     await tofuRecipe.waitFor({ state: 'hidden' });
     console.log('Chromium: costo proporcional, desembolso y referencia directa de tofu casero verificados.');
@@ -266,12 +267,18 @@ try {
     const almondRecipeCard = page.getByRole('heading', { name: 'Leche Entera de Vaca vs Leche de Almendra Casera', exact: true }).locator('xpath=../../../..');
     await almondRecipeCard.getByText('Subtotal parcial de ingredientes documentados: $55.95 MXN', { exact: true }).waitFor();
     await almondRecipeCard.getByText('Desembolso parcial por paquetes: $378.50 MXN', { exact: true }).waitFor();
+    await almondRecipeCard.getByText('Otra selección con menor desembolso parcial: $253.50 MXN', { exact: true }).waitFor();
+    await almondRecipeCard.getByText('Costo proporcional parcial alternativo: $56.85 MXN', { exact: true }).waitFor();
     await almondRecipeCard.getByRole('button', { name: 'Ver Receta y Preparación' }).click();
     const almondRecipeDialog = page.getByRole('dialog');
     const almondRecipeCosts = almondRecipeDialog.getByRole('region', { name: 'Costos con referencias consultadas' });
     await almondRecipeCosts.getByText(/3 de 4 ingredientes con referencia directa/).waitFor();
     await almondRecipeCosts.getByText('Sin referencia comparable.', { exact: true }).waitFor();
-    assert.equal(await almondRecipeCosts.getByRole('link', { name: /Click Abasto/ }).getAttribute('href'), 'https://clickabasto.com/collections/despensa/products/almendra-pelada-250-g');
+    assert.equal(await almondRecipeCosts.getByRole('link', { name: /Click Abasto/ }).first().getAttribute('href'), 'https://clickabasto.com/collections/despensa/products/almendra-pelada-250-g');
+    const alternative = almondRecipeCosts.getByRole('region', { name: 'Alternativa de menor desembolso' });
+    await alternative.getByText('Desembolso parcial alternativo: $253.50 MXN', { exact: true }).waitFor();
+    await alternative.getByText('Murralh extracto natural de vainilla: 1 × 125 ml · $170.00 MXN', { exact: true }).waitFor();
+    assert.equal(await alternative.getByRole('link', { name: /Productores de Vainilla de Cachiki/ }).getAttribute('href'), 'https://www.walmart.com.mx/ip/extracto-de-vainilla-100-natural-vainilla-murralh-125-ml/00750032627711?classType=REGULAR');
     await almondRecipeCosts.getByText(/costo por unidad de producto terminado/).waitFor();
     await page.keyboard.press('Escape');
     await almondRecipeDialog.waitFor({ state: 'hidden' });

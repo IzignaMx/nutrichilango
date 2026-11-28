@@ -147,8 +147,13 @@ const ComparisonCard: React.FC<ComparisonCardProps> = ({
                 <h4 className="font-semibold">Preparación casera</h4>
                 <h3 className="font-bold text-card-foreground">{product.plantBased.name}</h3>
                 {cost ? <>
+                  <p className="text-xs text-muted-foreground">Selección por menor costo unitario observado:</p>
                   <p className="font-medium">{cost.complete ? 'Subtotal de ingredientes documentados' : 'Subtotal parcial de ingredientes documentados'}: {money(cost.subtotal)}</p>
                   <p className="text-sm">{cost.complete ? 'Desembolso por paquetes' : 'Desembolso parcial por paquetes'}: {money(cost.basketCost)}</p>
+                  {cost.lowerOutlay && <div className="border-t pt-2 space-y-1">
+                    <p className="font-medium">{cost.complete ? 'Otra selección con menor desembolso' : 'Otra selección con menor desembolso parcial'}: {money(cost.lowerOutlay.basketCost)}</p>
+                    <p className="text-sm">{cost.complete ? 'Costo proporcional alternativo' : 'Costo proporcional parcial alternativo'}: {money(cost.lowerOutlay.subtotal)}</p>
+                  </div>}
                 </> : <p className="text-sm text-muted-foreground">Sin referencias directas para los ingredientes de esta receta.</p>}
                 <p className="text-xs text-muted-foreground">Rendimiento final sin verificar. No se calcula ahorro ni costo por kilo frente al producto comercial; tampoco se incluyen preparación, energía o envío.</p>
                 {recipe && <Button variant="outline" size="sm" onClick={() => onRecipeClick(recipe)}>Ver Receta y Preparación</Button>}
