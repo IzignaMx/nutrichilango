@@ -31,7 +31,7 @@
 | imported-vegan-meat-1 | commercial-vs-commercial | Beyond Burger Original | Impossible Burger | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | mexican-vegan-chorizo-1 | commercial-vs-homemade | Chorizo Vegano de Soya | Chorizo Vegetal Oaxaqueño | — | Pendiente: cantidades de receta y rendimiento |
 | mexican-vegan-mayo-1 | commercial-vs-commercial | Mayonesa Vegana | Vegenesa de Aguacate | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
-| milk-vs-almond-milk-1 | animal-vs-homemade | Leche Entera de Vaca | Leche de Almendra Casera | — | Pendiente: cantidades de receta y rendimiento |
+| milk-vs-almond-milk-1 | animal-vs-homemade | Leche Entera de Vaca | Leche de Almendra Casera | — | 3 de 4 ingredientes documentados (NUT-002); pendiente agua filtrada y rendimiento |
 | milk-vs-soy-1 | animal-vs-commercial | Leche Entera | Leche de Soya | milk-soy | Ofertas enlazadas, verificar vigencia |
 | nutritional-yeast-1 | commercial-vs-commercial | Levadura Nutricional | Levadura Nutricional Orgánica | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | organic-beans-1 | commercial-vs-commercial | Frijoles Negros Orgánicos | Hamburguesas de Frijol Orgánico | — | Pendiente: identidad, precio y disponibilidad de ambos lados |

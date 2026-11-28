@@ -20,6 +20,6 @@ export default function RecipeCostSources({ recipe }: { recipe: Recipe }) {
     </ul>
     <p className="font-semibold">{result.complete ? 'Subtotal de los ingredientes indicados' : 'Subtotal parcial de ingredientes documentados'}: {money(result.subtotal)}</p>
     <p className="text-sm">{result.complete ? 'Desembolso si compras todos estos paquetes desde cero' : 'Desembolso parcial por paquetes documentados'}: {money(result.basketCost)}</p>
-    <p className="text-xs text-muted-foreground">Estimación, no cotización. No incluye energía, tiempo, envío, agua adicional del remojo ni pérdidas. El rendimiento final no se ha medido; no se presenta como costo por kilo de tofu ni como comparación directa con una presentación comercial.</p>
+    <p className="text-xs text-muted-foreground">Estimación, no cotización. No incluye energía, tiempo, envío, agua adicional del remojo ni pérdidas. El rendimiento final no se ha medido; no se presenta como costo por unidad de producto terminado ni como comparación directa con una presentación comercial.</p>
   </section>;
 }
