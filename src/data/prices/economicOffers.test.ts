@@ -49,6 +49,16 @@ describe('Ofertas económicas observadas', () => {
     expect(rankOffers(economicOffers, 'tofu-varieties', 'plant-smoked', 'kg', 'purchase')[0].priceMXN).toBe(75);
     expect(rankOffers(economicOffers, 'tofu-varieties', 'plant-smoked', 'kg', 'unit')[0].priceMXN).toBe(159);
   });
+  it('separa cheddar y mozzarella, con ofertas agotadas o ambiguas fuera del ranking', () => {
+    const pair = { category: 'dairy', comparisonType: 'commercial-vs-commercial', traditional: { name: 'Queso Vegano Cheddar' }, plantBased: { name: 'Queso Vegano Mozzarella' } };
+    expect(economicGroup(pair)).toBe('vegan-cheese');
+    expect(economicGroup({ ...pair, comparisonType: 'animal-vs-commercial' })).toBeNull();
+    expect(rankOffers(economicOffers, 'vegan-cheese', 'animal', 'kg', 'unit')).toEqual([]);
+    expect(rankOffers(economicOffers, 'vegan-cheese', 'plant-cheddar', 'kg', 'unit').map(x => x.id)).toEqual(['veganlabel-gud-cheddar-400']);
+    expect(rankOffers(economicOffers, 'vegan-cheese', 'plant-mozzarella', 'kg', 'purchase')[0].id).toBe('veganlabel-veggie-mozzarella-250');
+    expect(rankOffers(economicOffers, 'vegan-cheese', 'plant-mozzarella', 'kg', 'unit')[0].id).toBe('veganlabel-gud-mozzarella-1kg');
+    expect(rankOffers(economicOffers, 'vegan-cheese', 'plant-mozzarella', 'kg', 'unit', 150)[0].id).toBe('greenparadise-qfoods-mozzarella-500');
+  });
   it('no confunde una tarifa por kilo con el desembolso por charola', () => {
     expect(rankOffers(economicOffers, 'chicken-tempeh', 'animal', 'kg', 'unit')[0].id).toBe('walmart-chicken-breast-kg');
     expect(rankOffers(economicOffers, 'chicken-tempeh', 'animal', 'kg', 'purchase')).toEqual([]);

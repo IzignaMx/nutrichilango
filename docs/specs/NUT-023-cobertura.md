@@ -1,6 +1,6 @@
 # NUT-023: inventario de cobertura
 
-47 pares del catálogo histórico. No equivale a 47 familias comparables; los precios de recetas no son ofertas comerciales. 6 pares enlazados, 41 pendientes.
+47 pares del catálogo histórico. No equivale a 47 familias comparables; los precios de recetas no son ofertas comerciales. 7 pares enlazados, 40 pendientes.
 
 | ID | Tipo | Tradicional | Vegetal | Familia | Estado |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@
 | tofu-varieties-1 | commercial-vs-commercial | Tofu Natural Firme | Tofu Ahumado | tofu-varieties | Ofertas enlazadas, verificar vigencia |
 | tofu-vs-seitan-1 | commercial-vs-commercial | Tofu Firme | Seitán Artesanal | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | tuna-vs-homemade-chickpea-tuna-1 | animal-vs-homemade | Atún en Lata | Atún Vegetal de Garbanzos | — | Pendiente: cantidades de receta y rendimiento |
-| vegan-cheese-varieties-1 | commercial-vs-commercial | Queso Vegano Cheddar | Queso Vegano Mozzarella | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
+| vegan-cheese-varieties-1 | commercial-vs-commercial | Queso Vegano Cheddar | Queso Vegano Mozzarella | vegan-cheese | Ofertas enlazadas, verificar vigencia y alérgenos |
 | vegan-eggs-1 | commercial-vs-commercial | Sustituto de Huevo en Polvo | JUST Egg Líquido | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | vegan-ice-cream-1 | commercial-vs-commercial | Helado Vegano de Coco | Helado Ben & Jerry's Non-Dairy | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | vegan-meat-1 | animal-vs-commercial | Carne de Soya Texturizada | Carne Vegana Beyond Beef | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
@@ -59,3 +59,7 @@ La comparación entre dos productos vegetales usa lados distintos de animal-vs-p
 ## Tofu natural firme y ahumado (28 de noviembre de 2026)
 
 Se documentaron siete fichas directas de tofu con pesos comerciales. House Foods 396 g $69 Vegan Label y $79 Walmart; Vegami extra firme 500 g $89 Green Paradise; Empátika natural $75/400 g y $159/kg, descrito extra firme por fabricante (https://empatika.shop/). Empátika ahumado $75/400 g y $159/kg regular en Vegan Label. La última ficha mostraba $143.10 sin fecha fin, excluida la rebaja del ranking. Consultas en línea sujetas a disponibilidad; no implica equivalencia nutricional, peso escurrido ni promoción vigente.
+
+## Quesos vegetales tipo cheddar y mozzarella (28 de noviembre de 2026)
+
+Ocho fichas directas: Güd cheddar 400 g $110 (Vegan Label), Violife cheddar 227 g $129 (copia antigua, fuera del ranking), Violife cheddar 200 g $119 regular (agotado); Veggie Delicatessen mozzarella 250 g $80, Q-Foods mozzarella 500 g $129 y 1 kg $245, Güd mozzarella rallado 1 kg $206 y Violife mozzarella rallado 227 g $119 regular. Rebajas sin vigencia excluidas. Güd 1 kg declara posible presencia de leche y soya; verificar alérgenos. Se dejó fuera Güd mozzarella 400 g porque su ficha repite ingredientes de cheddar. No se mezclan dips, rebanadas de tipo americano ni mezclas de variedades. Para avena/macadamia, las bebidas de avena tienen referencias pero la macadamia disponible en Oaxaca no se ofrece en CDMX y Milkadamia en Rappi aparecía agotada; pendiente de fuente local.

@@ -215,6 +215,17 @@ try {
     assert.equal(await tofuVarieties.getByText('$159.00 MXN/kg', { exact: true }).count(), 2);
     assert.equal(await tofuVarieties.getByText(/producto animal|desembolso animal/i).count(), 0);
 
+    await page.getByRole('textbox', { name: 'Buscar productos' }).fill('Queso Vegano Cheddar');
+    const cheese = page.getByRole('region', { name: 'Opciones económicas observadas' }).filter({ hasText: 'Güd tipo cheddar' });
+    await cheese.getByText('$275.00 MXN/kg', { exact: true }).waitFor();
+    await cheese.getByText('$80.00 MXN por presentación', { exact: true }).waitFor();
+    await cheese.getByText('$206.00 MXN/kg', { exact: true }).waitFor();
+    await cheese.getByText(/posible presencia de leche y soya/).waitFor();
+    assert.equal(await cheese.getByText(/producto animal|desembolso animal/i).count(), 0);
+    await cheese.getByText('Ver otras ofertas consultadas', { exact: true }).click();
+    await cheese.getByText('Agotado en la consulta', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+
     await page.getByRole('textbox', { name: 'Buscar productos' }).fill('Tofu Comercial');
     const tofuCard = page.getByRole('heading', { name: 'Tofu Comercial vs Tofu Casero', exact: true }).locator('xpath=../../../..');
     await tofuCard.getByText('Subtotal de ingredientes documentados: $16.64 MXN', { exact: true }).waitFor();
