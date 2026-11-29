@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, Database, Store, Utensils } from 'lucide-react';
+import ProfecoObservations from '@/components/ProfecoObservations';
 import dataSources from '@/data/dataSources.json';
 
 const sourceStyles: Record<string, string> = {
@@ -50,9 +51,7 @@ const DataSources: React.FC = () => {
             </CardHeader>
             <CardContent className="space-y-8">
               <p className="text-muted-foreground">
-                La actualización automática de precios está en pausa. Estas fuentes son de referencia:
-                no consultamos sus precios en tiempo real ni garantizamos una frecuencia de actualización.
-                La auditoría de fuentes oficiales verifica metadatos, no actualiza precios publicados.
+                La auditoría automática semanal de Profeco verifica la fuente y su cobertura. La incorporación de precios es revisada por separado; no consultamos precios en tiempo real ni garantizamos su vigencia.
                 Antes de comprar, confirma el precio y la presentación con la tienda.
               </p>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -74,6 +73,8 @@ const DataSources: React.FC = () => {
             </CardContent>
           </Card>
         </section>
+
+        <ProfecoObservations />
 
         {/* Nutritional Data Sources */}
         <section className="mb-16" aria-labelledby="nutrition-sources-heading">

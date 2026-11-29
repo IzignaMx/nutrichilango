@@ -177,6 +177,7 @@ const PantryCreator: React.FC = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Crea una lista personalizada de compras veganas según el tamaño de tu hogar y preferencias.
           </p>
+          <Link to="/data-sources#observaciones-profeco" className="inline-block mt-3 underline text-sm">Consultar referencias históricas de precios de Profeco</Link>
         </div>
 
         {step <= 3 && (
