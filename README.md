@@ -41,7 +41,7 @@ Una plataforma web dedicada a facilitar la transición hacia una alimentación b
 
 ### 🔄 Estado de los precios
 - **Precios de referencia**: El catálogo muestra observaciones publicadas. No se actualiza en tiempo real ni tiene una frecuencia de actualización garantizada.
-- **Automatización en pausa**: La tarea semanal comprueba que el navegador funciona. No consulta tiendas ni propone precios nuevos hasta que el extractor pueda comprobar la presentación en la fuente.
+- **Consulta automática activa, publicación de precios pendiente**: Profeco QQP se audita semanalmente (lunes 06:23 CDMX), con caché exacta y descarga acotada cuando cambia la fuente. La auditoría sólo lee datos y genera evidencia; no cambia el catálogo. Consulta el [estado de implementación](docs/specs/estado-implementacion-2026-11-29.md) y los [criterios de publicación](docs/fuentes-precios-automatizacion.md).
 - **Fechas**: El pie de página muestra la última observación publicada y cada producto indica su fecha cuando está registrada. Consulta cómo [interpretar los precios y las fechas](docs/precios-y-fechas.md).
 
 ## 🚀 Inicio Rápido

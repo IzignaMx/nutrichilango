@@ -15,10 +15,10 @@ Asegurar que cualquier código que llegue a producción pase por controles estri
 - **\`push\` a la rama \`main\`:** Se ejecuta automáticamente cada vez que se hace merge de un Pull Request o un push directo hacia la rama principal.
 
 ### ⚙️ Secuencia de Ejecución (Jobs)
-Corre en un entorno \`ubuntu-24.04\` bajo Node.js versión 22. Comprende los siguientes pasos clave, en un modelo de falla rústico (si un paso falla, se detiene el despliegue):
+Corre en un entorno \`ubuntu-24.04\` bajo Node.js versión 22. Comprende los siguientes pasos clave, con fallo temprano (si un paso falla, se detiene el despliegue):
 
 1. **Checkout & Setup (\`actions/checkout@v4\`, \`actions/setup-node@v4\`):** Clona el repositorio y prepara Node 22 utilizando caché de \`npm\` para agilizar las descargas en futuras ejecuciones.
-2. **Instalación de Dependencias:** Ejecuta \`npm ci\` (Clean Install), lo que asegura que las dependencias instaladas sean idénticas a las almacenadas en \`package-lock.json\`, garantizando congruencia en el build y evitando vulnerabilidades introducidas por subversiones (semver).
+2. **Instalación de Dependencias:** Ejecuta \`npm ci\` (Clean Install), lo que asegura que las dependencias instaladas sean idénticas a las almacenadas en \`package-lock.json\`, fijando las versiones reproducibles de las dependencias; esto no garantiza ausencia de vulnerabilidades.
 3. **Control de Calidad (Linting & Testing):**
    - Corre \`npm run lint\` (ESLint) para verificar estilos y convenciones estáticas en TypeScript/React.
    - Corre \`npm test\` (Vitest) para asegurar que la lógica de negocio, cálculos y reglas de integridad de datos pasen con éxito.
@@ -27,17 +27,11 @@ Corre en un entorno \`ubuntu-24.04\` bajo Node.js versión 22. Comprende los sig
 
 ---
 
-## 2. Auditoría semanal de fuentes (`weekly-update.yml`)
+## 2. Auditoría semanal de fuentes (`profeco-archive-audit.yml`)
 
-Se programa los lunes a las 12:23 UTC (06:23 CDMX), con ejecución manual disponible.
-Utiliza Ubuntu 24.04 y Python, sin instalar Chromium ni dependencias de npm. Verifica metadatos,
-diccionario y cabeceras de la fuente oficial Profeco QQP. Guarda un reporte temporal como
-artefacto por 14 días. Las pruebas locales del contrato se ejecutan en PRs que modifican
-el monitor; las consultas externas sólo ocurren fuera de PR.
+Cron único: lunes 12:23 UTC (06:23 CDMX); ejecución manual, push de cambios del lector y PR de cambios relevantes. Ubuntu 24.04, Python, límite de siete minutos, permisos de lectura. En PR se ejecutan fixtures sin consulta externa. En main se comprueban metadatos y diccionario, se intenta restaurar el resumen agregado por clave exacta y se descarga sólo cuando no hay resumen válido. Los artefactos `profeco-archive-evidence` y, en cron, `price-source-report` se conservan 14 días. El cron no publica precios.
 
-La publicación automática permanece detenida. No ejecuta el extractor anterior ni el actualizador,
-no crea PRs de datos y tiene permisos de sólo lectura. Ver
-[automatización de fuentes](fuentes-precios-automatizacion.md) para criterios de reactivación.
+`weekly-update.yml` conserva auditoría de metadatos manual y pruebas de PR, sin programación duplicada. No ejecuta el extractor ni el actualizador anteriores. Ver [automatización de fuentes](fuentes-precios-automatizacion.md) y [NUT-021](specs/NUT-021-mapeo-profeco.md).
 
 ## 3. Verificación de rutas en PR (`pages-smoke.yml`)
 

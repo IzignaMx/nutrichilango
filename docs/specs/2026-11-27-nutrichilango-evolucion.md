@@ -1,6 +1,8 @@
 # NutriChilango — especificación de producto y evolución
 **Estado:** propuesta inicial de desarrollo por especificaciones, 27/11/2026. No presupone aprobación de todos los módulos ni certificación nutricional. Base: #44–46, [auditoría general](../auditoria-general-2026-11-27.md), [fuentes de precios](../fuentes-precios-automatizacion.md) y [Despensa](../despensa.md). Cada etapa tiene especificación, pruebas y condición de salida antes de implementación y publicación.
 
+**Seguimiento de implementación:** [matriz del 29/11/2026](estado-implementacion-2026-11-29.md), con evidencias y brechas por ID. La especificación original conserva sus criterios de aceptación.
+
 ## 1. Propósito y resultado esperado
 
 Facilitar a habitantes de CDMX y zona metropolitana elegir, conseguir y preparar alimentos vegetales accesibles, familiares, variados y adecuados a sus circunstancias. La misión es favorecer una transición voluntaria sostenible y reducir la dependencia de ingredientes de origen animal, no juzgar a quien empieza ni prometer ahorros, equivalencia nutricional o resultados clínicos universales.
