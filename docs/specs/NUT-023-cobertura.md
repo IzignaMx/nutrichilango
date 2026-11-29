@@ -16,7 +16,7 @@
 | chicken-tacos-vs-jackfruit-tacos | animal-vs-homemade | Tacos de Pollo Deshebrado (4 piezas) | Tacos de Jackfruit al Pastor (4 piezas) | — | Pendiente: cantidades de receta y rendimiento |
 | chicken-vs-commercial-nuggets-1 | animal-vs-commercial | Pollo para Nuggets | Nuggets Plant-Based | nuggets | Ofertas enlazadas, verificar vigencia |
 | chicken-vs-homemade-mushroom-protein-1 | animal-vs-homemade | Pechuga de Pollo | Proteína Vegetal de Setas | — | Pendiente: cantidades de receta y rendimiento |
-| chicken-vs-homemade-nuggets-1 | animal-vs-homemade | Pollo para Nuggets | Nuggets Caseros de Lentejas | — | Pendiente: cantidades de receta y rendimiento |
+| chicken-vs-homemade-nuggets-1 | animal-vs-homemade | Pollo para Nuggets | Nuggets Caseros de Lentejas | — | 1 de 5 ingredientes documentados (NUT-002); pendiente cobertura y rendimiento |
 | chicken-vs-tempeh-1 | animal-vs-commercial | Pechuga de Pollo | Tempeh de Soya | chicken-tempeh | Ofertas enlazadas, verificar vigencia |
 | coconut-milk-1 | commercial-vs-commercial | Leche de Coco Natural | Leche de Coco Orgánica | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | commercial-vs-homemade-burger-1 | commercial-vs-homemade | Hamburguesa Plant-Based Comercial | Hamburguesa Casera de Frijoles | — | Pendiente: cantidades de receta y rendimiento |
@@ -26,7 +26,7 @@
 | fish-vs-homemade-mushroom-tuna-1 | animal-vs-homemade | Atún en Lata | Atún Vegetal Casero | — | Pendiente: cantidades de receta y rendimiento |
 | greek-yogurt-vs-coconut-yogurt | animal-vs-homemade | Yogurt Griego Natural | Yogurt de Coco Probiótico Casero | — | Pendiente: cantidades de receta y rendimiento |
 | ground-beef-vs-homemade-lentil-walnut-1 | animal-vs-homemade | Carne Molida de Res | Carne Vegetal de Lentejas y Nuez | — | Pendiente: cantidades de receta y rendimiento |
-| ground-beef-vs-lentil-bolognese | animal-vs-homemade | Carne Molida de Res (80/20) | Boloñesa de Lentejas Casera | — | Pendiente: cantidades de receta y rendimiento |
+| ground-beef-vs-lentil-bolognese | animal-vs-homemade | Carne Molida de Res (80/20) | Boloñesa de Lentejas Casera | — | 7 de 10 ingredientes documentados (NUT-002); pendiente cobertura y rendimiento |
 | hemp-seeds-1 | commercial-vs-commercial | Semillas de Hemp | Proteína de Hemp en Polvo | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | imported-vegan-meat-1 | commercial-vs-commercial | Beyond Burger Original | Impossible Burger | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | mexican-vegan-chorizo-1 | commercial-vs-homemade | Chorizo Vegano de Soya | Chorizo Vegetal Oaxaqueño | — | Pendiente: cantidades de receta y rendimiento |
@@ -68,3 +68,8 @@ Ocho fichas directas: Güd cheddar 400 g $110 (Vegan Label), Violife cheddar 227
 ## Sustituto de huevo con harina de garbanzo (29 de noviembre de 2026)
 
 Se documentaron seis ingredientes. El Edén $47/500 g y $88/kg, sin aplicar mayoreo; Semilla Selecta $0.12/g con selección de 250 g ($30); Gramínea $1.09/g con selección de 50 g ($54.50), Soi-Yah $109/70 g, Deligreen $248.60/100 g; cúrcuma y pimienta Great Value $32 por 80 y 65 g respectivamente. Agua y sal marina reutilizan referencias del 28 de noviembre. Las selecciones a granel son cantidades explícitas del selector, no envases fijos ni optimización de todos los gramajes posibles. Precios consultados en fichas públicas, no garantizan existencias ni incluyen envío. No se infiere rendimiento por huevo ni equivalencia nutricional.
+
+
+## Recetas de lentejas rojas (29 de noviembre de 2026)
+
+Boloñesa: siete de diez ingredientes con referencia directa. Lenteja roja Estado Natural $0.22/g, cantidad personalizada de 300 g; nuggets: 200 g (misma fuente). Se excluye Botánica Granel por señales ambiguas de disponibilidad, Mr Sabor por precio sin gramaje seleccionado verificable y Vena Orgánica por pesos contradictorios de 500 g y 1 kg. Zanahoria 454 g $26.90; Mutti pulpa triturada 400 g $75 (contiene sal) y doble concentrado 130 g $74; Cidacos 800 g $65 agotado, excluido; aceite de oliva Great Value 250 ml $58 y 1 L $153, ajo pelado 280 g $86; sal marina reutiliza fuente previa. La [ficha del fabricante Polpa](https://mutti-parma.com/es/productos/polpa/) confirma tomate triturado y sal. No se equipara cebolla por pieza ni ajo por dientes con peso desconocido. No se infiere la proporción de hierbas, agua/caldo de cocción, ni rendimiento; cebolla blanca, apio y mezcla de hierbas quedan pendientes. Los precios son consultas de fichas públicas y no cotizaciones, no incluyen envío. El pan molido de nuggets queda pendiente de identificación y composición verificable.
