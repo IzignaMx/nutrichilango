@@ -99,6 +99,15 @@ try {
     await context.route('**/*', (route) =>
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     const page = await context.newPage();
+    // Fixture only in browser smoke: never write a simulated audit date to dist.
+    await page.route(origin + '/price-audit-status.json', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        schemaVersion: 1, source: 'Profeco QQP', checkedAt: '2026-11-29T05:16:19.123Z',
+        coverageEnd: '2026-10-31', mode: 'validated-cache', catalogChanged: false,
+      }),
+    }));
     for (const [route, { name, level = 1 }] of headings) {
       const canonical = route === '/' ? '/' : `${route}/`;
       const expectedUrl = `${origin}${canonical}?verify=direct`;
@@ -114,6 +123,9 @@ try {
 
     await page.goto(origin + '/emprendimientos/');
     await page.getByRole('heading', { name: 'Nómada psy kitchen', exact: true }).waitFor();
+    await page.getByText(/Última consulta automática verificada: 28 de noviembre de 2026/).waitFor();
+    await page.getByText(/Cobertura de Profeco: 31 de octubre de 2026/).waitFor();
+    await page.getByText(/Última observación de precios publicada: 18 de octubre de 2026/).waitFor();
     const nomadaPhoto = page.getByRole('img', { name: /charolas de comida/i });
     await nomadaPhoto.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.images].some(img => img.alt.includes('Charolas de comida') && img.complete && img.naturalWidth === 480 && img.naturalHeight === 640));

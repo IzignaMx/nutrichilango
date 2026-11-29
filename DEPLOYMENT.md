@@ -13,7 +13,7 @@ NutriChilango utiliza **GitHub Actions** para automatizar el control de calidad 
 
 ### Permisos del repositorio
 
-El workflow de despliegue declara `contents: write` para publicar en `gh-pages`. Los workflows de auditoría de precios declaran `contents: read` y no persisten credenciales. No ampliar globalmente permisos de Actions sólo para la auditoría: comprobar las políticas del repositorio y mantener permisos mínimos por workflow. Verificar cualquier cambio de configuración antes de aplicarlo.
+El workflow de despliegue declara `contents: write` para publicar en `gh-pages`. Los colectores de auditoría de precios declaran `contents: read` y no persisten credenciales; el job separado de publicación de estado en gh-pages tiene permiso de escritura, sin editar datos de precios ni main. No ampliar globalmente permisos de Actions sólo para la auditoría: comprobar las políticas del repositorio y mantener permisos mínimos por workflow. Verificar cualquier cambio de configuración antes de aplicarlo.
 
 ## 📦 Build de Producción Local
 
@@ -69,6 +69,6 @@ entrada directa y recarga, además de un 404 para una ruta inexistente.
 
 El cron único vive en `.github/workflows/profeco-archive-audit.yml` (lunes 12:23 UTC / 06:23 CDMX), con ejecución manual y pruebas de PR. Usa Ubuntu 24.04 y Python, no Chromium ni npm. `weekly-update.yml` conserva consulta de metadatos manual y pruebas de PR, sin segundo cron.
 
-Se comprueban metadatos y diccionario, cabeceras, huella exacta y resumen agregado en caché. Cuando no hay caché válida, se descarga el archivo oficial dentro de límites y se inspecciona el miembro de la última quincena cubierta. Los artefactos viven 14 días y nunca modifican los precios publicados. La actualización de catálogo continúa pendiente de moneda, identidad, establecimiento, fecha y revisión de candidatos; no reactivar el extractor histórico ni aprobar escrituras por una bandera.
+Se comprueban metadatos y diccionario, cabeceras, huella exacta y resumen agregado en caché. Cuando no hay caché válida, se descarga el archivo oficial dentro de límites y se inspecciona el miembro de la última quincena cubierta. Los artefactos de evidencia viven 14 días y nunca modifican los precios publicados. El estado mínimo de consulta se publica en gh-pages sólo si el run es válido, conserva el último resultado y no cambia la fecha de observación del catálogo. La actualización de catálogo continúa pendiente de moneda, identidad, establecimiento, fecha y revisión de candidatos; no reactivar el extractor histórico ni aprobar escrituras por una bandera.
 
 Después de cada cambio del lector, verificar un run real de main; después, verificar la siguiente ejecución por cron. Ver [automatización de fuentes](docs/fuentes-precios-automatizacion.md) y [NUT-021](docs/specs/NUT-021-mapeo-profeco.md).
