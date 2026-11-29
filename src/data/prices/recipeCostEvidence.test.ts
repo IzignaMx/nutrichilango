@@ -58,6 +58,21 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.rows[0].offer?.id).toBe('eden-chickpea-1000');
     expect(result.lowerOutlay?.rows[0].offer?.id).toBe('semilla-chickpea-250');
   });
+  it('conserva cobertura parcial de recetas de lentejas y excluye ofertas agotadas', () => {
+    const [bolognese, nuggets] = [{"id":"lentil-bolognese-1","ingredients":[{"name":"Lentejas rojas","amount":300,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Cebolla blanca","amount":200,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Zanahoria","amount":150,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Apio","amount":100,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Jitomate triturado","amount":400,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Pasta de tomate","amount":60,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Aceite de oliva","amount":30,"unit":"ml","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Ajo","amount":15,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Hierbas secas (orégano, albahaca)","amount":5,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Sal marina","amount":8,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""}]},{"id":"lentil-nuggets-1","ingredients":[{"name":"Lentejas rojas","amount":200,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Pan molido integral","amount":100,"unit":"g","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Cebolla","amount":1,"unit":"pieza","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Ajo","amount":3,"unit":"dientes","pricePerUnit":0,"totalCost":0,"source":""},{"name":"Especias (comino, pimentón)","amount":1,"unit":"porción","pricePerUnit":0,"totalCost":0,"source":""}]}];
+    const result = recipeCostEvidence(bolognese)!;
+    expect(result.complete).toBe(false);
+    expect(result.matched).toBe(7);
+    expect(result.subtotal).toBeCloseTo(193.42532087589356);
+    expect(result.basketCost).toBeCloseTo(501.9);
+    expect(result.lowerOutlay?.basketCost).toBeCloseTo(406.9);
+    expect(result.rows.find(r => r.ingredient.name === 'Jitomate triturado')?.offer?.id).toBe('walmart-mutti-polpa-400');
+    expect(result.rows.find(r => r.ingredient.name === 'Hierbas secas (orégano, albahaca)')?.proportionalCost).toBeNull();
+    const nuggetResult = recipeCostEvidence(nuggets)!;
+    expect(nuggetResult.matched).toBe(1);
+    expect(nuggetResult.complete).toBe(false);
+    expect(nuggetResult.subtotal).toBeCloseTo(44);
+  });
   it('cuenta todos los paquetes necesarios antes de elegir el menor desembolso', () => {
     const ingredient = { name: 'Ingrediente', amount: 200, unit: 'g', pricePerUnit: 0, totalCost: 0, source: '' };
     const common = { name: 'Ingrediente', unit: 'g' as const, source: 'Tienda', url: 'https://example.com/item', consultedOn: '2026-11-28', availability: 'listed' as const };

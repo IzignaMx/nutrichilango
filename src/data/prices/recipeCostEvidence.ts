@@ -71,6 +71,32 @@ export const recipeIngredientMatches: readonly IngredientMatch[] = [
   { recipeId: 'chickpea-egg-1', name: 'Pimienta negra', amount: 1, unit: 'g', offers: [
     {"id":"walmart-pepper-65","name":"Pimienta negra Great Value molida","priceMXN":32,"amount":65,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/pimienta-negra-great-value-molida-65-g/00750179160132?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
   ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Lentejas rojas', amount: 300, unit: 'g', offers: [
+    {"id":"estado-lentejaroja-300","name":"Lenteja roja a granel (selección 300 g)","priceMXN":66,"amount":300,"unit":"g","source":"Estado Natural","url":"https://estadonatural.com.mx/products/lenteja-roja","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-nuggets-1', name: 'Lentejas rojas', amount: 200, unit: 'g', offers: [
+    {"id":"estado-lentejaroja-200","name":"Lenteja roja a granel (selección 200 g)","priceMXN":44,"amount":200,"unit":"g","source":"Estado Natural","url":"https://estadonatural.com.mx/products/lenteja-roja","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Zanahoria', amount: 150, unit: 'g', offers: [
+    {"id":"walmart-carrot-454","name":"Zanahoria selecta en charola","priceMXN":26.9,"amount":454,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/zanahoria-selecta-en-charola-454-g/00750302179900?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Jitomate triturado', amount: 400, unit: 'g', offers: [
+    {"id":"walmart-mutti-polpa-400","name":"Pulpa de tomate Mutti (triturado con sal)","priceMXN":75,"amount":400,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/pulpa-de-tomate-mutti-400-g/00000008004255","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"walmart-cidacos-800","name":"Tomate triturado Cidacos extra","priceMXN":65,"amount":800,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/tomate-triturado-cidacos-extra-800-g/00841031314162?classType=REGULAR","consultedOn":"2026-11-29","availability":"unavailable"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Pasta de tomate', amount: 60, unit: 'g', offers: [
+    {"id":"walmart-mutti-paste-130","name":"Pasta de tomate Mutti doble concentrado","priceMXN":74,"amount":130,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/pasta-de-tomate-mutti-doble-concentrado-130-g/00000008004253?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Aceite de oliva', amount: 30, unit: 'ml', offers: [
+    {"id":"walmart-gv-olive-250","name":"Aceite de oliva extra virgen Great Value","priceMXN":58,"amount":250,"unit":"ml","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/aceite-de-oliva-great-value-extra-virgen-250-ml/00750649501268","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"walmart-gv-olive-1000","name":"Aceite de oliva Great Value amarillo","priceMXN":153,"amount":1000,"unit":"ml","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/aceite-de-oliva-great-value-amarillo-1-l/00750649501272","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Ajo', amount: 15, unit: 'g', offers: [
+    {"id":"walmart-mrlucky-garlic-280","name":"Ajo pelado Mr. Lucky","priceMXN":86,"amount":280,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/ajo-pelado-280-g/00079663107122?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'lentil-bolognese-1', name: 'Sal marina', amount: 8, unit: 'g', offers: [
+    {"id":"walmart-salsol-900","name":"Sal Sol sal de mar fina yodada fluorada","priceMXN":21,"amount":900,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/Sal-de-Mar-Sal-Sol-grano-fino-yodada-fluorada-900-g/00750303041212","consultedOn":"2026-11-28","availability":"listed"},
+  ] },
 ];
 
 type IngredientRow = {
