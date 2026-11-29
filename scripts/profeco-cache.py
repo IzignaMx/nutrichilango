@@ -13,7 +13,7 @@ SUMMARY_FIELDS = ("status", "catalogChanged", "publicationEligible", "checkedAt"
                   "archiveBytes", "member", "memberSha256", "periodEnd", "periodStart", "rowsExamined",
                   "cdmxRows", "validSyntaxRows", "rejectedRows")
 HASH = re.compile(r"[a-f0-9]{64}")
-MAX_JSON = 262_144
+MAX_JSON = 8_388_608
 
 
 def fingerprint(source, reader_digest):

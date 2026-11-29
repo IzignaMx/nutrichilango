@@ -1,4 +1,5 @@
-import observations from '@/data/prices/profeco-observations.json';
+import { useProfecoPublication } from '@/data/profeco-publication';
+import historical from '@/data/prices/profeco-observations.json';
 
 const labels: Record<string, string> = {
   'cj-vinegar-1l': 'Vinagre blanco de caña',
@@ -8,10 +9,13 @@ const labels: Record<string, string> = {
 };
 
 export default function ProfecoObservations() {
+  const publication = useProfecoPublication();
+  const observations = publication ?? historical;
+  const dates = observations.rows.map(row => row.observedDate).sort();
   return (
     <section id="observaciones-profeco" aria-labelledby="profeco-observations-heading" className="mb-16 space-y-4 scroll-mt-24">
       <h2 id="profeco-observations-heading" className="text-2xl font-bold text-foreground">Observaciones históricas de Profeco en CDMX</h2>
-      <p className="text-muted-foreground">Selección revisada de 20 registros de cuatro productos. Son precios al menudeo captados del 28 al 30 de octubre de 2026, no ofertas vigentes ni una búsqueda exhaustiva del menor precio. Confirma disponibilidad y precio en el establecimiento. Los importes no sustituyen los estimados de despensa.</p>
+      <p className="text-muted-foreground">{publication ? 'Publicación verificada' : 'Selección histórica inicial'} de {observations.rows.length} registros de cuatro productos. Son precios al menudeo captados del {dates[0]} al {dates[dates.length - 1]}, no ofertas vigentes ni una búsqueda exhaustiva del menor precio. Confirma disponibilidad y precio en el establecimiento. Los importes no sustituyen los estimados de despensa.</p>
       <p className="text-sm text-muted-foreground">Moneda interpretada como pesos mexicanos según las publicaciones del programa QQP; el diccionario del archivo no contiene un campo de moneda. <a className="underline" href="https://www.gob.mx/profeco/prensa/quien-es-quien-en-los-precios-del-frijol-negro-y-el-arroz?idiom=es-MX">Referencia oficial en pesos</a>.</p>
       {Object.entries(labels).map(([id, label]) => (
         <div key={id} className="rounded-lg border bg-card p-4 space-y-3">
@@ -29,7 +33,7 @@ export default function ProfecoObservations() {
           </ul>
         </div>
       ))}
-      <p className="text-sm break-words"><a className="underline" href={observations.sourceUrl}>Archivo oficial Profeco QQP</a> · Miembro {observations.member} · <a className="underline" href="https://github.com/IzignaMx/nutrichilango/actions/runs/46228401086">Auditoría de origen</a></p>
+      <p className="text-sm break-words"><a className="underline" href={observations.sourceUrl}>Archivo oficial Profeco QQP</a> · Miembro {observations.member} · <a className="underline" href={publication ? `https://github.com/IzignaMx/nutrichilango/actions/runs/${publication.evidenceRun}` : 'https://github.com/IzignaMx/nutrichilango/actions/runs/46228401086'}>Auditoría de origen</a></p>
     </section>
   );
 }

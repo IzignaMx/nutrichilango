@@ -273,7 +273,7 @@ def mapped_report(mapping):
                                 "storeDateGroups": len(groups), "conflictedGroups": sum(len(prices) > 1 for prices in groups.values()),
                                 "unconflictedGroups": len(valid), "latestObservedDate": valid[0][0][-1] if valid else None,
                                 "currencyVerified": False, "publicationEligible": False}
-        evidence[candidate_id] = [record for _, record in valid[:MAX_EXAMPLES_PER_LABEL]]
+        evidence[candidate_id] = [record for _, record in valid]
     return audits, evidence
 
 

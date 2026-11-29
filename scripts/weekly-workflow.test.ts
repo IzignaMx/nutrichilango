@@ -14,7 +14,7 @@ describe('Contrato de actualización semanal', () => {
     expect(archiveWorkflow.match(/- cron:/g) ?? []).toHaveLength(1);
     expect(archiveWorkflow).toContain('permissions:\n  contents: read');
     expect(archiveWorkflow).toContain('persist-credentials: false');
-    expect(archiveWorkflow).toContain('steps.cache-read.outputs.reused != \'true\'');
+    expect(archiveWorkflow).toContain('steps.publication-cache.outputs.reusable != \'true\'');
     expect(archiveWorkflow).toContain('name: price-source-report');
     expect(archiveWorkflow).not.toContain('create-pull-request');
     const [readOnly, publisher] = archiveWorkflow.split('\n  publish-status:');
@@ -22,12 +22,13 @@ describe('Contrato de actualización semanal', () => {
     expect(publisher).toContain('needs: inspect-archive');
     expect(publisher).toContain("if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'");
     expect(publisher).toContain('contents: write');
-    expect(publisher).toContain('git -C site add -- price-audit-status.json');
+    expect(publisher).toContain('git -C site add -- profeco-published.json');
+    expect(publisher).toContain('source/scripts/profeco-publication.py update');
     expect(publisher).toContain('git -C site push origin HEAD:gh-pages');
     const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
     expect(publisher).toContain('group: nutrichilango-pages-publish');
     expect(deploy).toContain('group: nutrichilango-pages-publish');
-    expect(deploy).toContain('cp "$RUNNER_TEMP/preserved-price-audit-status.json" dist/price-audit-status.json');
+    expect(deploy).toContain('cp "$RUNNER_TEMP/preserved-profeco-published.json" dist/profeco-published.json');
     expect(deploy).toContain('node --test scripts/lib/price-*.node.mjs');
     expect(deploy).toContain('tsc -p tsconfig.app.json');
     expect(deploy).toContain('tsc -p tsconfig.node.json');

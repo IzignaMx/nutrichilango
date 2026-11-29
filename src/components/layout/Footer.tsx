@@ -1,33 +1,15 @@
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { Mail, Facebook } from 'lucide-react';
-import { siteMetadata } from '@/data/metadata';
 import { formatPriceObservationDate } from '@/data/price-observation-date';
-import { parsePriceAuditStatus, type PriceAuditStatus } from '@/data/price-audit-status';
+import { useProfecoPublication } from '@/data/profeco-publication';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
-  const [audit, setAudit] = useState<PriceAuditStatus | null>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 5000);
-    void (async () => {
-      try {
-        const response = await fetch('/price-audit-status.json', { cache: 'no-store', signal: controller.signal });
-        if (!response.ok) return;
-        const result = parsePriceAuditStatus(await response.json());
-        if (!controller.signal.aborted) setAudit(result);
-      } catch {
-        // A failed request never changes the published observation date.
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    })();
-    return () => { window.clearTimeout(timeout); controller.abort(); };
-  }, []);
+  const audit = useProfecoPublication()?.status;
 
   return (
     <footer className="bg-gradient-to-r from-brand-primary to-brand-primary-light text-primary-foreground mt-8 md:mt-16" role="contentinfo">
@@ -159,13 +141,13 @@ const Footer: React.FC = () => {
           <div className="text-sm text-primary-foreground/70">
             <p>© {currentYear} NutriChilango. Todos los derechos reservados.</p>
             <p className="mt-1">
-              Última observación de precios publicada: {formatPriceObservationDate(siteMetadata.lastUpdated)}
+              Última verificación de precios publicada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
             <p className="mt-1">
               Última consulta automática verificada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
             {audit && <p className="mt-1">
-              Cobertura de Profeco: {formatPriceObservationDate(`${audit.coverageEnd}T12:00:00Z`)} (consulta de fuente, no publicación de precios).
+              Cobertura de Profeco: {formatPriceObservationDate(`${audit.coverageEnd}T12:00:00Z`)} (fecha de cobertura de la fuente, no vigencia de precios).
             </p>}
           </div>
           

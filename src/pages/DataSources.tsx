@@ -51,7 +51,7 @@ const DataSources: React.FC = () => {
             </CardHeader>
             <CardContent className="space-y-8">
               <p className="text-muted-foreground">
-                La auditoría automática semanal de Profeco verifica la fuente y su cobertura. La actualización automática de precios está en pausa: la incorporación de precios es revisada por separado. No consultamos precios en tiempo real ni garantizamos una frecuencia de actualización de los precios publicados.
+                La auditoría automática semanal de Profeco verifica la fuente y su cobertura. La actualización automática de precios del catálogo comparativo está en pausa. Las cuatro identidades aprobadas de Profeco se publican por separado tras verificar cada registro. No consultamos precios en tiempo real ni garantizamos una frecuencia de actualización de los precios publicados.
                 Antes de comprar, confirma el precio y la presentación con la tienda.
               </p>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
