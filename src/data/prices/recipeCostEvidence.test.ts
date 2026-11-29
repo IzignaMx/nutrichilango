@@ -40,6 +40,24 @@ describe('Estimaciones de receta con fuentes', () => {
     expect(result.lowerOutlay?.rows[1].offer).toBeUndefined();
     expect(result.lowerOutlay?.purchases.find(purchase => purchase.offer.id === 'walmart-murralh-125')?.packages).toBe(1);
   });
+  it('documenta seis ingredientes de harina de garbanzo sin inferir rendimiento', () => {
+    const ingredients = [
+      { name: 'Harina de garbanzo', amount: 180, unit: 'g' },
+      { name: 'Agua', amount: 480, unit: 'ml' },
+      { name: 'Levadura nutricional', amount: 24, unit: 'g' },
+      { name: 'Sal marina', amount: 6, unit: 'g' },
+      { name: 'Cúrcuma en polvo', amount: 3, unit: 'g' },
+      { name: 'Pimienta negra', amount: 1, unit: 'g' },
+    ].map(ingredient => ({ ...ingredient, pricePerUnit: 0, totalCost: 0, source: '' }));
+    const result = recipeCostEvidence({ id: 'chickpea-egg-1', ingredients })!;
+    expect(result.complete).toBe(true);
+    expect(result.matched).toBe(6);
+    expect(result.subtotal).toBeCloseTo(46.04030769230769);
+    expect(result.basketCost).toBeCloseTo(250.5);
+    expect(result.lowerOutlay?.basketCost).toBeCloseTo(192.5);
+    expect(result.rows[0].offer?.id).toBe('eden-chickpea-1000');
+    expect(result.lowerOutlay?.rows[0].offer?.id).toBe('semilla-chickpea-250');
+  });
   it('cuenta todos los paquetes necesarios antes de elegir el menor desembolso', () => {
     const ingredient = { name: 'Ingrediente', amount: 200, unit: 'g', pricePerUnit: 0, totalCost: 0, source: '' };
     const common = { name: 'Ingrediente', unit: 'g' as const, source: 'Tienda', url: 'https://example.com/item', consultedOn: '2026-11-28', availability: 'listed' as const };

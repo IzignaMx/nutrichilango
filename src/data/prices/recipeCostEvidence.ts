@@ -49,6 +49,28 @@ export const recipeIngredientMatches: readonly IngredientMatch[] = [
   { recipeId: 'almond-milk-1', name: 'Sal marina', amount: 2, unit: 'g', offers: [
     {"id":"walmart-salsol-900","name":"Sal Sol sal de mar fina yodada fluorada","priceMXN":21,"amount":900,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/Sal-de-Mar-Sal-Sol-grano-fino-yodada-fluorada-900-g/00750303041212","consultedOn":"2026-11-28","availability":"listed"},
   ] },
+  { recipeId: 'chickpea-egg-1', name: 'Harina de garbanzo', amount: 180, unit: 'g', offers: [
+    {"id":"eden-chickpea-500","name":"Harina de garbanzo El Edén","priceMXN":47,"amount":500,"unit":"g","source":"El Edén","url":"https://eledenmx.com/productos/reposteria-y-panificacion/harina-de-garbanzo","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"eden-chickpea-1000","name":"Harina de garbanzo El Edén","priceMXN":88,"amount":1000,"unit":"g","source":"El Edén","url":"https://eledenmx.com/productos/reposteria-y-panificacion/harina-de-garbanzo","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"semilla-chickpea-250","name":"Harina de garbanzo a granel (selección 250 g)","priceMXN":30,"amount":250,"unit":"g","source":"Semilla Selecta (Condesa/Roma Norte, CDMX)","url":"https://semillaselecta.com/products/harina-de-garbanzo","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'chickpea-egg-1', name: 'Agua', amount: 480, unit: 'ml', offers: [
+    { id: 'walmart-epura-5l', name: 'Agua purificada Epura', priceMXN: 23, amount: 5000, unit: 'ml', source: 'Walmart en línea', url: 'https://www.walmart.com.mx/ip/Agua-Epura-5-l/00750108680113', consultedOn: date, availability: 'listed' },
+  ] },
+  { recipeId: 'chickpea-egg-1', name: 'Levadura nutricional', amount: 24, unit: 'g', offers: [
+    {"id":"graminea-nutritionyeast-50","name":"Levadura nutricional a granel (selección 50 g)","priceMXN":54.5,"amount":50,"unit":"g","source":"Gramínea","url":"https://graminea.mx/products/levadura-nutricional","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"veganlabel-soiyah-70","name":"Levadura nutricional Soi-Yah","priceMXN":109,"amount":70,"unit":"g","source":"Vegan Label","url":"https://www.veganlabel.mx/products/levadura-nutricional-soi-yah-70-g","consultedOn":"2026-11-29","availability":"listed"},
+    {"id":"deligreen-yeast-100","name":"Levadura nutricional Deligreen","priceMXN":248.6,"amount":100,"unit":"g","source":"Walmart Marketplace (Deligreen México)","url":"https://www.walmart.com.mx/ip/levadura-nutricional-100-g/00750303046052?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'chickpea-egg-1', name: 'Sal marina', amount: 6, unit: 'g', offers: [
+    {"id":"walmart-salsol-900","name":"Sal Sol sal de mar fina yodada fluorada","priceMXN":21,"amount":900,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/Sal-de-Mar-Sal-Sol-grano-fino-yodada-fluorada-900-g/00750303041212","consultedOn":"2026-11-28","availability":"listed"},
+  ] },
+  { recipeId: 'chickpea-egg-1', name: 'Cúrcuma en polvo', amount: 3, unit: 'g', offers: [
+    {"id":"walmart-turmeric-80","name":"Cúrcuma Great Value molida","priceMXN":32,"amount":80,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/curcuma-great-value-molida-80-g/00750649500870?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
+  { recipeId: 'chickpea-egg-1', name: 'Pimienta negra', amount: 1, unit: 'g', offers: [
+    {"id":"walmart-pepper-65","name":"Pimienta negra Great Value molida","priceMXN":32,"amount":65,"unit":"g","source":"Walmart en línea","url":"https://www.walmart.com.mx/ip/pimienta-negra-great-value-molida-65-g/00750179160132?classType=REGULAR","consultedOn":"2026-11-29","availability":"listed"},
+  ] },
 ];
 
 type IngredientRow = {

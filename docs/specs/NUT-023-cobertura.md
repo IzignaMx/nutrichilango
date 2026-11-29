@@ -21,7 +21,7 @@
 | coconut-milk-1 | commercial-vs-commercial | Leche de Coco Natural | Leche de Coco Orgánica | — | Pendiente: identidad, precio y disponibilidad de ambos lados |
 | commercial-vs-homemade-burger-1 | commercial-vs-homemade | Hamburguesa Plant-Based Comercial | Hamburguesa Casera de Frijoles | — | Pendiente: cantidades de receta y rendimiento |
 | commercial-vs-homemade-tofu-1 | commercial-vs-homemade | Tofu Comercial | Tofu Casero | — | Ingredientes documentados (NUT-002); pendiente rendimiento y costo comercial equivalente |
-| eggs-vs-homemade-chickpea-flour-1 | animal-vs-homemade | Huevos de Gallina | Sustituto de Huevo de Harina de Garbanzo | — | Pendiente: cantidades de receta y rendimiento |
+| eggs-vs-homemade-chickpea-flour-1 | animal-vs-homemade | Huevos de Gallina | Sustituto de Huevo de Harina de Garbanzo | — | 6 de 6 ingredientes documentados (NUT-002); pendiente rendimiento |
 | fermented-cashew-cheese-1 | commercial-vs-homemade | Queso de Anacardo Fermentado | Queso Vegano Artesanal Tipo Azul | — | Pendiente: cantidades de receta y rendimiento |
 | fish-vs-homemade-mushroom-tuna-1 | animal-vs-homemade | Atún en Lata | Atún Vegetal Casero | — | Pendiente: cantidades de receta y rendimiento |
 | greek-yogurt-vs-coconut-yogurt | animal-vs-homemade | Yogurt Griego Natural | Yogurt de Coco Probiótico Casero | — | Pendiente: cantidades de receta y rendimiento |
@@ -63,3 +63,8 @@ Se documentaron siete fichas directas de tofu con pesos comerciales. House Foods
 ## Quesos vegetales tipo cheddar y mozzarella (28 de noviembre de 2026)
 
 Ocho fichas directas: Güd cheddar 400 g $110 (Vegan Label), Violife cheddar 227 g $129 (copia antigua, fuera del ranking), Violife cheddar 200 g $119 regular (agotado); Veggie Delicatessen mozzarella 250 g $80, Q-Foods mozzarella 500 g $129 y 1 kg $245, Güd mozzarella rallado 1 kg $206 y Violife mozzarella rallado 227 g $119 regular. Rebajas sin vigencia excluidas. Güd 1 kg declara posible presencia de leche y soya; verificar alérgenos. Se dejó fuera Güd mozzarella 400 g porque su ficha repite ingredientes de cheddar. No se mezclan dips, rebanadas de tipo americano ni mezclas de variedades. Para avena/macadamia, las bebidas de avena tienen referencias pero la macadamia disponible en Oaxaca no se ofrece en CDMX y Milkadamia en Rappi aparecía agotada; pendiente de fuente local.
+
+
+## Sustituto de huevo con harina de garbanzo (29 de noviembre de 2026)
+
+Se documentaron seis ingredientes. El Edén $47/500 g y $88/kg, sin aplicar mayoreo; Semilla Selecta $0.12/g con selección de 250 g ($30); Gramínea $1.09/g con selección de 50 g ($54.50), Soi-Yah $109/70 g, Deligreen $248.60/100 g; cúrcuma y pimienta Great Value $32 por 80 y 65 g respectivamente. Agua y sal marina reutilizan referencias del 28 de noviembre. Las selecciones a granel son cantidades explícitas del selector, no envases fijos ni optimización de todos los gramajes posibles. Precios consultados en fichas públicas, no garantizan existencias ni incluyen envío. No se infiere rendimiento por huevo ni equivalencia nutricional.
