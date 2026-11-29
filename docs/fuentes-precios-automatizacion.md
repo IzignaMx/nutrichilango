@@ -23,3 +23,10 @@ La consulta informa la última fecha cubierta y su antigüedad en días. El umbr
 - Comercios especializados: enlaces directos y fuentes autorizadas por producto, presentación, moneda y canal; conservar por separado cotizaciones de venta en línea y precios en sucursal. No inferir existencias de una URL. Si no existe acceso autorizado o los datos son ambiguos, dejar pendiente la fuente.
 
 No usar proxies, técnicas de ocultación ni runners personales para eludir restricciones de las fuentes. No mezclar promedios o precios de mayoreo con precios de venta al público ni convertir estimaciones de despensa en cotizaciones. El objetivo es cobertura verificable, no cantidad de precios.
+
+
+## Estado público del runner (NUT-020, fecha de consulta)
+
+El pie de página distingue última observación publicada (metadatos de catálogo), última consulta automática verificada (fecha de la consulta de metadatos del run exitoso, en hora CDMX), y fecha de cobertura de Profeco. Una consulta no renueva precios. El archivo `/price-audit-status.json` contiene sólo seis campos de estado, ninguna fila ni precio. Se deriva únicamente de reportes coherentes y completos de metadatos y archivo (o caché validada), con cero rechazos de sintaxis locales. Una ejecución fallida no avanza la fecha; ausencia, JSON inválido o red no disponible generan estado explícito sin afectar el catálogo.
+
+El colector conserva `contents: read`. Un job separado en main, dependiente de su éxito, publica sólo ese JSON en gh-pages, con permiso de escritura limitado al job y commit no forzado. No escribe main, no crea PR ni publica importes. Valida el archivo, impide reemplazo por una consulta anterior y prepara sólo la ruta exacta. El despliegue normal preserva el estado validado y comparte un grupo de concurrencia con el publicador; un fallo conserva la última evidencia válida y no genera fecha actual ficticia. El cron queda único. La primera publicación se verifica en el dominio público; fecha de observación histórica y cobertura permanecen distintas. Las pruebas de navegador utilizan una respuesta sintética interceptada sólo en CI, no en el build.

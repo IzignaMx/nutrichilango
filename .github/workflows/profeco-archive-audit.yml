@@ -11,15 +11,18 @@ on:
       - 'scripts/inspect-profeco-archive.py'
       - 'scripts/audit-price-sources.py'
       - 'scripts/profeco-cache.py'
+      - 'scripts/price-audit-status.py'
   pull_request:
     paths:
       - '.github/workflows/profeco-archive-audit.yml'
       - 'scripts/inspect-profeco-archive.py'
       - 'scripts/audit-price-sources.py'
       - 'scripts/profeco-cache.py'
+      - 'scripts/price-audit-status.py'
       - 'scripts/test_inspect_profeco_archive.py'
       - 'scripts/test_audit_price_sources.py'
       - 'scripts/test_profeco_cache.py'
+      - 'scripts/test_price_audit_status.py'
 
 permissions:
   contents: read
@@ -41,6 +44,7 @@ jobs:
           python3 -m unittest discover -s scripts -p 'test_inspect_profeco_archive.py'
           python3 -m unittest discover -s scripts -p 'test_audit_price_sources.py'
           python3 -m unittest discover -s scripts -p 'test_profeco_cache.py'
+          python3 -m unittest discover -s scripts -p 'test_price_audit_status.py'
       - name: Verify source metadata
         if: github.event_name != 'pull_request'
         run: python3 scripts/audit-price-sources.py "$RUNNER_TEMP/price-source-report.json"
@@ -116,3 +120,52 @@ jobs:
           path: ${{ runner.temp }}/price-source-report.json
           retention-days: 14
           if-no-files-found: error
+
+      - name: Build verified public status
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 scripts/price-audit-status.py create "$RUNNER_TEMP/price-source-report.json" "$RUNNER_TEMP/profeco-archive-sample.json" "$RUNNER_TEMP/public-status/price-audit-status.json"
+      - name: Upload public status only
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-audit-public-status
+          path: ${{ runner.temp }}/public-status/price-audit-status.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish-status:
+    needs: inspect-archive
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: nutrichilango-pages-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: price-audit-public-status
+          path: ${{ runner.temp }}/public-status
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Publish only verified audit status
+        run: |
+          test ! -L site/price-audit-status.json
+          python3 source/scripts/price-audit-status.py update "$RUNNER_TEMP/public-status/price-audit-status.json" site/price-audit-status.json
+          git -C site add -- price-audit-status.json
+          if git -C site diff --cached --quiet; then
+            echo 'Public status already current.'
+          else
+            test "$(git -C site diff --cached --name-only)" = price-audit-status.json
+            git -C site -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore: publish verified price audit status'
+            git -C site push origin HEAD:gh-pages
+          fi

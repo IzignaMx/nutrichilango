@@ -11,6 +11,9 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-24.04
+    concurrency:
+      group: nutrichilango-pages-publish
+      cancel-in-progress: false
 
     steps:
       - name: Checkout 🛎️
@@ -31,8 +34,25 @@ jobs:
       - name: Test 🧪
         run: npm test
 
+      - name: Run native price tests
+        run: node --test scripts/lib/price-*.node.mjs
+
+      - name: Check TypeScript projects
+        run: |
+          npm exec --no -- tsc -p tsconfig.app.json --pretty false
+          npm exec --no -- tsc -p tsconfig.node.json --pretty false
+
       - name: Build 🏗️
         run: npm run build
+
+      - name: Preserve latest verified audit status
+        run: |
+          git fetch --no-tags --depth=1 origin gh-pages
+          if git cat-file -e FETCH_HEAD:price-audit-status.json 2>/dev/null; then
+            git show FETCH_HEAD:price-audit-status.json > "$RUNNER_TEMP/preserved-price-audit-status.json"
+            python3 scripts/price-audit-status.py validate "$RUNNER_TEMP/preserved-price-audit-status.json"
+            cp "$RUNNER_TEMP/preserved-price-audit-status.json" dist/price-audit-status.json
+          fi
 
       - name: Deploy 🚀
         uses: peaceiris/actions-gh-pages@v4
