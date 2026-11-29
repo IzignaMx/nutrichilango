@@ -54,6 +54,12 @@ jobs:
             cp "$RUNNER_TEMP/preserved-price-audit-status.json" dist/price-audit-status.json
           fi
 
+          if git cat-file -e FETCH_HEAD:profeco-published.json 2>/dev/null; then
+            git show FETCH_HEAD:profeco-published.json > "$RUNNER_TEMP/preserved-profeco-published.json"
+            python3 scripts/profeco-publication.py validate "$RUNNER_TEMP/preserved-profeco-published.json"
+            cp "$RUNNER_TEMP/preserved-profeco-published.json" dist/profeco-published.json
+          fi
+
       - name: Deploy 🚀
         uses: peaceiris/actions-gh-pages@v4
         with:
