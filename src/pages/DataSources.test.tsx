@@ -21,3 +21,15 @@ it('permite abrir fuentes oficiales y distingue referencias de verificación ind
   expect(screen.getByText(/esa trazabilidad está pendiente/i)).toBeTruthy();
   expect(screen.queryByText(/recetas validadas por la comunidad/i)).toBeNull();
 });
+
+it('muestra registros históricos separados del catálogo sin afirmar ofertas vigentes', () => {
+  render(<DataSources />);
+  const section = screen.getByRole('region', { name: 'Observaciones históricas de Profeco en CDMX' });
+  expect(section.textContent).toContain('20 registros');
+  expect(section.textContent).toContain('no ofertas vigentes');
+  expect(section.textContent).toContain('$24.00 MXN');
+  expect(section.textContent).toContain('Registro CSV 164344');
+  expect(section.textContent).toContain('2026-10-28');
+  expect(section.textContent).toContain('Local 176');
+  expect(section.textContent).toContain('no contiene un campo de moneda');
+});
