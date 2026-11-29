@@ -1,22 +1,16 @@
 # Directorio de Emprendimientos Plant-Based
 
-## Descripción
-Landing page "Próximamente" para futuro directorio de negocios veganos y plant-based en CDMX, con sistema de registro temprano vía mailto.
+## Estado actual
 
-## Funcionalidades actuales
-- Hero section con llamada a la acción
-- Grid de categorías placeholder
-- Tarjetas de negocio skeleton para mostrar la visión
-- Sistema de contacto pre-rellenado vía mailto
-- Sección de beneficios para early adopters
+La ruta /emprendimientos muestra el primer emprendimiento real, Nómada psy kitchen, con imagen utilizada con autorización, referencias públicas y fecha de verificación. El resto de la expansión se mantiene como futura capacidad; no presentar placeholders como negocios reales.
 
-## Componentes
-- `BusinessCard`: Componente reutilizable para futura implementación
-- Grid responsive de categorías y placeholders
-- Sistema de contacto integrado
+Ver [NUT-050: primer registro](specs/NUT-050-directorio-nomada.md).
 
-## Extensibilidad futura
-- Base de datos de negocios
-- Sistema de filtros y búsqueda  
-- Perfiles detallados de emprendimientos
-- Sistema de valoraciones y reseñas
+## Pendientes
+
+- Incorporar negocios con identidad, zona, canal y referencias verificables; revisar autorización de imágenes y evitar inventar precios u horarios.
+- Filtros por zona, tipo y rango de precio únicamente cuando exista información suficiente; estado vacío explícito.
+- Canal de correcciones voluntarias y revisión editorial previa a publicación; no publicar aportaciones sin consentimiento.
+- Sin valoraciones, perfiles de usuario o base de datos obligatoria hasta que exista necesidad y especificación.
+
+No afirmar certificación vegana, stock o disponibilidad si la fuente no lo confirma.

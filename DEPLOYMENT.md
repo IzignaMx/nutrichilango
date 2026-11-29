@@ -11,14 +11,9 @@ NutriChilango utiliza **GitHub Actions** para automatizar el control de calidad 
 3. **Construcción**: Generación del bundle de producción optimizado.
 4. **Despliegue**: Los archivos resultantes se suben automáticamente a la rama `gh-pages` para ser servidos por GitHub Pages.
 
-### Requisitos del Repositorio en GitHub
+### Permisos del repositorio
 
-Para asegurar que el despliegue automático funcione correctamente:
-
-1. Ve a la pestaña **Settings** de tu repositorio.
-2. Navega a **Actions > General**.
-3. En la sección **Workflow permissions**, selecciona **"Read and write permissions"**.
-4. Haz clic en **Save**.
+El workflow de despliegue declara `contents: write` para publicar en `gh-pages`. Los workflows de auditoría de precios declaran `contents: read` y no persisten credenciales. No ampliar globalmente permisos de Actions sólo para la auditoría: comprobar las políticas del repositorio y mantener permisos mínimos por workflow. Verificar cualquier cambio de configuración antes de aplicarlo.
 
 ## 📦 Build de Producción Local
 
@@ -70,24 +65,10 @@ las rutas de `App.tsx` y comprueba el HTML emitido por Vite. Para verificar el
 resultado, servir `dist` con un servidor estático **sin fallback SPA** y comprobar
 entrada directa y recarga, además de un 404 para una ruta inexistente.
 
-## Entorno de la actualización semanal
+## Entorno de la consulta semanal
 
-La actualización semanal usa `ubuntu-24.04` y Node 22, con la versión de Playwright
-resuelta por `package-lock.json` (actualmente 1.58.2). Se evita `ubuntu-latest`
-porque puede cambiar de distribución sin que cambien las dependencias nativas
-del navegador. Después de instalar Chromium, `scripts/verify-chromium.mjs`
-comprueba su inicio y renderizado local antes de contactar fuentes de precios.
-Esto valida el navegador, no la disponibilidad ni la calidad de las fuentes.
+El cron único vive en `.github/workflows/profeco-archive-audit.yml` (lunes 12:23 UTC / 06:23 CDMX), con ejecución manual y pruebas de PR. Usa Ubuntu 24.04 y Python, no Chromium ni npm. `weekly-update.yml` conserva consulta de metadatos manual y pruebas de PR, sin segundo cron.
 
-La publicación automática queda deshabilitada explícitamente mediante
-`PRICE_SCRAPING_ENABLED: 'false'`: el extractor anterior no devuelve una unidad
-observada verificable. La tarea semanal instala y comprueba el navegador, pero
-no consulta tiendas ni crea PR de datos mientras siga esta condición. Solo se
-debe habilitar después de implementar y probar la extracción de `observedUnit`
-y su procedencia desde la fuente, nunca copiando la unidad del catálogo.
+Se comprueban metadatos y diccionario, cabeceras, huella exacta y resumen agregado en caché. Cuando no hay caché válida, se descarga el archivo oficial dentro de límites y se inspecciona el miembro de la última quincena cubierta. Los artefactos viven 14 días y nunca modifican los precios publicados. La actualización de catálogo continúa pendiente de moneda, identidad, establecimiento, fecha y revisión de candidatos; no reactivar el extractor histórico ni aprobar escrituras por una bandera.
 
-El reporte del pipeline se escribe en `RUNNER_TEMP`, fuera del repositorio. El
-PR requiere cambios en `src/data/stores/*.json` y solo incluye esos archivos y
-`src/data/metadata.ts`. Un reporte o una fecha nuevos por sí solos no publican
-una actualización. Una ejecución del smoke no prueba que el scraping esté
-restaurado ni que haya precios nuevos válidos.
+Después de cada cambio del lector, verificar un run real de main; después, verificar la siguiente ejecución por cron. Ver [automatización de fuentes](docs/fuentes-precios-automatizacion.md) y [NUT-021](docs/specs/NUT-021-mapeo-profeco.md).
