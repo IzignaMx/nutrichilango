@@ -18,6 +18,12 @@ describe('Contrato de actualización semanal', () => {
     expect(archiveWorkflow).toContain('name: price-source-report');
     expect(archiveWorkflow).not.toContain('create-pull-request');
     expect(archiveWorkflow).not.toContain('contents: write');
+    expect(archiveWorkflow).toContain('runs-on: ubuntu-24.04');
+    expect(archiveWorkflow).toContain('timeout-minutes: 7');
+    expect(archiveWorkflow).toContain('retention-days: 14');
+    expect(archiveWorkflow).toContain("if: always() && github.event_name == 'schedule'");
+    expect(archiveWorkflow).not.toContain('scripts/scrape-data.mjs');
+    expect(archiveWorkflow).not.toContain('scripts/update-data.mjs');
   });
 
   it('usa runner hospedado y no instala Chromium para la consulta CSV', () => {
