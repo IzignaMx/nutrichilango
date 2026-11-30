@@ -6,6 +6,8 @@ import { useNutriStore } from '@/store/useNutriStore';
 import { matchPantryIngredients, pantryIngredientLinks, type Availability, type Confirmations } from '@/data/dishes/pantryMatch';
 import { PANTRY_PRODUCTS } from '@/data/pantry/products';
 import { ChefHat, Info } from 'lucide-react';
+import VeganRecipeModal from '@/components/dishes/VeganRecipeModal';
+import { recipeKey, resolveRecipeLink } from '@/data/dishes/recipeLink';
 import DishComparisonCard from '@/components/dishes/DishComparisonCard';
 import DishFilters from '@/components/dishes/DishFilters';
 import { dishesData } from '@/data/dishes';
@@ -34,6 +36,13 @@ const DishesComparison: React.FC = () => {
   const [prioritizeConfirmed, setPrioritizeConfirmed] = useState(false);
   const hasConfirmations = Object.values(confirmations).some(value => value !== 'unknown');
   const [params, setParams] = useSearchParams();
+  const linkedRecipe = resolveRecipeLink(params, dishesData);
+  const clearRecipeLink = () => {
+    const next = new URLSearchParams(params);
+    next.delete('receta');
+    next.delete('porciones');
+    setParams(next, { replace: true });
+  };
   const pantry = useNutriStore(state => state.generatedPantry);
   const requested = params.get('despensa') === '1';
   const pantryMode = requested && pantry.length > 0;
@@ -70,7 +79,7 @@ const DishesComparison: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-green-600 to-green-800 text-white py-12 md:py-16 lg:py-20 px-4 sm:px-6">
         <div className="container mx-auto max-w-4xl text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">
+          <h1 id="dishes-catalog-heading" tabIndex={-1} className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6">
             🌮 ¡Revoluciona Tu Cocina Mexicana!
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl mb-6 md:mb-8 text-green-100">
@@ -109,6 +118,10 @@ const DishesComparison: React.FC = () => {
             </AlertDescription>
           </Alert>
 
+          {params.has('receta') && !linkedRecipe && <section className="rounded-lg border bg-background p-4 space-y-2" aria-label="Enlace de receta">
+            <p>La receta de este enlace no se encontró. Puedes explorar el catálogo completo.</p>
+            <button type="button" className="underline focus-visible:ring-2 focus-visible:ring-ring" onClick={clearRecipeLink}>Quitar enlace de receta</button>
+          </section>}
           <section className="rounded-lg border bg-white p-4 space-y-2" aria-label="Recetas y despensa">
             <label className="flex items-start gap-2 font-medium">
               <input type="checkbox" className="mt-1 h-4 w-4 accent-green-700" checked={pantryMode}
@@ -227,6 +240,9 @@ const DishesComparison: React.FC = () => {
           )}
         </div>
       </main>
+      {linkedRecipe && <VeganRecipeModal key={recipeKey(linkedRecipe.dish) + '/' + linkedRecipe.servings}
+        isOpen onClose={clearRecipeLink} recipe={linkedRecipe.dish.veganVersion}
+        shareKey={recipeKey(linkedRecipe.dish)} initialServings={linkedRecipe.servings} returnFocusId="dishes-catalog-heading" />}
     </div>
   );
 };

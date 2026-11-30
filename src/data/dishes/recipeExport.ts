@@ -2,11 +2,13 @@ import { formatScaledAmount, scaleRecipe } from './scaleRecipe';
 import { formatIngredientNotices, INGREDIENT_NOTICE_SOURCE } from './ingredientNotices';
 import type { VeganDish } from './types';
 
-export const RECIPE_CATALOG_URL = 'https://nutrichilango.izignamx.com/dishes-comparison/';
+import { buildRecipeLink, RECIPE_CATALOG_URL } from './recipeLink';
+export { RECIPE_CATALOG_URL } from './recipeLink';
 
-export function formatRecipeExport(recipe: VeganDish, servings: number): string | null {
+export function formatRecipeExport(recipe: VeganDish, servings: number, shareKey?: string): string | null {
   const scaled = scaleRecipe(recipe, servings);
   if (!scaled) return null;
+  const recipeUrl = shareKey ? buildRecipeLink(shareKey, servings) : null;
   const money = (amount: number) => '$' + amount.toFixed(2) + ' MXN';
   return [
     recipe.name,
@@ -35,6 +37,7 @@ export function formatRecipeExport(recipe: VeganDish, servings: number): string 
     'Información nutricional orientativa por porción (original, sin trazabilidad individual publicada)',
     'Energía: ' + recipe.nutritionInfo.calories + ' kcal | Proteína: ' + recipe.nutritionInfo.protein + ' g | Carbohidratos: ' + recipe.nutritionInfo.carbs + ' g | Grasas: ' + recipe.nutritionInfo.fat + ' g',
     '',
+    ...(recipeUrl ? ['Enlace de receta: ' + recipeUrl] : []),
     'Catálogo de recetas: ' + RECIPE_CATALOG_URL,
   ].join('\n');
 }

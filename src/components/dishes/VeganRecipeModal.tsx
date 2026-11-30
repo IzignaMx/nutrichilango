@@ -7,6 +7,7 @@ import { Clock, Users, ChefHat, DollarSign } from 'lucide-react';
 import { scaleRecipe, formatScaledAmount, MAX_RECIPE_SERVINGS } from '@/data/dishes/scaleRecipe';
 import { Button } from '@/components/ui/button';
 import { formatIngredientNotices, INGREDIENT_NOTICE_SOURCE } from '@/data/dishes/ingredientNotices';
+import { buildRecipeLink } from '@/data/dishes/recipeLink';
 import { formatRecipeExport } from '@/data/dishes/recipeExport';
 import { VeganDish } from '@/data/dishes/types';
 
@@ -14,25 +15,30 @@ interface VeganRecipeModalProps {
   isOpen: boolean;
   onClose: () => void;
   recipe: VeganDish;
+  shareKey?: string;
+  initialServings?: number;
+  returnFocusId?: string;
 }
 
-const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe }) => {
-  const [servings, setServings] = useState(recipe.servings);
+const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe, shareKey, initialServings, returnFocusId }) => {
+  const [servings, setServings] = useState(initialServings ?? recipe.servings);
   const scaled = scaleRecipe(recipe, servings);
   const [exporting, setExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
-  const [manualCopy, setManualCopy] = useState(false);
-  const exportText = formatRecipeExport(recipe, servings);
+  const [manualCopy, setManualCopy] = useState<'recipe' | 'link' | null>(null);
+  const recipeUrl = shareKey ? buildRecipeLink(shareKey, servings) : null;
+  const exportText = formatRecipeExport(recipe, servings, shareKey);
 
-  const copyRecipe = async () => {
-    if (!exportText) return;
+  const copyRecipe = async (kind: 'recipe' | 'link') => {
+    const value = kind === 'recipe' ? exportText : recipeUrl;
+    if (!value) return;
     try {
-      await navigator.clipboard.writeText(exportText);
-      setManualCopy(false);
-      setExportStatus('Ficha copiada. Puedes pegarla en un mensaje.');
+      await navigator.clipboard.writeText(value);
+      setManualCopy(null);
+      setExportStatus(kind === 'recipe' ? 'Ficha copiada. Puedes pegarla en un mensaje.' : 'Enlace de receta copiado.');
     } catch {
-      setManualCopy(true);
-      setExportStatus('No se pudo copiar automáticamente. Selecciona y copia el texto de la ficha.');
+      setManualCopy(kind);
+      setExportStatus('No se pudo copiar automáticamente. Selecciona y copia el texto mostrado.');
     }
   };
   const downloadRecipe = async () => {
@@ -41,7 +47,7 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
     setExportStatus('Preparando el PDF…');
     try {
       const { createRecipePDFBlob } = await import('./recipe-pdf');
-      const blob = await createRecipePDFBlob(exportText);
+      const blob = await createRecipePDFBlob(exportText, recipeUrl);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -63,7 +69,10 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" onCloseAutoFocus={returnFocusId ? event => {
+        const target = document.getElementById(returnFocusId);
+        if (target) { event.preventDefault(); target.focus(); }
+      } : undefined}>
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-foreground flex items-center">
             <ChefHat className="w-6 h-6 mr-2 text-brand-primary" />
@@ -131,12 +140,14 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
               <Button type="button" variant="outline" disabled={!exportText || exporting} onClick={downloadRecipe}>
                 {exporting ? 'Preparando PDF…' : 'Descargar PDF para imprimir'}
               </Button>
-              <Button type="button" variant="outline" disabled={!exportText} onClick={copyRecipe}>Copiar ficha de receta</Button>
+              <Button type="button" variant="outline" disabled={!exportText} onClick={() => copyRecipe('recipe')}>Copiar ficha de receta</Button>
+              {recipeUrl && <Button type="button" variant="outline" onClick={() => copyRecipe('link')}>Copiar enlace de receta</Button>}
             </div>
             <p role="status" className="text-sm text-muted-foreground">{exportStatus}</p>
-            {manualCopy && exportText && <label className="block text-sm">
-              Ficha para copiar manualmente
-              <textarea readOnly value={exportText} rows={8} className="mt-1 w-full rounded-md border bg-background p-2" />
+            {recipeUrl && <p className="text-sm text-muted-foreground">El enlace contiene únicamente la receta y las porciones elegidas, no tu lista de despensa.</p>}
+            {manualCopy && (manualCopy === 'recipe' ? exportText : recipeUrl) && <label className="block text-sm">
+              {manualCopy === 'recipe' ? 'Ficha para copiar manualmente' : 'Enlace para copiar manualmente'}
+              <textarea readOnly value={(manualCopy === 'recipe' ? exportText : recipeUrl) ?? ''} rows={8} className="mt-1 w-full rounded-md border bg-background p-2" />
             </label>}
           </div>
 

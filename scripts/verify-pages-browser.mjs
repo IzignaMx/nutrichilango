@@ -200,6 +200,13 @@ try {
     await scaledDialog.getByText('Soya: Soya texturizada gruesa', { exact: true }).waitFor();
     assert.match(recipeText, /Soya: Soya texturizada gruesa/);
     assert.match(recipeText, /No garantiza ausencia de alérgenos/);
+    await scaledDialog.getByRole('button', { name: 'Copiar enlace de receta' }).click();
+    await scaledDialog.getByText('Enlace de receta copiado.').waitFor();
+    const recipeLink = new URL(await page.evaluate(() => navigator.clipboard.readText()));
+    assert.equal(recipeLink.searchParams.get('receta'), 'mexican/tinga-soya');
+    assert.equal(recipeLink.searchParams.get('porciones'), '8');
+    assert.deepEqual([...recipeLink.searchParams.keys()], ['receta', 'porciones']);
+    assert.ok(recipeText.includes('Enlace de receta: ' + recipeLink.toString()));
     const recipeDownload = page.waitForEvent('download');
     await scaledDialog.getByRole('button', { name: 'Descargar PDF para imprimir' }).click();
     const recipePDF = await recipeDownload;
@@ -211,7 +218,18 @@ try {
     assert.equal(await recipePortions.inputValue(), '4');
     await page.keyboard.press('Escape');
     await scaledDialog.waitFor({ state: 'hidden' });
-    console.log('Chromium: búsqueda, filtros combinados y escalado proporcional verificados.');
+    await page.goto(origin + recipeLink.pathname + recipeLink.search);
+    const linkedDialog = page.getByRole('dialog', { name: /Tinga de Soya Texturizada Tradicional/ });
+    await linkedDialog.waitFor();
+    assert.equal(await linkedDialog.getByRole('combobox', { name: 'Porciones de la receta' }).inputValue(), '8');
+    await page.reload();
+    await linkedDialog.waitFor();
+    assert.equal(await linkedDialog.getByRole('combobox', { name: 'Porciones de la receta' }).inputValue(), '8');
+    await page.keyboard.press('Escape');
+    await linkedDialog.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('receta'), false);
+    await page.getByRole('heading', { name: /Revoluciona Tu Cocina Mexicana/ }).and(page.locator(':focus')).waitFor();
+    console.log('Chromium: búsqueda, filtros combinados, escalado y enlace directo verificados.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
