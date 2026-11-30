@@ -1,9 +1,10 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock, Users, ChefHat, DollarSign } from 'lucide-react';
+import { scaleRecipe, formatScaledAmount, MAX_RECIPE_SERVINGS } from '@/data/dishes/scaleRecipe';
 import { VeganDish } from '@/data/dishes/types';
 
 interface VeganRecipeModalProps {
@@ -12,9 +13,11 @@ interface VeganRecipeModalProps {
   recipe: VeganDish;
 }
 
-const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe }) => {
-  const totalIngredientCost = recipe.ingredients.reduce((sum, ingredient) => sum + ingredient.totalCost, 0);
-  const costPerServing = totalIngredientCost / recipe.servings;
+const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe }) => {
+  const [servings, setServings] = useState(recipe.servings);
+  const scaled = scaleRecipe(recipe, servings);
+  const totalIngredientCost = scaled?.totalIngredientCost ?? recipe.ingredients.reduce((sum, ingredient) => sum + ingredient.totalCost, 0);
+  const costPerServing = scaled?.costPerServing ?? totalIngredientCost / recipe.servings;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -41,7 +44,11 @@ const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, re
               <Users className="w-4 h-4 text-gray-500" />
               <div>
                 <p className="text-sm text-gray-600">Porciones</p>
-                <p className="font-medium">{recipe.servings}</p>
+                <select aria-label="Porciones de la receta" value={servings} disabled={!scaled}
+                  onChange={event => setServings(Number(event.target.value))}
+                  className="rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+                  {Array.from({ length: MAX_RECIPE_SERVINGS }, (_, i) => i + 1).map(value => <option key={value} value={value}>{value}</option>)}
+                </select>
               </div>
             </div>
             <div className="flex items-center space-x-2">
@@ -65,9 +72,16 @@ const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, re
 
           <p className="text-gray-700 leading-relaxed">{recipe.description}</p>
           <p className="text-sm text-muted-foreground">
+            Receta original: {recipe.servings} porciones. El ajuste es proporcional y orientativo, no un rendimiento medido.
+            Las cantidades pueden ser fraccionarias (incluidas piezas); revisa su redondeo práctico. Cada importe visible se redondea a centavos; el subtotal utiliza los importes sin redondear. Los pasos, tiempos y valores nutricionales por porción permanecen como en la receta original. Ajusta utensilios y tiempos al preparar.
+          </p>
+          {servings !== recipe.servings && <button type="button" className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => setServings(recipe.servings)}>Restablecer porciones originales</button>}
+          <p className="text-sm text-muted-foreground">
             Estimación del platillo en el comparador: ${recipe.estimatedPrice.toFixed(2)} MXN.
+            {servings !== recipe.servings && scaled && <> Estimación proporcional del platillo: ${scaled.estimatedPrice.toFixed(2)} MXN.</>}
             El subtotal de ingredientes listados es ${totalIngredientCost.toFixed(2)} MXN.
-            Estos importes pueden diferir; la diferencia no está desglosada en el catálogo.
+            Estos importes pueden diferir; la diferencia no está desglosada en el catálogo. No incluyen el desembolso por paquetes completos.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -81,12 +95,12 @@ const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, re
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {recipe.ingredients.map((ingredient, index) => (
+                  {(scaled?.ingredients ?? recipe.ingredients).map((ingredient, index) => (
                     <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
                       <div className="flex-1">
                         <p className="font-medium">{ingredient.name}</p>
                         <p className="text-sm text-gray-600">
-                          {ingredient.amount} {ingredient.unit}
+                          {formatScaledAmount(ingredient.amount)} {ingredient.unit}
                         </p>
                         <p className="text-xs text-gray-500">{ingredient.source}</p>
                       </div>
@@ -104,6 +118,7 @@ const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, re
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">Instrucciones</CardTitle>
+                {servings !== recipe.servings && <p className="text-sm text-muted-foreground">Pasos originales para {recipe.servings} porciones. Revisa cantidades y duración indicadas antes de cocinar.</p>}
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -151,5 +166,7 @@ const VeganRecipeModal: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, re
     </Dialog>
   );
 };
+
+const VeganRecipeModal: React.FC<VeganRecipeModalProps> = props => props.isOpen ? <RecipeDialog key={props.recipe.name} {...props} /> : null;
 
 export default VeganRecipeModal;
