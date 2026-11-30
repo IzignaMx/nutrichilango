@@ -135,6 +135,20 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
     console.log('Chromium: primera ficha, foto local y enlaces de Nómada verificados.');
 
+    await page.goto(origin + '/guide/');
+    await page.getByRole('heading', { name: 'Empieza por una comida que te gustaría preparar' }).waitFor();
+    await page.getByRole('link', { name: 'Ver recetas: cocinar con frijoles' }).click();
+    await page.getByRole('heading', { name: 'Meta de inicio: Cocinar con frijoles' }).waitFor();
+    await page.getByText('2 platillos encontrados', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Quitar meta de inicio y sus filtros' }).click();
+    await page.getByText('35 platillos encontrados', { exact: true }).waitFor();
+    await page.goto(origin + '/dishes-comparison/?objetivo=economicas');
+    assert.equal(await page.getByRole('combobox', { name: 'Presupuesto estimado por porción' }).inputValue(), '20');
+    await page.goto(origin + '/dishes-comparison/?objetivo=sin-horno');
+    assert.equal(await page.getByRole('checkbox', { name: 'Horno', exact: true }).isChecked(), true);
+    await page.goto(origin + '/dishes-comparison/?objetivo=tacos');
+    assert.equal(await page.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' }).inputValue(), 'tacos');
+    console.log('Chromium: metas prácticas de inicio y filtros editables verificados.');
     await page.goto(origin + '/dishes-comparison/');
     const ingredientFilter = page.getByRole('combobox', { name: 'Ingrediente principal' });
     const categoryFilter = page.getByRole('combobox', { name: 'Categoría' });
