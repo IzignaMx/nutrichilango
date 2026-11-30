@@ -184,7 +184,17 @@ try {
     await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
     await blender.uncheck();
     await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
-    console.log('Chromium: búsqueda y filtros combinados, equipo mencionado y técnica verificados.');
+    await page.getByRole('button', { name: 'Ver Receta Completa', exact: true }).click();
+    const scaledDialog = page.getByRole('dialog');
+    const recipePortions = scaledDialog.getByRole('combobox', { name: 'Porciones de la receta' });
+    await recipePortions.selectOption('8');
+    await scaledDialog.getByText(/Estimación proporcional del platillo: \$109\.20 MXN/).waitFor();
+    await scaledDialog.getByText(/Pasos originales para 4 porciones/).waitFor();
+    await scaledDialog.getByRole('button', { name: 'Restablecer porciones originales' }).click();
+    assert.equal(await recipePortions.inputValue(), '4');
+    await page.keyboard.press('Escape');
+    await scaledDialog.waitFor({ state: 'hidden' });
+    console.log('Chromium: búsqueda, filtros combinados y escalado proporcional verificados.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
