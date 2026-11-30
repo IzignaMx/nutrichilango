@@ -200,6 +200,7 @@ try {
     await scaledDialog.getByText('Soya: Soya texturizada gruesa', { exact: true }).waitFor();
     assert.match(recipeText, /Soya: Soya texturizada gruesa/);
     assert.match(recipeText, /No garantiza ausencia de alérgenos/);
+    assert.doesNotMatch(recipeText, /Mayor proteína que el pollo/i);
     await scaledDialog.getByRole('button', { name: 'Copiar enlace de receta' }).click();
     await scaledDialog.getByText('Enlace de receta copiado.').waitFor();
     const recipeLink = new URL(await page.evaluate(() => navigator.clipboard.readText()));

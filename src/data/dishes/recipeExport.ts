@@ -41,3 +41,15 @@ export function formatRecipeExport(recipe: VeganDish, servings: number, shareKey
     'Catálogo de recetas: ' + RECIPE_CATALOG_URL,
   ].join('\n');
 }
+
+// Mantiene juntos los pasos y el cierre de la ficha para evitar una página
+// con un solo paso al final. No altera el texto compartible.
+export function splitRecipePrintSections(text: string) {
+  const [title, ...lines] = text.split('\n');
+  const start = lines.findIndex(line => line.startsWith('Pasos originales para '));
+  return {
+    title,
+    beforeSteps: start < 0 ? lines : lines.slice(0, start),
+    stepsAndFooter: start < 0 ? [] : lines.slice(start),
+  };
+}
