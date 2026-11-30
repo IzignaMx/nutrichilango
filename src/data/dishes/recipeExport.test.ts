@@ -14,6 +14,7 @@ describe('Ficha de receta compartible', () => {
     expect(text).toContain('$197.00 MXN');
     expect(text).toContain('$268.90 MXN');
     expect(text).toContain('no cotizaciones');
+    expect(text).toContain('No garantiza ausencia de alérgenos');
     expect(text).toContain('1. ' + recipe.instructions[0]);
     expect(text).toContain('https://nutrichilango.izignamx.com/dishes-comparison/');
   });

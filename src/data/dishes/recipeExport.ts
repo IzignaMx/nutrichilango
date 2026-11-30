@@ -1,4 +1,5 @@
 import { formatScaledAmount, scaleRecipe } from './scaleRecipe';
+import { formatIngredientNotices, INGREDIENT_NOTICE_SOURCE } from './ingredientNotices';
 import type { VeganDish } from './types';
 
 export const RECIPE_CATALOG_URL = 'https://nutrichilango.izignamx.com/dishes-comparison/';
@@ -23,6 +24,10 @@ export function formatRecipeExport(recipe: VeganDish, servings: number): string 
     'Subtotal de ingredientes por porción: ' + money(scaled.costPerServing),
     'Importes históricos orientativos, no cotizaciones actuales ni desembolso por paquetes completos. Los lugares declarados no acreditan precios ni disponibilidad.',
     'El ajuste es proporcional, no un rendimiento medido. Revisa fracciones, cantidades, utensilios y tiempos. Los importes visibles se redondean a centavos; el subtotal usa importes sin redondear.',
+    '',
+    'Alérgenos: revisión parcial de ingredientes',
+    ...formatIngredientNotices(recipe.ingredients),
+    'Referencia de etiquetado: ' + INGREDIENT_NOTICE_SOURCE,
     '',
     'Pasos originales para ' + recipe.servings + ' porciones',
     ...recipe.instructions.map((step, i) => (i + 1) + '. ' + step),
