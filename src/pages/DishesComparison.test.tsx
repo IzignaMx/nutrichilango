@@ -93,3 +93,21 @@ it('combina búsqueda normalizada con la despensa y permite limpiar', () => {
   expect(screen.getAllByText('Principal: Tofu', { exact: true })).toHaveLength(2);
   expect(useNutriStore.getState().generatedPantry.map(p => p.id)).toEqual(['pro-001']);
 });
+
+it('combina tiempo máximo y presupuesto histórico con búsqueda, sin cambiar datos', () => {
+  render(<MemoryRouter><DishesComparison /></MemoryRouter>);
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' }), { target: { value: 'tinga' } });
+  const time = screen.getByRole('combobox', { name: 'Tiempo indicado máximo' });
+  const budget = screen.getByRole('combobox', { name: 'Presupuesto estimado por porción' });
+  fireEvent.change(time, { target: { value: '30' } });
+  fireEvent.change(budget, { target: { value: '20' } });
+  expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
+  expect(screen.getByText(/no es cotización, compra de paquetes/i)).toBeTruthy();
+  fireEvent.change(budget, { target: { value: '10' } });
+  expect(screen.getByText('No se encontraron platillos')).toBeTruthy();
+  fireEvent.change(budget, { target: { value: 'all' } });
+  fireEvent.change(time, { target: { value: '15' } });
+  expect(screen.getByText('No se encontraron platillos')).toBeTruthy();
+  fireEvent.change(time, { target: { value: 'all' } });
+  expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
+});

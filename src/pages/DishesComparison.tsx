@@ -10,6 +10,7 @@ import DishComparisonCard from '@/components/dishes/DishComparisonCard';
 import DishFilters from '@/components/dishes/DishFilters';
 import { dishesData } from '@/data/dishes';
 import { DishCategory } from '@/data/dishes/types';
+import { matchesPracticalFilters, type PreparationLimit, type PortionBudgetLimit } from '@/data/dishes/practicalFilters';
 import { matchesDishSearch } from '@/data/dishes/search';
 import { statedPreparationMinutes } from '@/data/dishes/display';
 import { getMainIngredient, getMainIngredientOptions, type MainIngredient } from '@/data/dishes/mainIngredient';
@@ -19,6 +20,8 @@ const confirmationProducts = PANTRY_PRODUCTS.filter(product => linkedProducts.ha
   .sort((a, b) => a.name.localeCompare(b.name, 'es-MX'));
 
 const DishesComparison: React.FC = () => {
+  const [timeLimit, setTimeLimit] = useState<PreparationLimit>('all');
+  const [budgetLimit, setBudgetLimit] = useState<PortionBudgetLimit>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedIngredient, setSelectedIngredient] = useState<MainIngredient | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<DishCategory>('all');
@@ -34,6 +37,7 @@ const DishesComparison: React.FC = () => {
   const matches = new Map(dishesData.map(dish => [dish, matchPantryIngredients(dish, pantry, confirmations)]));
   const filteredDishes = dishesData.filter(dish => {
     if (!matchesDishSearch(dish, searchQuery)) return false;
+    if (!matchesPracticalFilters(dish.veganVersion, timeLimit, budgetLimit)) return false;
     const principal = matches.get(dish)?.principal?.status;
     if (pantryMode && principal !== 'listed' && principal !== 'related') return false;
     if (selectedIngredient !== 'all' && getMainIngredient(dish)?.id !== selectedIngredient) return false;
@@ -151,6 +155,10 @@ const DishesComparison: React.FC = () => {
 
           {/* Filters */}
           <DishFilters
+            timeLimit={timeLimit}
+            onTimeLimitChange={setTimeLimit}
+            budgetLimit={budgetLimit}
+            onBudgetLimitChange={setBudgetLimit}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             selectedIngredient={selectedIngredient}

@@ -5,9 +5,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 
 import { DishCategory } from '@/data/dishes/types';
+import { preparationLimits, portionBudgetLimits, type PreparationLimit, type PortionBudgetLimit } from '@/data/dishes/practicalFilters';
 import { mainIngredientLabels, type MainIngredient } from '@/data/dishes/mainIngredient';
 
 interface DishFiltersProps {
+  timeLimit: PreparationLimit;
+  onTimeLimitChange: (value: PreparationLimit) => void;
+  budgetLimit: PortionBudgetLimit;
+  onBudgetLimitChange: (value: PortionBudgetLimit) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   selectedIngredient: MainIngredient | 'all';
@@ -23,6 +28,10 @@ interface DishFiltersProps {
 }
 
 const DishFilters: React.FC<DishFiltersProps> = ({
+  timeLimit,
+  onTimeLimitChange,
+  budgetLimit,
+  onBudgetLimitChange,
   searchQuery,
   onSearchChange,
   selectedIngredient,
@@ -49,6 +58,26 @@ const DishFilters: React.FC<DishFiltersProps> = ({
             {searchQuery && <button type="button" onClick={() => onSearchChange('')} className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring">Limpiar búsqueda</button>}
           </div>
           <p className="text-xs text-muted-foreground">Busca nombres de platillos e ingredientes de las recetas vegetales. El filtro de ingrediente principal es independiente.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <label htmlFor="time-limit" className="text-sm font-medium text-foreground">Tiempo indicado máximo</label>
+            <select id="time-limit" value={timeLimit} onChange={event => onTimeLimitChange(event.target.value as PreparationLimit)}
+              aria-describedby="time-limit-help" className="w-full rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+              <option value="all">Sin límite de tiempo</option>
+              {preparationLimits.map(value => <option key={value} value={value}>Hasta {value} min</option>)}
+            </select>
+            <p id="time-limit-help" className="text-xs text-muted-foreground">Excluye recetas con esperas adicionales sin duración indicada. Tiempo declarado, no cronometrado.</p>
+          </div>
+          <div className="space-y-2">
+            <label htmlFor="budget-limit" className="text-sm font-medium text-foreground">Presupuesto estimado por porción</label>
+            <select id="budget-limit" value={budgetLimit} onChange={event => onBudgetLimitChange(event.target.value as PortionBudgetLimit)}
+              aria-describedby="budget-limit-help" className="w-full rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+              <option value="all">Sin límite de presupuesto</option>
+              {portionBudgetLimits.map(value => <option key={value} value={value}>Hasta ${value} MXN</option>)}
+            </select>
+            <p id="budget-limit-help" className="text-xs text-muted-foreground">Estimación histórica de la receta vegetal dividida entre sus porciones declaradas. No es cotización, compra de paquetes ni costo verificado actual.</p>
+          </div>
         </div>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 flex-1">
