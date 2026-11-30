@@ -9,6 +9,7 @@ import DishNutritionChart from './DishNutritionChart';
 import VeganRecipeModal from './VeganRecipeModal';
 import { DishComparison } from '@/data/dishes/types';
 import { dishCategoryLabels } from '@/data/dishes/display';
+import { preparationEvidence, equipmentLabels, techniqueLabels } from '@/data/dishes/preparationEvidence';
 import { getMainIngredient, mainIngredientLabels } from '@/data/dishes/mainIngredient';
 
 interface DishComparisonCardProps {
@@ -16,6 +17,7 @@ interface DishComparisonCardProps {
 }
 
 const DishComparisonCard: React.FC<DishComparisonCardProps> = ({ dish }) => {
+  const preparation = preparationEvidence(dish.veganVersion);
   const mainIngredient = getMainIngredient(dish);
   const [showRecipe, setShowRecipe] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
@@ -73,6 +75,12 @@ const DishComparisonCard: React.FC<DishComparisonCardProps> = ({ dish }) => {
         </CardHeader>
 
         <CardContent>
+          <details className="mb-3 text-sm text-muted-foreground">
+            <summary className="cursor-pointer font-medium">Equipo y técnicas mencionadas</summary>
+            <p className="mt-2">Equipo: {preparation.equipment.map(key => equipmentLabels[key]).join(', ') || 'Sin mención explícita de los equipos del filtro'}.</p>
+            <p>Técnicas: {preparation.techniques.map(key => techniqueLabels[key]).join(', ') || 'Sin mención explícita de las técnicas del filtro'}.</p>
+            <p>Consulta los pasos completos; no es una lista exhaustiva.</p>
+          </details>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
               <TabsTrigger value="overview" className="text-xs sm:text-sm">General</TabsTrigger>

@@ -5,10 +5,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 
 import { DishCategory } from '@/data/dishes/types';
+import { equipmentLabels, techniqueLabels, type Equipment, type Technique } from '@/data/dishes/preparationEvidence';
 import { preparationLimits, portionBudgetLimits, type PreparationLimit, type PortionBudgetLimit } from '@/data/dishes/practicalFilters';
 import { mainIngredientLabels, type MainIngredient } from '@/data/dishes/mainIngredient';
 
 interface DishFiltersProps {
+  excludedEquipment: Equipment[];
+  onExcludedEquipmentChange: (value: Equipment[]) => void;
+  technique: Technique | 'all';
+  onTechniqueChange: (value: Technique | 'all') => void;
   timeLimit: PreparationLimit;
   onTimeLimitChange: (value: PreparationLimit) => void;
   budgetLimit: PortionBudgetLimit;
@@ -28,6 +33,10 @@ interface DishFiltersProps {
 }
 
 const DishFilters: React.FC<DishFiltersProps> = ({
+  excludedEquipment,
+  onExcludedEquipmentChange,
+  technique,
+  onTechniqueChange,
   timeLimit,
   onTimeLimitChange,
   budgetLimit,
@@ -77,6 +86,30 @@ const DishFilters: React.FC<DishFiltersProps> = ({
               {portionBudgetLimits.map(value => <option key={value} value={value}>Hasta ${value} MXN</option>)}
             </select>
             <p id="budget-limit-help" className="text-xs text-muted-foreground">Estimación histórica de la receta vegetal dividida entre sus porciones declaradas. No es cotización, compra de paquetes ni costo verificado actual.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <fieldset className="space-y-2 min-w-0">
+            <legend className="text-sm font-medium text-foreground">Equipo que no tengo</legend>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {(Object.keys(equipmentLabels) as Equipment[]).map(key => (
+                <label key={key} className="flex items-start gap-2 text-sm">
+                  <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={excludedEquipment.includes(key)}
+                    onChange={event => onExcludedEquipmentChange(event.target.checked ? [...excludedEquipment, key] : excludedEquipment.filter(value => value !== key))} />
+                  {equipmentLabels[key]}
+                </label>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">Oculta recetas que mencionan ese equipo en pasos no opcionales. Si no se menciona, no garantiza que puedas preparar la receta sin él.</p>
+          </fieldset>
+          <div className="space-y-2">
+            <label htmlFor="technique-select" className="text-sm font-medium text-foreground">Técnica de preparación mencionada</label>
+            <select id="technique-select" value={technique} onChange={event => onTechniqueChange(event.target.value as Technique | 'all')}
+              className="w-full rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
+              <option value="all">Todas las técnicas</option>
+              {(Object.keys(techniqueLabels) as Technique[]).map(key => <option key={key} value={key}>{techniqueLabels[key]}</option>)}
+            </select>
+            <p className="text-xs text-muted-foreground">Una receta puede incluir varias técnicas. Consulta sus pasos completos.</p>
           </div>
         </div>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">

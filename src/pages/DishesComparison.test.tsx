@@ -111,3 +111,16 @@ it('combina tiempo máximo y presupuesto histórico con búsqueda, sin cambiar d
   fireEvent.change(time, { target: { value: 'all' } });
   expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
 });
+
+it('filtra por equipo indicado y técnica, sin confundir alternativas opcionales', () => {
+  render(<MemoryRouter><DishesComparison /></MemoryRouter>);
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' }), { target: { value: 'tinga' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Técnica de preparación mencionada' }), { target: { value: 'sauteed' } });
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Horno', exact: true }));
+  expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Licuadora', exact: true }));
+  expect(screen.getByText('No se encontraron platillos')).toBeTruthy();
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Licuadora', exact: true }));
+  expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
+  expect(screen.getByText(/no garantiza que puedas preparar la receta sin él/i)).toBeTruthy();
+});
