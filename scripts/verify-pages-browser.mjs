@@ -174,7 +174,17 @@ try {
     await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
     await maxTime.selectOption('all');
     await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
-    console.log('Chromium: búsqueda y filtros combinados de ingrediente, categoría, tiempo y presupuesto verificados.');
+    const technique = page.getByRole('combobox', { name: 'Técnica de preparación mencionada' });
+    await technique.selectOption('sauteed');
+    const oven = page.getByRole('checkbox', { name: 'Horno', exact: true });
+    const blender = page.getByRole('checkbox', { name: 'Licuadora', exact: true });
+    await oven.check();
+    await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+    await blender.check();
+    await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
+    await blender.uncheck();
+    await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+    console.log('Chromium: búsqueda y filtros combinados, equipo mencionado y técnica verificados.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();

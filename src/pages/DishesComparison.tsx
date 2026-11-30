@@ -10,6 +10,7 @@ import DishComparisonCard from '@/components/dishes/DishComparisonCard';
 import DishFilters from '@/components/dishes/DishFilters';
 import { dishesData } from '@/data/dishes';
 import { DishCategory } from '@/data/dishes/types';
+import { matchesPreparationEvidence, type Equipment, type Technique } from '@/data/dishes/preparationEvidence';
 import { matchesPracticalFilters, type PreparationLimit, type PortionBudgetLimit } from '@/data/dishes/practicalFilters';
 import { matchesDishSearch } from '@/data/dishes/search';
 import { statedPreparationMinutes } from '@/data/dishes/display';
@@ -20,6 +21,8 @@ const confirmationProducts = PANTRY_PRODUCTS.filter(product => linkedProducts.ha
   .sort((a, b) => a.name.localeCompare(b.name, 'es-MX'));
 
 const DishesComparison: React.FC = () => {
+  const [excludedEquipment, setExcludedEquipment] = useState<Equipment[]>([]);
+  const [technique, setTechnique] = useState<Technique | 'all'>('all');
   const [timeLimit, setTimeLimit] = useState<PreparationLimit>('all');
   const [budgetLimit, setBudgetLimit] = useState<PortionBudgetLimit>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -38,6 +41,7 @@ const DishesComparison: React.FC = () => {
   const filteredDishes = dishesData.filter(dish => {
     if (!matchesDishSearch(dish, searchQuery)) return false;
     if (!matchesPracticalFilters(dish.veganVersion, timeLimit, budgetLimit)) return false;
+    if (!matchesPreparationEvidence(dish.veganVersion, excludedEquipment, technique)) return false;
     const principal = matches.get(dish)?.principal?.status;
     if (pantryMode && principal !== 'listed' && principal !== 'related') return false;
     if (selectedIngredient !== 'all' && getMainIngredient(dish)?.id !== selectedIngredient) return false;
@@ -155,6 +159,10 @@ const DishesComparison: React.FC = () => {
 
           {/* Filters */}
           <DishFilters
+            excludedEquipment={excludedEquipment}
+            onExcludedEquipmentChange={setExcludedEquipment}
+            technique={technique}
+            onTechniqueChange={setTechnique}
             timeLimit={timeLimit}
             onTimeLimitChange={setTimeLimit}
             budgetLimit={budgetLimit}
