@@ -153,7 +153,15 @@ try {
     await ingredientFilter.click();
     await page.getByRole('option', { name: 'Todos los ingredientes', exact: true }).click();
     await page.getByText('17 platillos encontrados', { exact: true }).waitFor();
-    console.log('Chromium: filtro de ingrediente principal, composición con categoría, estado vacío y restablecimiento verificados.');
+    const dishSearch = page.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' });
+    await dishSearch.fill('ALBONDIGAS soja');
+    await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+    await page.getByText('Principal: Soya texturizada', { exact: true }).waitFor();
+    await dishSearch.fill('lasana tofu');
+    await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Limpiar búsqueda' }).click();
+    await page.getByText('17 platillos encontrados', { exact: true }).waitFor();
+    console.log('Chromium: filtro de ingrediente principal, categoría, búsqueda normalizada, estado vacío y restablecimiento verificados.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();

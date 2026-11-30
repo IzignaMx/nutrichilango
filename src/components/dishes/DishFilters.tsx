@@ -8,6 +8,8 @@ import { DishCategory } from '@/data/dishes/types';
 import { mainIngredientLabels, type MainIngredient } from '@/data/dishes/mainIngredient';
 
 interface DishFiltersProps {
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
   selectedIngredient: MainIngredient | 'all';
   onIngredientChange: (ingredient: MainIngredient | 'all') => void;
   ingredientOptions: MainIngredient[];
@@ -21,6 +23,8 @@ interface DishFiltersProps {
 }
 
 const DishFilters: React.FC<DishFiltersProps> = ({
+  searchQuery,
+  onSearchChange,
   selectedIngredient,
   onIngredientChange,
   ingredientOptions,
@@ -34,7 +38,18 @@ const DishFilters: React.FC<DishFiltersProps> = ({
 }) => {
   return (
     <Card className="bg-white/90 backdrop-blur-sm overflow-hidden">
-      <CardContent className="p-4 sm:p-6">
+      <CardContent className="p-4 sm:p-6 space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="dish-search" className="text-sm font-medium text-foreground">Buscar platillos o ingredientes</label>
+          <div className="flex flex-wrap items-center gap-2">
+            <input id="dish-search" type="search" value={searchQuery}
+              onChange={event => onSearchChange(event.target.value)}
+              placeholder="Ej. tacos, soya, lentejas"
+              className="min-w-0 flex-1 rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring" />
+            {searchQuery && <button type="button" onClick={() => onSearchChange('')} className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring">Limpiar búsqueda</button>}
+          </div>
+          <p className="text-xs text-muted-foreground">Busca nombres de platillos e ingredientes de las recetas vegetales. El filtro de ingrediente principal es independiente.</p>
+        </div>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 flex-1">
             <div className="space-y-2">
@@ -114,7 +129,7 @@ const DishFilters: React.FC<DishFiltersProps> = ({
 
           <div className="flex items-center justify-center lg:justify-end">
             <Badge variant="secondary" role="status" className="text-xs sm:text-sm whitespace-nowrap">
-              {totalResults} platillos encontrados
+              {totalResults} {totalResults === 1 ? 'platillo encontrado' : 'platillos encontrados'}
             </Badge>
           </div>
         </div>
