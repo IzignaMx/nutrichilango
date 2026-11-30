@@ -79,3 +79,17 @@ it('prioriza coincidencias exactas por decisión voluntaria sin necesitar lista 
   expect(screen.getAllByText(/Coincidencias exactas:/).length).toBeGreaterThan(1);
   expect(useNutriStore.getState().generatedPantry).toEqual([]);
 });
+
+it('combina búsqueda normalizada con la despensa y permite limpiar', () => {
+  useNutriStore.getState().setGeneratedPantry(PANTRY_PRODUCTS.filter(p => p.id === 'pro-001'));
+  render(<MemoryRouter initialEntries={['/dishes-comparison?despensa=1']}><DishesComparison /></MemoryRouter>);
+  const search = screen.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' });
+  fireEvent.change(search, { target: { value: 'LASANA tofu' } });
+  expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
+  expect(screen.getAllByText('Principal: Tofu', { exact: true })).toHaveLength(1);
+  fireEvent.change(search, { target: { value: 'soja texturizada' } });
+  expect(screen.getByText('No se encontraron platillos')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Limpiar búsqueda' }));
+  expect(screen.getAllByText('Principal: Tofu', { exact: true })).toHaveLength(2);
+  expect(useNutriStore.getState().generatedPantry.map(p => p.id)).toEqual(['pro-001']);
+});

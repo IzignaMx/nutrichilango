@@ -10,6 +10,7 @@ import DishComparisonCard from '@/components/dishes/DishComparisonCard';
 import DishFilters from '@/components/dishes/DishFilters';
 import { dishesData } from '@/data/dishes';
 import { DishCategory } from '@/data/dishes/types';
+import { matchesDishSearch } from '@/data/dishes/search';
 import { statedPreparationMinutes } from '@/data/dishes/display';
 import { getMainIngredient, getMainIngredientOptions, type MainIngredient } from '@/data/dishes/mainIngredient';
 
@@ -18,6 +19,7 @@ const confirmationProducts = PANTRY_PRODUCTS.filter(product => linkedProducts.ha
   .sort((a, b) => a.name.localeCompare(b.name, 'es-MX'));
 
 const DishesComparison: React.FC = () => {
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedIngredient, setSelectedIngredient] = useState<MainIngredient | 'all'>('all');
   const [selectedCategory, setSelectedCategory] = useState<DishCategory>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<'easy' | 'medium' | 'hard' | 'all'>('all');
@@ -31,6 +33,7 @@ const DishesComparison: React.FC = () => {
   const pantryMode = requested && pantry.length > 0;
   const matches = new Map(dishesData.map(dish => [dish, matchPantryIngredients(dish, pantry, confirmations)]));
   const filteredDishes = dishesData.filter(dish => {
+    if (!matchesDishSearch(dish, searchQuery)) return false;
     const principal = matches.get(dish)?.principal?.status;
     if (pantryMode && principal !== 'listed' && principal !== 'related') return false;
     if (selectedIngredient !== 'all' && getMainIngredient(dish)?.id !== selectedIngredient) return false;
@@ -148,6 +151,8 @@ const DishesComparison: React.FC = () => {
 
           {/* Filters */}
           <DishFilters
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
             selectedIngredient={selectedIngredient}
             onIngredientChange={setSelectedIngredient}
             ingredientOptions={getMainIngredientOptions(dishesData)}
