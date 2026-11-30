@@ -8,6 +8,7 @@ import { ChefHat, DollarSign, Heart, Clock, Users, TrendingUp, TrendingDown, Boo
 import DishNutritionChart from './DishNutritionChart';
 import VeganRecipeModal from './VeganRecipeModal';
 import { DishComparison } from '@/data/dishes/types';
+import { recipeKey } from '@/data/dishes/recipeLink';
 import { dishCategoryLabels } from '@/data/dishes/display';
 import { preparationEvidence, equipmentLabels, techniqueLabels } from '@/data/dishes/preparationEvidence';
 import { getMainIngredient, mainIngredientLabels } from '@/data/dishes/mainIngredient';
@@ -277,6 +278,7 @@ const DishComparisonCard: React.FC<DishComparisonCardProps> = ({ dish }) => {
         isOpen={showRecipe}
         onClose={() => setShowRecipe(false)}
         recipe={dish.veganVersion}
+        shareKey={recipeKey(dish)}
       />
     </>
   );

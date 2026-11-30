@@ -124,3 +124,22 @@ it('filtra por equipo indicado y técnica, sin confundir alternativas opcionales
   expect(screen.getByText('1 platillo encontrado', { exact: true })).toBeTruthy();
   expect(screen.getByText(/no garantiza que puedas preparar la receta sin él/i)).toBeTruthy();
 });
+
+it('abre la variante exacta y las porciones de un enlace sin depender de la despensa', () => {
+  useNutriStore.getState().setGeneratedPantry(PANTRY_PRODUCTS.filter(p => p.id === 'pro-001'));
+  render(<MemoryRouter initialEntries={['/dishes-comparison?receta=mexican%2Ftinga-soya&porciones=8&despensa=1']}><DishesComparison /></MemoryRouter>);
+  expect(screen.getByRole('dialog', { name: /Tinga de Soya Texturizada Tradicional/ })).toBeTruthy();
+  expect((screen.getByRole('combobox', { name: 'Porciones de la receta' }) as HTMLSelectElement).value).toBe('8');
+  expect(screen.getByText(/Estimación proporcional del platillo: \$109\.20 MXN/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(useNutriStore.getState().generatedPantry.map(p => p.id)).toEqual(['pro-001']);
+});
+
+it('informa un enlace ambiguo y conserva el catálogo', () => {
+  render(<MemoryRouter initialEntries={['/dishes-comparison?receta=mole-pollo']}><DishesComparison /></MemoryRouter>);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByText(/La receta de este enlace no se encontró/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar enlace de receta' }));
+  expect(screen.queryByText(/La receta de este enlace no se encontró/)).toBeNull();
+});

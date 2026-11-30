@@ -17,6 +17,9 @@ describe('Ficha de receta compartible', () => {
     expect(text).toContain('No garantiza ausencia de alérgenos');
     expect(text).toContain('1. ' + recipe.instructions[0]);
     expect(text).toContain('https://nutrichilango.izignamx.com/dishes-comparison/');
+    const shared = formatRecipeExport(recipe, 24, 'mexican/tamales')!;
+    expect(shared).toContain('Enlace de receta: https://nutrichilango.izignamx.com/dishes-comparison/?receta=mexican%2Ftamales&porciones=24');
+    expect(shared).not.toContain('despensa=');
   });
   it('rechaza cantidades inválidas y exporta todas las recetas originales', () => {
     expect(formatRecipeExport(recipe, 0)).toBeNull();
