@@ -19,7 +19,7 @@
     },
     "veganVersion": {
       "name": "Tacos de Seitán Carnitas (4 piezas)",
-      "description": "Tacos con seitán casero marinado en naranja agria y especias tradicionales, superando la proteína de las carnitas originales.",
+      "description": "Tacos con seitán casero marinado en naranja agria y especias tradicionales.",
       "estimatedPrice": 48.5,
       "servings": 2,
       "prepTime": "35 min + marinado",
@@ -179,7 +179,7 @@
     },
     "veganVersion": {
       "name": "Jackfruit Pibil Tradicional",
-      "description": "Jackfruit joven marinado en achiote y especias yucatecas, cocido en hoja de plátano con más proteína que el cerdo original.",
+      "description": "Yaca joven (jackfruit) marinada en achiote y especias yucatecas, cocida en hoja de plátano.",
       "estimatedPrice": 72.3,
       "servings": 3,
       "prepTime": "2.5 horas + marinado",
@@ -663,7 +663,7 @@
     },
     "veganVersion": {
       "name": "Pizza Plant-Based Margarita Casera",
-      "description": "Pizza artesanal con masa madre casera, salsa de tomate fresca, queso vegano casero derretible y albahaca del huerto. Económica y deliciosa.",
+      "description": "Pizza artesanal con masa madre casera, salsa de tomate fresca, queso vegano casero derretible y albahaca del huerto.",
       "estimatedPrice": 78.2,
       "servings": 4,
       "prepTime": "3 horas (incluye fermentación)",
@@ -1177,7 +1177,7 @@
     },
     "veganVersion": {
       "name": "Mole Poblano con Seitán Premium",
-      "description": "Mole poblano tradicional con más de 20 ingredientes auténticos, acompañado de seitán especiado que supera la proteína del pollo.",
+      "description": "Mole poblano con chiles, semillas, frutos secos y especias, acompañado de seitán especiado.",
       "estimatedPrice": 142.8,
       "servings": 6,
       "prepTime": "3.5 horas",
@@ -1774,7 +1774,7 @@
     },
     "veganVersion": {
       "name": "Picadillo de Soya Texturizada Tradicional",
-      "description": "Picadillo casero con soya texturizada gruesa, papas, zanahoria y chícharos en salsa de tomate con especias tradicionales mexicanas. Mayor proteína que la carne.",
+      "description": "Picadillo casero con soya texturizada gruesa, papas, zanahoria y chícharos en salsa de tomate con especias tradicionales mexicanas.",
       "estimatedPrice": 52.8,
       "servings": 4,
       "prepTime": "35 min",
@@ -2114,7 +2114,7 @@
     },
     "veganVersion": {
       "name": "Tacos de Soya al Pastor Tradicional",
-      "description": "Tacos con soya texturizada marinada en achiote y chiles, cocida al estilo pastor con piña asada. Más proteína que el cerdo tradicional.",
+      "description": "Tacos con soya texturizada marinada en achiote y chiles, cocida al estilo pastor con piña asada.",
       "estimatedPrice": 48.7,
       "servings": 2,
       "prepTime": "45 min + marinado",
@@ -2301,7 +2301,7 @@
     },
     "veganVersion": {
       "name": "Sopes de Soya Texturizada Tradicionales",
-      "description": "Sopes caseros de masa de maíz con soya texturizada sazonada, frijoles refritos, lechuga, crema vegetal y queso rallado vegano. Rica en proteína.",
+      "description": "Sopes caseros de masa de maíz con soya texturizada sazonada, frijoles refritos, lechuga, crema vegetal y queso rallado vegano.",
       "estimatedPrice": 42.8,
       "servings": 2,
       "prepTime": "40 min",
@@ -2496,7 +2496,7 @@
     },
     "veganVersion": {
       "name": "Milanesas de Soya Texturizada Empanizadas",
-      "description": "Milanesas plant-based hechas con soya texturizada gruesa, empanizadas con pan molido casero y especias. Más proteína que las tradicionales.",
+      "description": "Milanesas plant-based hechas con soya texturizada gruesa, empanizadas con pan molido casero y especias.",
       "estimatedPrice": 78.4,
       "servings": 4,
       "prepTime": "35 min",
@@ -2690,7 +2690,7 @@
     },
     "veganVersion": {
       "name": "Albóndigas de Soya Texturizada en Salsa de Jitomate",
-      "description": "Albóndigas plant-based con soya texturizada, avena y verduras, cocidas en salsa roja tradicional. Mayor proteína y fibra que las tradicionales.",
+      "description": "Albóndigas plant-based con soya texturizada, avena y verduras, cocidas en salsa roja tradicional.",
       "estimatedPrice": 62.8,
       "servings": 5,
       "prepTime": "45 min",
@@ -2893,7 +2893,7 @@
     },
     "veganVersion": {
       "name": "Tinga de Soya Texturizada Tradicional",
-      "description": "Tinga plant-based con soya texturizada en salsa de tomate, chipotle y cebolla. Perfecta para tacos, tostadas o tortas. Mayor proteína que el pollo.",
+      "description": "Tinga plant-based con soya texturizada en salsa de tomate, chipotle y cebolla. Perfecta para tacos, tostadas o tortas.",
       "estimatedPrice": 54.6,
       "servings": 4,
       "prepTime": "30 min",
@@ -3088,7 +3088,7 @@
     },
     "veganVersion": {
       "name": "Machaca de Soya con Revuelto Plant-Based",
-      "description": "Machaca tradicional con soya texturizada deshidratada y revuelto de tofu especiado. Desayuno proteico mexicano completamente vegetal.",
+      "description": "Machaca tradicional con soya texturizada deshidratada y revuelto de tofu especiado. Desayuno mexicano de origen vegetal.",
       "estimatedPrice": 51.7,
       "servings": 3,
       "prepTime": "20 min",
@@ -3480,7 +3480,7 @@
     },
     "veganVersion": {
       "name": "Crema Ácida de Anacardos",
-      "description": "Crema ácida vegetal fermentada con probióticos naturales, más cremosa y nutritiva que la tradicional.",
+      "description": "Crema ácida vegetal de anacardos fermentada con cultivos probióticos.",
       "estimatedPrice": 32.5,
       "servings": 4,
       "prepTime": "15 min + fermentado",
@@ -3601,7 +3601,7 @@
     },
     "veganVersion": {
       "name": "Mayonesa de Aquafaba Artesanal",
-      "description": "Mayonesa vegetal cremosa hecha con agua de garbanzos, más ligera y con mejor perfil nutricional.",
+      "description": "Mayonesa vegetal cremosa hecha con agua de garbanzos (aquafaba).",
       "estimatedPrice": 24.5,
       "servings": 8,
       "prepTime": "10 min",
@@ -3983,7 +3983,7 @@
     },
     "veganVersion": {
       "name": "Espagueti con Boloñesa de Lentejas",
-      "description": "Boloñesa rica en proteína vegetal con lentejas rojas, champiñones y verduras, más nutritiva que la versión tradicional.",
+      "description": "Boloñesa vegetal con lentejas rojas, champiñones y verduras.",
       "estimatedPrice": 52,
       "servings": 2,
       "prepTime": "40 min",
@@ -4128,7 +4128,7 @@
     },
     "veganVersion": {
       "name": "Lasaña de Verduras con Ricotta de Tofu",
-      "description": "Lasaña multicapa con verduras asadas, ricotta de tofu casera y bechamel de anacardos, cremosa y nutritiva.",
+      "description": "Lasaña multicapa con verduras asadas, ricotta de tofu casera y bechamel de anacardos, cremosa.",
       "estimatedPrice": 78,
       "servings": 4,
       "prepTime": "85 min",
@@ -4265,7 +4265,7 @@
     },
     "veganVersion": {
       "name": "Fettuccine con Salsa Alfredo de Anacardos",
-      "description": "Cremosa salsa alfredo vegetal con anacardos y levadura nutricional, más ligera y nutritiva que la original.",
+      "description": "Cremosa salsa alfredo vegetal con anacardos y levadura nutricional.",
       "estimatedPrice": 68.5,
       "servings": 2,
       "prepTime": "20 min",
@@ -4402,7 +4402,7 @@
     },
     "veganVersion": {
       "name": "Milanesa de Berenjena Empanizada",
-      "description": "Berenjena gruesa empanizada con pan integral, crujiente por fuera y cremosa por dentro, rica en antioxidantes.",
+      "description": "Berenjena gruesa empanizada con pan integral, crujiente por fuera y cremosa por dentro.",
       "estimatedPrice": 42,
       "servings": 1,
       "prepTime": "25 min",

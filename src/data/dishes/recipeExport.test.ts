@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dishesData } from './index';
-import { formatRecipeExport } from './recipeExport';
+import { formatRecipeExport, splitRecipePrintSections } from './recipeExport';
 
 describe('Ficha de receta compartible', () => {
   const recipe = dishesData.find(d => d.id === 'tamales')!.veganVersion;
@@ -27,4 +27,21 @@ describe('Ficha de receta compartible', () => {
       expect(formatRecipeExport(dish.veganVersion, dish.veganVersion.servings)).toContain(dish.veganVersion.name);
     }
   });
+});
+
+it('conserva juntos los pasos y el cierre de la ficha para todas las recetas', () => {
+  for (const dish of dishesData) {
+    const text = formatRecipeExport(dish.veganVersion, dish.veganVersion.servings)!;
+    const sections = splitRecipePrintSections(text);
+    expect(sections.stepsAndFooter[0]).toBe('Pasos originales para ' + dish.veganVersion.servings + ' porciones');
+    expect(sections.stepsAndFooter).toContain(dish.veganVersion.instructions.length + '. ' + dish.veganVersion.instructions.at(-1));
+    expect(sections.beforeSteps.join('\n')).toContain('No garantiza ausencia');
+    expect([sections.title, ...sections.beforeSteps, ...sections.stepsAndFooter].join('\n')).toBe(text);
+  }
+});
+
+it('no presenta como hechos comparaciones nutricionales no verificadas en las descripciones', () => {
+  for (const dish of dishesData) {
+    expect(dish.veganVersion.description).not.toMatch(/supera(?:ndo)? la proteína|más proteína que|mayor proteína|mejor perfil nutricional|más nutritiva|más ligera|rica en proteína|rica en antioxidantes|desayuno proteico/i);
+  }
 });
