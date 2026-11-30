@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock, Users, ChefHat, DollarSign } from 'lucide-react';
 import { scaleRecipe, formatScaledAmount, MAX_RECIPE_SERVINGS } from '@/data/dishes/scaleRecipe';
+import { Button } from '@/components/ui/button';
+import { formatRecipeExport } from '@/data/dishes/recipeExport';
 import { VeganDish } from '@/data/dishes/types';
 
 interface VeganRecipeModalProps {
@@ -16,6 +18,45 @@ interface VeganRecipeModalProps {
 const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe }) => {
   const [servings, setServings] = useState(recipe.servings);
   const scaled = scaleRecipe(recipe, servings);
+  const [exporting, setExporting] = useState(false);
+  const [exportStatus, setExportStatus] = useState('');
+  const [manualCopy, setManualCopy] = useState(false);
+  const exportText = formatRecipeExport(recipe, servings);
+
+  const copyRecipe = async () => {
+    if (!exportText) return;
+    try {
+      await navigator.clipboard.writeText(exportText);
+      setManualCopy(false);
+      setExportStatus('Ficha copiada. Puedes pegarla en un mensaje.');
+    } catch {
+      setManualCopy(true);
+      setExportStatus('No se pudo copiar automáticamente. Selecciona y copia el texto de la ficha.');
+    }
+  };
+  const downloadRecipe = async () => {
+    if (!exportText || exporting) return;
+    setExporting(true);
+    setExportStatus('Preparando el PDF…');
+    try {
+      const { createRecipePDFBlob } = await import('./recipe-pdf');
+      const blob = await createRecipePDFBlob(exportText);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `receta-nutrichilango-${servings}-porciones.pdf`;
+      document.body.appendChild(link);
+      try { link.click(); } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      setExportStatus('PDF preparado. Consulta las descargas del navegador para abrirlo o imprimirlo.');
+    } catch {
+      setExportStatus('No se pudo preparar el PDF. Intenta nuevamente o copia la ficha.');
+    } finally {
+      setExporting(false);
+    }
+  };
   const totalIngredientCost = scaled?.totalIngredientCost ?? recipe.ingredients.reduce((sum, ingredient) => sum + ingredient.totalCost, 0);
   const costPerServing = scaled?.costPerServing ?? totalIngredientCost / recipe.servings;
 
@@ -45,7 +86,7 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
               <div>
                 <p className="text-sm text-gray-600">Porciones</p>
                 <select aria-label="Porciones de la receta" value={servings} disabled={!scaled}
-                  onChange={event => setServings(Number(event.target.value))}
+                  onChange={event => { setServings(Number(event.target.value)); setExportStatus(''); }}
                   className="rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring">
                   {Array.from({ length: MAX_RECIPE_SERVINGS }, (_, i) => i + 1).map(value => <option key={value} value={value}>{value}</option>)}
                 </select>
@@ -76,13 +117,27 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
             Las cantidades pueden ser fraccionarias (incluidas piezas); revisa su redondeo práctico. Cada importe visible se redondea a centavos; el subtotal utiliza los importes sin redondear. Los pasos, tiempos y valores nutricionales por porción permanecen como en la receta original. Ajusta utensilios y tiempos al preparar.
           </p>
           {servings !== recipe.servings && <button type="button" className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => setServings(recipe.servings)}>Restablecer porciones originales</button>}
+            onClick={() => { setServings(recipe.servings); setExportStatus(''); }}>Restablecer porciones originales</button>}
           <p className="text-sm text-muted-foreground">
             Estimación del platillo en el comparador: ${recipe.estimatedPrice.toFixed(2)} MXN.
-            {servings !== recipe.servings && scaled && <> Estimación proporcional del platillo: ${scaled.estimatedPrice.toFixed(2)} MXN.</>}
+            {servings !== recipe.servings && scaled && <> Estimación proporcional del platillo: ${scaled.estimatedPrice.toFixed(2)} MXN.{' '}</>}
             El subtotal de ingredientes listados es ${totalIngredientCost.toFixed(2)} MXN.
             Estos importes pueden diferir; la diferencia no está desglosada en el catálogo. No incluyen el desembolso por paquetes completos.
           </p>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" disabled={!exportText || exporting} onClick={downloadRecipe}>
+                {exporting ? 'Preparando PDF…' : 'Descargar PDF para imprimir'}
+              </Button>
+              <Button type="button" variant="outline" disabled={!exportText} onClick={copyRecipe}>Copiar ficha de receta</Button>
+            </div>
+            <p role="status" className="text-sm text-muted-foreground">{exportStatus}</p>
+            {manualCopy && exportText && <label className="block text-sm">
+              Ficha para copiar manualmente
+              <textarea readOnly value={exportText} rows={8} className="mt-1 w-full rounded-md border bg-background p-2" />
+            </label>}
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Ingredients */}
