@@ -51,3 +51,11 @@ it('ofrece texto seleccionable cuando no está disponible el portapapeles', asyn
     else Reflect.deleteProperty(navigator, 'clipboard');
   }
 });
+
+it('presenta avisos de ingredientes y no afirma seguridad para alergias', () => {
+  const recipe = dishesData.find(dish => dish.id === 'tinga-soya')!.veganVersion;
+  render(<VeganRecipeModal isOpen onClose={() => {}} recipe={recipe} />);
+  expect(screen.getByText('Soya: Soya texturizada gruesa', { exact: true })).toBeTruthy();
+  expect(screen.getByText(/Revisa composición y etiqueta de:.*Caldo vegetal concentrado/)).toBeTruthy();
+  expect(screen.getByText(/No garantiza ausencia de alérgenos/)).toBeTruthy();
+});

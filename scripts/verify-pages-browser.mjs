@@ -197,6 +197,9 @@ try {
     assert.match(recipeText, /8 porciones \(4 porciones originales\)/);
     assert.match(recipeText, /\$109\.20 MXN/);
     assert.match(recipeText, /Pasos originales para 4 porciones/);
+    await scaledDialog.getByText('Soya: Soya texturizada gruesa', { exact: true }).waitFor();
+    assert.match(recipeText, /Soya: Soya texturizada gruesa/);
+    assert.match(recipeText, /No garantiza ausencia de alérgenos/);
     const recipeDownload = page.waitForEvent('download');
     await scaledDialog.getByRole('button', { name: 'Descargar PDF para imprimir' }).click();
     const recipePDF = await recipeDownload;

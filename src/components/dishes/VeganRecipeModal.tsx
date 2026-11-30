@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock, Users, ChefHat, DollarSign } from 'lucide-react';
 import { scaleRecipe, formatScaledAmount, MAX_RECIPE_SERVINGS } from '@/data/dishes/scaleRecipe';
 import { Button } from '@/components/ui/button';
+import { formatIngredientNotices, INGREDIENT_NOTICE_SOURCE } from '@/data/dishes/ingredientNotices';
 import { formatRecipeExport } from '@/data/dishes/recipeExport';
 import { VeganDish } from '@/data/dishes/types';
 
@@ -138,6 +139,18 @@ const RecipeDialog: React.FC<VeganRecipeModalProps> = ({ isOpen, onClose, recipe
               <textarea readOnly value={exportText} rows={8} className="mt-1 w-full rounded-md border bg-background p-2" />
             </label>}
           </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Alérgenos: revisión parcial de ingredientes</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm text-foreground">
+              <ul className="list-disc space-y-2 pl-5">
+                {formatIngredientNotices(recipe.ingredients).map(notice => <li key={notice}>{notice}</li>)}
+              </ul>
+              <a className="underline text-brand-primary" href={INGREDIENT_NOTICE_SOURCE} target="_blank" rel="noopener noreferrer">Referencia de etiquetado: NOM-051 (DOF, nueva ventana)</a>
+            </CardContent>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Ingredients */}
