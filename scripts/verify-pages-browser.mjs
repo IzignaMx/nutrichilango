@@ -161,7 +161,20 @@ try {
     await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Limpiar búsqueda' }).click();
     await page.getByText('17 platillos encontrados', { exact: true }).waitFor();
-    console.log('Chromium: filtro de ingrediente principal, categoría, búsqueda normalizada, estado vacío y restablecimiento verificados.');
+    await dishSearch.fill('tinga');
+    const maxTime = page.getByRole('combobox', { name: 'Tiempo indicado máximo' });
+    const maxBudget = page.getByRole('combobox', { name: 'Presupuesto estimado por porción' });
+    await maxTime.selectOption('30');
+    await maxBudget.selectOption('20');
+    await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+    await maxBudget.selectOption('10');
+    await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
+    await maxBudget.selectOption('all');
+    await maxTime.selectOption('15');
+    await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
+    await maxTime.selectOption('all');
+    await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+    console.log('Chromium: búsqueda y filtros combinados de ingrediente, categoría, tiempo y presupuesto verificados.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
