@@ -143,3 +143,21 @@ it('informa un enlace ambiguo y conserva el catálogo', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Quitar enlace de receta' }));
   expect(screen.queryByText(/La receta de este enlace no se encontró/)).toBeNull();
 });
+
+it('aplica una meta voluntaria de frijoles y permite quitar los filtros', () => {
+  render(<MemoryRouter initialEntries={['/dishes-comparison?objetivo=frijoles']}><DishesComparison /></MemoryRouter>);
+  expect(screen.getByText('Meta de inicio: Cocinar con frijoles')).toBeTruthy();
+  expect(screen.getAllByText('Principal: Frijoles', { exact: true })).toHaveLength(2);
+  expect(screen.queryAllByText('Principal: Tofu', { exact: true })).toHaveLength(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar meta de inicio y sus filtros' }));
+  expect(screen.getAllByText('Principal: Tofu', { exact: true })).toHaveLength(2);
+});
+
+it('aplica presupuesto histórico y equipo mediante los mismos filtros editables', () => {
+  const { unmount } = render(<MemoryRouter initialEntries={['/dishes-comparison?objetivo=economicas']}><DishesComparison /></MemoryRouter>);
+  expect((screen.getByRole('combobox', { name: 'Presupuesto estimado por porción' }) as HTMLSelectElement).value).toBe('20');
+  expect(screen.getByText(/No son cotizaciones actuales ni el importe de una compra completa/)).toBeTruthy();
+  unmount();
+  render(<MemoryRouter initialEntries={['/dishes-comparison?objetivo=sin-horno']}><DishesComparison /></MemoryRouter>);
+  expect((screen.getByRole('checkbox', { name: /^Horno$/ }) as HTMLInputElement).checked).toBe(true);
+});

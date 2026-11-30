@@ -1,5 +1,7 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { starterGoals, starterGoalPath } from '@/data/dishes/starterGoals';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -24,6 +26,24 @@ const Guide: React.FC = () => {
       </div>
 
       <div className="container mx-auto px-4 py-12">
+        <section className="mb-12" aria-labelledby="starter-goals-heading">
+          <h2 id="starter-goals-heading" className="text-2xl sm:text-3xl font-bold text-foreground mb-3">Empieza por una comida que te gustaría preparar</h2>
+          <p className="text-muted-foreground mb-6 max-w-3xl">No necesitas registrarte ni definirte como vegano. Elige una meta práctica y explora recetas que puedes ajustar a tus gustos, tiempo y presupuesto.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {starterGoals.map(goal => (
+              <Card key={goal.id} className="bg-background">
+                <CardHeader><CardTitle className="text-lg">{goal.title}</CardTitle></CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-sm text-muted-foreground">{goal.description}</p>
+                  <Link to={starterGoalPath(goal.id)} className="inline-flex min-h-11 items-center rounded-md px-3 border border-brand-primary text-brand-primary font-medium focus-visible:ring-2 focus-visible:ring-ring">
+                    Ver recetas: {goal.title.toLowerCase()}
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <p className="mt-5 text-sm text-foreground">¿Quieres organizar tus compras? <Link to="/despensa" className="underline font-medium">Crea tu lista de despensa</Link> y después explora recetas a partir de los ingredientes de tu lista. Las cantidades y existencias no se comprueban automáticamente.</p>
+        </section>
         {/* Quick Start */}
         <section className="mb-16" aria-labelledby="quickstart-heading">
           <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">

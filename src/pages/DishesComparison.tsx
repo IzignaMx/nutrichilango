@@ -7,6 +7,7 @@ import { matchPantryIngredients, pantryIngredientLinks, type Availability, type 
 import { PANTRY_PRODUCTS } from '@/data/pantry/products';
 import { ChefHat, Info } from 'lucide-react';
 import VeganRecipeModal from '@/components/dishes/VeganRecipeModal';
+import { getStarterGoal } from '@/data/dishes/starterGoals';
 import { recipeKey, resolveRecipeLink } from '@/data/dishes/recipeLink';
 import DishComparisonCard from '@/components/dishes/DishComparisonCard';
 import DishFilters from '@/components/dishes/DishFilters';
@@ -23,19 +24,20 @@ const confirmationProducts = PANTRY_PRODUCTS.filter(product => linkedProducts.ha
   .sort((a, b) => a.name.localeCompare(b.name, 'es-MX'));
 
 const DishesComparison: React.FC = () => {
-  const [excludedEquipment, setExcludedEquipment] = useState<Equipment[]>([]);
+  const [params, setParams] = useSearchParams();
+  const starterGoal = getStarterGoal(params);
+  const [excludedEquipment, setExcludedEquipment] = useState<Equipment[]>(() => [...(starterGoal?.excludedEquipment ?? [])]);
   const [technique, setTechnique] = useState<Technique | 'all'>('all');
   const [timeLimit, setTimeLimit] = useState<PreparationLimit>('all');
-  const [budgetLimit, setBudgetLimit] = useState<PortionBudgetLimit>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedIngredient, setSelectedIngredient] = useState<MainIngredient | 'all'>('all');
+  const [budgetLimit, setBudgetLimit] = useState<PortionBudgetLimit>(starterGoal?.budget ?? 'all');
+  const [searchQuery, setSearchQuery] = useState(starterGoal?.search ?? '');
+  const [selectedIngredient, setSelectedIngredient] = useState<MainIngredient | 'all'>(starterGoal?.ingredient ?? 'all');
   const [selectedCategory, setSelectedCategory] = useState<DishCategory>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<'easy' | 'medium' | 'hard' | 'all'>('all');
   const [sortBy, setSortBy] = useState<'price' | 'health' | 'prep-time'>('price');
   const [confirmations, setConfirmations] = useState<Confirmations>({});
   const [prioritizeConfirmed, setPrioritizeConfirmed] = useState(false);
   const hasConfirmations = Object.values(confirmations).some(value => value !== 'unknown');
-  const [params, setParams] = useSearchParams();
   const linkedRecipe = resolveRecipeLink(params, dishesData);
   const clearRecipeLink = () => {
     const next = new URLSearchParams(params);
@@ -118,6 +120,16 @@ const DishesComparison: React.FC = () => {
             </AlertDescription>
           </Alert>
 
+          <section className="rounded-lg border bg-background p-4 space-y-2" aria-label="Metas prácticas">
+            {starterGoal ? <>
+              <h2 className="font-semibold text-foreground">Meta de inicio: {starterGoal.title}</h2>
+              <p className="text-sm text-muted-foreground">{starterGoal.description} Puedes modificar los filtros según lo que necesites.</p>
+              <button type="button" className="underline text-sm focus-visible:ring-2 focus-visible:ring-ring" onClick={() => {
+                setSearchQuery(''); setSelectedIngredient('all'); setBudgetLimit('all'); setExcludedEquipment([]);
+                const next = new URLSearchParams(params); next.delete('objetivo'); setParams(next, { replace: true });
+              }}>Quitar meta de inicio y sus filtros</button>
+            </> : <p className="text-sm">¿Por dónde empezar? <Link to="/guide" className="underline font-medium">Explora metas prácticas de cocina vegetal</Link>.</p>}
+          </section>
           {params.has('receta') && !linkedRecipe && <section className="rounded-lg border bg-background p-4 space-y-2" aria-label="Enlace de receta">
             <p>La receta de este enlace no se encontró. Puedes explorar el catálogo completo.</p>
             <button type="button" className="underline focus-visible:ring-2 focus-visible:ring-ring" onClick={clearRecipeLink}>Quitar enlace de receta</button>
