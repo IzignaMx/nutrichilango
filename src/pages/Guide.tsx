@@ -3,7 +3,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { starterGoals, starterGoalPath } from '@/data/dishes/starterGoals';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BookOpen, Search, Filter, BarChart3, ShoppingCart, Lightbulb } from 'lucide-react';
@@ -58,17 +57,17 @@ const Guide: React.FC = () => {
                 <div className="text-center p-6 bg-blue-50 rounded-lg">
                   <Search className="w-12 h-12 mx-auto mb-4 text-blue-600" aria-hidden="true" />
                   <h3 className="text-lg font-semibold text-blue-800 mb-2">1. Busca</h3>
-                  <p className="text-gray-600">Selecciona la categoría de producto que te interesa comparar</p>
+                  <p className="text-gray-600">Busca productos, marcas o tiendas en el comparador de productos.</p>
                 </div>
                 <div className="text-center p-6 bg-green-50 rounded-lg">
                   <Filter className="w-12 h-12 mx-auto mb-4 text-green-600" aria-hidden="true" />
                   <h3 className="text-lg font-semibold text-green-800 mb-2">2. Filtra</h3>
-                  <p className="text-gray-600">Aplica filtros por precio, ubicación o características nutricionales</p>
+                  <p className="text-gray-600">Filtra por categoría y tipo de comparación; en recetas, por ingrediente principal, tiempo o presupuesto estimado.</p>
                 </div>
                 <div className="text-center p-6 bg-yellow-50 rounded-lg">
                   <BarChart3 className="w-12 h-12 mx-auto mb-4 text-yellow-600" aria-hidden="true" />
                   <h3 className="text-lg font-semibold text-yellow-800 mb-2">3. Compara</h3>
-                  <p className="text-gray-600">Analiza precios, nutrición y toma decisiones informadas</p>
+                  <p className="text-gray-600">Revisa unidades, fechas, fuentes y límites de los datos antes de decidir.</p>
                 </div>
               </div>
             </CardContent>
@@ -130,20 +129,20 @@ const Guide: React.FC = () => {
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-semibold text-green-600 mb-3">Filtros de Precio</h4>
+                      <h4 className="font-semibold text-green-600 mb-3">Comparador de productos</h4>
                       <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Rango de precio por unidad</li>
-                        <li>• Diferencia porcentual vs. tradicional</li>
-                        <li>• Mejor relación calidad-precio</li>
+                        <li>• Tipo de comparación y categoría</li>
+                        <li>• Orden por diferencia de presentación o precio unitario agrupado</li>
+                        <li>• Orden por nombre de tienda</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-green-600 mb-3">Filtros Nutricionales</h4>
+                      <h4 className="font-semibold text-green-600 mb-3">Comparador de recetas</h4>
                       <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Alto contenido en proteínas</li>
-                        <li>• Bajo en grasas saturadas</li>
-                        <li>• Rico en fibra</li>
-                        <li>• Fortificado con vitaminas</li>
+                        <li>• Ingrediente principal, dificultad y categoría</li>
+                        <li>• Tiempo indicado y presupuesto histórico por porción</li>
+                        <li>• Equipo mencionado y técnica de preparación</li>
+                        <li>• Búsqueda por platillos o ingredientes</li>
                       </ul>
                     </div>
                   </div>
@@ -170,18 +169,16 @@ const Guide: React.FC = () => {
                     </div>
 
                     <div className="bg-blue-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-blue-700 mb-2">Radar Nutricional</h4>
+                      <h4 className="font-semibold text-blue-700 mb-2">Datos nutricionales disponibles</h4>
                       <p className="text-gray-600 text-sm">
-                        Visualiza el perfil nutricional completo incluyendo vitaminas y minerales 
-                        clave como B12, hierro y calcio.
+                        Explora los nutrientes disponibles en las fichas y gráficas. Los datos faltantes no equivalen a cero ni a ausencia del nutriente.
                       </p>
                     </div>
 
                     <div className="bg-green-50 p-4 rounded-lg">
                       <h4 className="font-semibold text-green-700 mb-2">Análisis de Costos</h4>
                       <p className="text-gray-600 text-sm">
-                        Compara precios por porción y calcula el ahorro o costo adicional 
-                        de elegir alternativas plant-based.
+                        Distingue los precios por unidad, el desembolso por envase y las estimaciones históricas por porción. Confirma precio y disponibilidad con la tienda.
                       </p>
                     </div>
                   </div>
@@ -200,19 +197,18 @@ const Guide: React.FC = () => {
                 <CardContent className="space-y-4">
                   <div className="space-y-4">
                     <div className="bg-red-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-red-700 mb-2">Colores en Gráficas</h4>
+                      <h4 className="font-semibold text-red-700 mb-2">Cómo interpretar las comparaciones</h4>
                       <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• <strong>Verde:</strong> Ventaja nutricional o de precio</li>
-                        <li>• <strong>Amarillo:</strong> Valores similares o neutros</li>
-                        <li>• <strong>Rojo:</strong> Desventaja que requiere atención</li>
+                        <li>• Revisa qué indicador y unidad se muestran.</li>
+                        <li>• Un color no demuestra superioridad nutricional.</li>
+                        <li>• Las estimaciones no son cotizaciones ni mediciones individuales.</li>
                       </ul>
                     </div>
 
                     <div className="bg-orange-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-orange-700 mb-2">Porcentajes de IDR</h4>
+                      <h4 className="font-semibold text-orange-700 mb-2">Porcentajes de referencia</h4>
                       <p className="text-gray-600 text-sm">
-                        Los porcentajes mostrados se basan en la Ingesta Diaria Recomendada (IDR) 
-                        para un adulto promedio. 100% significa que cubre completamente la necesidad diaria.
+                        Los porcentajes de referencia no representan tus necesidades individuales ni demuestran que una porción o dieta cubra todos tus requerimientos.
                       </p>
                     </div>
 
@@ -220,7 +216,7 @@ const Guide: React.FC = () => {
                       <Lightbulb className="h-4 w-4" />
                       <AlertDescription>
                         <strong>Importante:</strong> Los datos mostrados son referenciales. Consulta 
-                        con un profesional de la salud para necesidades nutricionales específicas.
+                        con un profesional de la salud para necesidades nutricionales específicas. Consulta las <Link to="/data-sources" className="underline">Fuentes de datos</Link> para conocer la procedencia y las limitaciones.
                       </AlertDescription>
                     </Alert>
                   </div>
@@ -244,19 +240,19 @@ const Guide: React.FC = () => {
                 <div>
                   <h4 className="font-semibold text-green-600 mb-3">Optimización de Costos</h4>
                   <ul className="space-y-2 text-gray-600" role="list">
-                    <li>• Compara precios por 100g, no por envase</li>
+                    <li>• Compara precios por la misma unidad y presentación equivalente; considera también el desembolso por envase</li>
                     <li>• Considera las preparaciones caseras</li>
-                    <li>• Aprovecha las promociones estacionales</li>
-                    <li>• Compra en mercados locales para mejores precios</li>
+                    <li>• Verifica vigencia y condiciones de cada promoción</li>
+                    <li>• Compara mercados y tiendas sin asumir que uno siempre es más barato</li>
                   </ul>
                 </div>
                 <div>
                   <h4 className="font-semibold text-green-600 mb-3">Nutrición Balanceada</h4>
                   <ul className="space-y-2 text-gray-600" role="list">
-                    <li>• Prioriza productos fortificados con B12</li>
-                    <li>• Busca opciones altas en proteína completa</li>
+                    <li>• Revisa las etiquetas de productos fortificados y consulta orientación profesional sobre B12</li>
+                    <li>• Considera distintas fuentes vegetales de proteína</li>
                     <li>• Combina diferentes fuentes vegetales</li>
-                    <li>• No olvides las fuentes naturales de calcio</li>
+                    <li>• Revisa las fuentes y cantidades de calcio</li>
                   </ul>
                 </div>
               </div>
