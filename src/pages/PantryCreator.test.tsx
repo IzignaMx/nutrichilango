@@ -219,3 +219,26 @@ it('muestra origen de precio y búsqueda para cada producto y accesos a todas la
   expect(screen.getByRole('link', { name: 'Recetas según mi despensa' }).getAttribute('href')).toBe('/dishes-comparison?despensa=1');
   expect(screen.getByText(/revisa los demás ingredientes y las cantidades/i)).toBeTruthy();
 });
+
+
+describe('Avisos de exportación de despensa', () => {
+  it('espera al portapapeles antes de confirmar la copia de la lista', async () => {
+    let finish!: () => void;
+    const writeText = vi.fn((_text: string) => new Promise<void>(resolve => { finish = resolve; }));
+    setClipboard(writeText);
+    createPantry();
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar' }));
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(notify.success).not.toHaveBeenCalled();
+    finish();
+    await waitFor(() => expect(notify.success).toHaveBeenCalledWith('Lista copiada'));
+  });
+
+  it('informa el rechazo del portapapeles sin anunciar una copia exitosa', async () => {
+    setClipboard(() => Promise.reject(new Error('Permiso denegado')));
+    createPantry();
+    fireEvent.click(screen.getByRole('button', { name: 'Copiar' }));
+    await waitFor(() => expect(notify.error).toHaveBeenCalledWith('No se pudo copiar la lista', expect.any(Object)));
+    expect(notify.success).not.toHaveBeenCalled();
+  });
+});
