@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Users, ChefHat, Calendar, Download, Copy, Share, Eye } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 import { generateBalancedPantryList } from '@/data/pantry/products';
 import { useNutriStore } from '@/store/useNutriStore';
 
@@ -61,7 +60,6 @@ const PantryCreator: React.FC = () => {
   const location = useLocation();
   const requiresGlutenExclusion = selectedPreferences.includes('Sin gluten');
   const restrictedListIsEmpty = requiresGlutenExclusion && generatedList.length === 0;
-  const { toast } = useToast();
 
   const preferencesList = [
     'Alto en proteína',
@@ -91,7 +89,7 @@ const PantryCreator: React.FC = () => {
   const handleNext = () => {
     if (step === 3) {
       if (!frequency) {
-        toast({ title: "Frecuencia requerida", description: "Selecciona una frecuencia de compra", variant: "destructive" });
+        notify.error('Frecuencia requerida', { description: 'Selecciona una frecuencia de compra.' });
         return;
       }
       const list = generateBalancedPantryList(
@@ -106,11 +104,14 @@ const PantryCreator: React.FC = () => {
     }
   };
 
-  const copyList = () => {
+  const copyList = async () => {
     const listText = formatPantryCopy(generatedList);
-    
-    navigator.clipboard.writeText(listText);
-    toast({ title: "Lista copiada", description: "La lista se copió al portapapeles" });
+    try {
+      await navigator.clipboard.writeText(listText);
+      notify.success('Lista copiada');
+    } catch {
+      notify.error('No se pudo copiar la lista', { description: 'Puedes volver a intentarlo o guardar el PDF.' });
+    }
   };
 
   const shareConfiguration = async () => {
@@ -133,8 +134,6 @@ const PantryCreator: React.FC = () => {
 
   const downloadPDF = async () => {
     try {
-      toast({ title: "Generando PDF", description: "Preparando tu lista personalizada..." });
-
       const { createPantryPDFBlob } = await import('@/components/pantry/pantry-pdf');
       const blob = await createPantryPDFBlob(exportModel);
 
@@ -150,17 +149,10 @@ const PantryCreator: React.FC = () => {
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      toast({ 
-        title: "¡PDF generado!", 
-        description: "Tu lista de despensa se ha descargado correctamente" 
-      });
+      notify.success('PDF preparado', { description: 'Se solicitó la descarga en tu navegador.' });
     } catch (error) {
       console.error('Error generando PDF:', error);
-      toast({ 
-        title: "Error", 
-        description: "No se pudo generar el PDF. Intenta de nuevo.",
-        variant: "destructive"
-      });
+      notify.error('No se pudo generar el PDF', { description: 'Intenta de nuevo.' });
     }
   };
 
