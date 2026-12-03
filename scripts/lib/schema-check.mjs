@@ -21,7 +21,7 @@ export function auditData(data) {
     const result = StoreSchema.safeParse(data);
     if (!result.success) {
       audit.valid = false;
-      audit.errors.push(...result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`));
+      audit.errors.push(...result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`));
       return audit; // Stop here if schema is invalid
     }
 
@@ -55,8 +55,8 @@ export function auditPriceUpdate(item) {
   if (!result.success) {
     return {
       valid: false,
-      errors: result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`),
+      errors: result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`),
     };
   }
-  return { valid: true, errors: [] };
+  return { valid: true, errors: [], data: result.data };
 }
