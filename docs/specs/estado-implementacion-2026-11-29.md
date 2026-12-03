@@ -26,6 +26,13 @@ Revisión del roadmap [2026-11-27](2026-11-27-nutrichilango-evolucion.md) frente
 | NUT-051 | Parcial | CI Chromium rutas directas, recarga, 404, despensa y filtros; corregido contador y exportación | Auditoría teclado, contraste, lectores de pantalla, móvil 360–430 px, red lenta y métricas LCP/INP/CLS |
 | NUT-052 | Parcial | `pages-entries.ts`, sitemap, metadatos y rutas directas | Enlaces individuales de recetas por categoría/ID y porciones; metadatos por contenido verificable, no prometer ranking ni datos estructurados nutricionales sin evidencia |
 
+## Actualización verificada al 3 de diciembre de 2026
+
+- **NUT-003**: los PRs históricos #35 y #33 quedaron cerrados por sustitución. [#91](https://github.com/IzignaMx/nutrichilango/pull/91) protege el actualizador manual con procedencia explícita, registro vacío y aplicación sólo bajo `--apply`, sin afectar despensa o Profeco. [#92](https://github.com/IzignaMx/nutrichilango/pull/92) valida las dependencias sobre main actual: 150 pruebas Vitest, 14 Node, TypeScript, build, Chromium con CSP estricta y auditoría sin severidad alta ni crítica. Quedan dos hallazgos moderados de una dependencia transitiva de la tipografía; no se aplica downgrade forzado. Despliegue [47105001048](https://github.com/IzignaMx/nutrichilango/actions/runs/47105001048) y Pages [47105155631](https://github.com/IzignaMx/nutrichilango/actions/runs/47105155631) correctos.
+- **NUT-020/021**: la primera ejecución por cron [46562948468](https://github.com/IzignaMx/nutrichilango/actions/runs/46562948468) pasó con reutilización de caché y publicación verificada del conjunto de 332 grupos, preservado en gh-pages tras #92. Los dos indicadores de fecha de verificación del pie comparten el mismo lote publicado. No se certifica vigencia de los importes históricos ni se atribuyen a otros comercios. La expansión de identidades y fuentes permanece pendiente.
+
+La siguiente revisión conserva las demás prioridades y brechas de la instantánea del 29 de noviembre que sigue abajo. No se alteran los datos ni la clasificación de alcance por estos cambios.
+
 ## PR históricos (NUT-003)
 
 - #39: diagnóstico aislado de PDF Blob/CSP; su descripción indica no fusionar. El actual exportador es pdfmake y la validación debe compararse con el comportamiento vigente antes de rescatar alguna prueba.
