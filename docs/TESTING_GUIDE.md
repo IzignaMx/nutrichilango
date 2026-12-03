@@ -19,9 +19,10 @@ Verificamos que los componentes de la interfaz de usuario renderizen correctamen
 
 ### 3. Pruebas de Accesibilidad (A11y)
 
-Validamos que todos los componentes cumplan con WCAG 2.1 AA.
+El objetivo es WCAG 2.2 AA. Las pruebas automatizadas actuales cubren recorridos concretos, no acreditan conformidad integral.
 
-- **Herramientas**: `axe-core` integrado en tests unitarios y auditorías manuales.
+- **Herramientas disponibles**: React Testing Library y Chromium (`scripts/verify-pages-browser.mjs`); auditamos también el comportamiento de componentes.
+- **Pendiente**: revisión integral de teclado, contraste, dispositivos y lectores de pantalla; evaluar herramientas adicionales sin sustituir pruebas con participantes.
 
 ## 🛠️ Cómo Escribir Tests
 
@@ -45,6 +46,6 @@ Cada Pull Request ejecuta automáticamente el linter y la suite de pruebas. Un P
 # Ejecutar linter
 npm run lint
 
-# Ejecutar tests con reporte de cobertura
-npm run test:coverage
+# Ejecutar tests
+npm test
 ```

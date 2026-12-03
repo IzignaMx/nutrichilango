@@ -1,7 +1,7 @@
 
 # NutriChilango
 
-[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-green.svg)](ACCESSIBILITY.md)
+[![Accessibility](https://img.shields.io/badge/Accessibility-objetivo%20WCAG%202.2%20AA-blue.svg)](ACCESSIBILITY.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-2.0.0-orange.svg)](docs/CHANGELOG.md)
 
@@ -68,7 +68,7 @@ NutriChilango utiliza un sistema de documentación estructurado para mantener un
 - **[Convenciones de Agentes](AGENTS.md)** - Reglas para asistentes de IA y estándares de código.
 - **[Despliegue (Deployment)](DEPLOYMENT.md)** - Guía de infraestructura y CI/CD.
 - **[Contribución](CONTRIBUTING.md)** - Cómo colaborar siguiendo nuestros estándares.
-- **[Accesibilidad](ACCESSIBILITY.md)** - Informe de cumplimiento WCAG 2.1 AA.
+- **[Accesibilidad](ACCESSIBILITY.md)** - Objetivos y estado de validación WCAG 2.2 AA.
 - **[Roadmap](ROADMAP.md)** - Visión a futuro y próximos pasos.
 
 ## 📄 Licencia

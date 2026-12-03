@@ -1,24 +1,19 @@
 # Accesibilidad
 
-## ♿ Cumplimiento de Estándares
+## ♿ Objetivo de accesibilidad
 
-### Estándares Soportados
-- **WCAG 2.1 Nivel AA**: Cumplimiento completo
-- **Section 508**: Compatible
-- **ADA/AODA**: Requisitos cubiertos
-- **EN 301 549**: Estándar europeo
+El objetivo del proyecto es WCAG 2.2 AA. No se ha acreditado conformidad completa con WCAG ni con Section 508, ADA/AODA o EN 301 549.
 
-### Características de Accesibilidad
-- ✅ Navegación por teclado completa
-- ✅ Lectores de pantalla optimizados (NVDA, JAWS, VoiceOver, TalkBack)
-- ✅ Contraste de colores AAA donde sea posible
-- ✅ Texto alternativo para todas las imágenes
-- ✅ Estructura semántica HTML5
-- ✅ ARIA labels y landmarks
-- ✅ Skip links para navegación rápida
-- ✅ Focus management en modales y tabs
-- ✅ Botones de tamaño apropiado (mínimo 44x44px)
-- ✅ Zoom hasta 200% sin pérdida de funcionalidad
+### Ayudas y verificaciones
+- Enlace para saltar al contenido principal y controles semánticos.
+- Gestión de foco en componentes de diálogo y pestañas.
+- Pruebas automáticas de comportamiento, navegación y recarga en Chromium.
+
+### Pendientes de validación
+- Tareas completas sólo con teclado y revisión de foco.
+- Lectores de pantalla (NVDA, JAWS, VoiceOver, TalkBack y Orca) y otras tecnologías asistivas.
+- Contraste, textos alternativos, estructura, tamaño de objetivos táctiles, zoom y reflujo en todas las rutas.
+- Pruebas voluntarias con participantes. Las pruebas automáticas no certifican por sí solas accesibilidad integral.
 
 ## 🐛 Reportar Problemas de Accesibilidad
 

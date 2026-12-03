@@ -1,5 +1,7 @@
 # Development Status - NutriChilango Project Analysis
 
+> Nota de alcance: las afirmaciones históricas sobre cumplimiento WCAG/ADA/Section 508 no constituyen una certificación vigente. El objetivo actual es WCAG 2.2 AA; consulta [el estado de accesibilidad](ACCESSIBILITY.md) para conocer las verificaciones y pendientes.
+
 ## Issues Identified
 
 ### 🚨 Critical Issues
