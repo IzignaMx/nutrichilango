@@ -10,6 +10,14 @@ Para aplicar una nueva observación, el extractor debe entregar `observedUnit` a
 
 Pruebas de normalización e integración del actualizador: `node --test scripts/lib/price-*.node.mjs`. Usan observaciones sintéticas y no solicitan páginas de tiendas.
 
+## Actualizador manual del catálogo histórico
+
+El contrato `data/price-source-allowlist.json` comienza vacío. Una observación manual requiere una vinculación explícita de tienda, producto y variante del catálogo, presentación, moneda MXN, comercio, canal, URL HTTPS de producto y SKU. Los campos de procedencia deben corresponder a una fuente autorizada y verificable; una coincidencia con el registro no demuestra por sí misma la autenticidad del precio.
+
+`node scripts/update-data.mjs --check-allowlist` comprueba el registro. La invocación sin argumentos o con `--check-only` valida la tanda sin modificar archivos. Sólo `--apply` permite aplicar observaciones previamente revisadas, posteriores a las publicadas; no se ejecuta en Actions. Cualquier observación inválida, no vinculada o contradictoria detiene la tanda antes de escribir. El archivo de entrada se conserva como evidencia. El extractor histórico no es compatible con este contrato de procedencia y permanece fuera de los workflows; no se debe usar como fuente de importes.
+
+El monitor de Profeco y la publicación separada de referencias históricas mantienen su propio contrato, independientemente de este actualizador.
+
 ## Evaluación de la fuente pública Profeco (27 de noviembre de 2026)
 
 El [catálogo abierto de Profeco](https://datos.profeco.gob.mx/index.php) autoriza la consulta, descarga y reutilización de sus datos. El [RAR 2026](https://datos.profeco.gob.mx/docs/qqp/2026.rar) se descargó el 27 de noviembre: 74 665 761 bytes, SHA-256 `3c29fb373068330db582131edf46648bddde750bfbabd0f3b29bd3d7adc566ff`. Los [metadatos](https://datos.profeco.gob.mx/docs/qqp/Metadatos.csv) indican actualización del 25 de noviembre y cobertura hasta octubre; el [diccionario](https://datos.profeco.gob.mx/docs/qqp/QQP_diccionario_dataset.csv) define precio al público, fecha de registro, presentación, marca, comercio, dirección y entidad. No son cotizaciones actuales.
