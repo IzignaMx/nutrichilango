@@ -1,6 +1,6 @@
 
 import { NutritionInfo } from '@/data/types';
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 
 /**
  * NUTRICORE ENGINE

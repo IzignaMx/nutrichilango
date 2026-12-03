@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/zod';
 import { parsePackage, toUnitPrice } from './price-normalization.mjs';
 
 const text = z.string().trim().min(1);

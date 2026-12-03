@@ -28,3 +28,6 @@ jobs:
       - run: npm run build
       - run: npm exec --no -- playwright install chromium --with-deps
       - run: node scripts/verify-pages-browser.mjs
+      - name: Auditoría de dependencias
+        if: always()
+        run: npm audit --audit-level=high
