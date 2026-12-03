@@ -17,7 +17,7 @@ const Accessibility: React.FC = () => {
               Accesibilidad
             </h1>
             <p className="text-xl text-primary-foreground/90 leading-relaxed">
-              Comprometidos con hacer nuestra plataforma accesible para todos los usuarios
+              Trabajamos para que nuestra plataforma sea accesible para todas las personas
             </p>
           </div>
         </div>
@@ -41,22 +41,23 @@ const Accessibility: React.FC = () => {
                   sus capacidades físicas, cognitivas o tecnológicas.
                 </p>
               </div>
+              <p className="text-center text-muted-foreground mb-6">No se ha acreditado la conformidad completa con WCAG 2.2 AA ni con otros estándares legales. Esta página describe objetivos y ayudas disponibles, no una certificación de accesibilidad.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div className="text-center">
-                  <Badge className="bg-primary/10 text-primary text-lg px-4 py-2 mb-3">WCAG 2.1 AA</Badge>
-                  <p className="text-muted-foreground text-sm">Cumplimiento completo</p>
+                  <Badge className="bg-primary/10 text-primary text-lg px-4 py-2 mb-3">WCAG 2.2 AA</Badge>
+                  <p className="text-muted-foreground text-sm">Objetivo del proyecto</p>
                 </div>
                 <div className="text-center">
-                  <Badge className="bg-brand-success/10 text-brand-success text-lg px-4 py-2 mb-3">Section 508</Badge>
-                  <p className="text-muted-foreground text-sm">Compatible</p>
+                  <Badge className="bg-brand-success/10 text-brand-success text-lg px-4 py-2 mb-3">Teclado</Badge>
+                  <p className="text-muted-foreground text-sm">Revisión continua</p>
                 </div>
                 <div className="text-center">
-                  <Badge className="bg-secondary/30 text-secondary-foreground text-lg px-4 py-2 mb-3">ADA/AODA</Badge>
-                  <p className="text-muted-foreground text-sm">Requisitos cubiertos</p>
+                  <Badge className="bg-secondary/30 text-secondary-foreground text-lg px-4 py-2 mb-3">Lectores de pantalla</Badge>
+                  <p className="text-muted-foreground text-sm">Pruebas pendientes</p>
                 </div>
                 <div className="text-center">
-                  <Badge className="bg-brand-accent/10 text-brand-accent text-lg px-4 py-2 mb-3">EN 301 549</Badge>
-                  <p className="text-muted-foreground text-sm">Estándar europeo</p>
+                  <Badge className="bg-brand-accent/10 text-brand-accent text-lg px-4 py-2 mb-3">Móvil</Badge>
+                  <p className="text-muted-foreground text-sm">Revisión continua</p>
                 </div>
               </div>
             </CardContent>
@@ -66,11 +67,11 @@ const Accessibility: React.FC = () => {
         {/* Features */}
         <section className="mb-16" aria-labelledby="features-heading">
           <h2 id="features-heading" className="text-3xl font-bold text-center mb-12 text-brand-primary">
-            Características de Accesibilidad
+            Objetivos y ayudas de accesibilidad
           </h2>
 
           <Tabs defaultValue="visual" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-6 bg-card/80 backdrop-blur-sm">
+            <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 bg-card/80 backdrop-blur-sm">
               <TabsTrigger value="visual">Visual</TabsTrigger>
               <TabsTrigger value="keyboard">Teclado</TabsTrigger>
               <TabsTrigger value="screen-reader">Lectores</TabsTrigger>
@@ -90,23 +91,23 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-semibold text-brand-primary mb-3">Contraste y Colores</h4>
-                      <ul className="space-y-2 text-muted-foreground" role="list">
-                        <li>• Ratio de contraste mínimo 4.5:1 para texto normal</li>
-                        <li>• Ratio de contraste mínimo 3:1 para elementos grandes</li>
-                        <li>• AAA donde es posible (7:1)</li>
-                        <li>• Información no dependiente solo del color</li>
-                        <li>• Colores seguros para daltonismo</li>
+                      <h4 className="font-semibold text-brand-primary mb-3">Objetivos de contraste y colores</h4>
+                      <ul className="space-y-2 text-muted-foreground list-disc pl-5" role="list">
+                        <li>Ratio de contraste mínimo 4.5:1 para texto normal</li>
+                        <li>Ratio de contraste mínimo 3:1 para elementos grandes</li>
+                        <li>Mayor contraste cuando sea posible</li>
+                        <li>Información no dependiente solo del color</li>
+                        <li>Distinguir información sin depender de diferencias de color</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-primary mb-3">Tipografía y Zoom</h4>
-                      <ul className="space-y-2 text-muted-foreground" role="list">
-                        <li>• Fuentes legibles y de buen tamaño</li>
-                        <li>• Zoom hasta 200% sin pérdida de funcionalidad</li>
-                        <li>• Espaciado adecuado entre líneas y párrafos</li>
-                        <li>• Texto escalable sin pixelación</li>
-                        <li>• Personalización disponible en el navegador</li>
+                      <h4 className="font-semibold text-primary mb-3">Objetivos de tipografía y zoom</h4>
+                      <ul className="space-y-2 text-muted-foreground list-disc pl-5" role="list">
+                        <li>Fuentes legibles y de buen tamaño</li>
+                        <li>Comprobar el zoom hasta 200% sin pérdida de funcionalidad</li>
+                        <li>Espaciado adecuado entre líneas y párrafos</li>
+                        <li>Texto escalable</li>
+                        <li>Personalización disponible en el navegador</li>
                       </ul>
                     </div>
                   </div>
@@ -133,36 +134,34 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div className="bg-green-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-green-700 mb-2">Navegación Completa</h4>
+                      <h4 className="font-semibold text-green-700 mb-2">Navegación por teclado</h4>
                       <p className="text-gray-600 text-sm mb-3">
-                        Toda la funcionalidad está disponible usando solo el teclado.
+                        Estas teclas permiten navegar por elementos interactivos. La cobertura completa de tareas sigue en revisión.
                       </p>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Tab</kbd> - Navegar hacia adelante</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Shift + Tab</kbd> - Navegar hacia atrás</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Enter</kbd> - Activar botones y enlaces</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Espacio</kbd> - Activar checkboxes</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Flechas</kbd> - Navegar en menús</li>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Tab</kbd> - Navegar hacia adelante</li>
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Shift + Tab</kbd> - Navegar hacia atrás</li>
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Enter</kbd> - Activar botones y enlaces</li>
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Espacio</kbd> - Activar checkboxes</li>
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Flechas</kbd> - Navegar en menús</li>
                       </ul>
                     </div>
 
                     <div className="bg-blue-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-blue-700 mb-2">Focus Visible</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Indicador de foco visible en todos los elementos interactivos</li>
-                        <li>• Orden lógico de tabulación</li>
-                        <li>• Focus trap en modales y diálogos</li>
-                        <li>• Skip links para navegación rápida</li>
+                      <h4 className="font-semibold text-blue-700 mb-2">Objetivos de foco visible</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Indicador de foco visible en los elementos interactivos</li>
+                        <li>Orden lógico de tabulación</li>
+                        <li>Conservar el foco dentro de los diálogos abiertos</li>
+                        <li>Enlaces para saltar al contenido</li>
                       </ul>
                     </div>
 
                     <div className="bg-yellow-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-yellow-700 mb-2">Atajos de Teclado</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Alt + 1</kbd> - Ir al contenido principal</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Alt + 2</kbd> - Ir al menú de navegación</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Alt + 3</kbd> - Ir a la búsqueda</li>
-                        <li>• <kbd className="bg-gray-200 px-2 py-1 rounded">Esc</kbd> - Cerrar modales</li>
+                      <h4 className="font-semibold text-yellow-700 mb-2">Ayudas disponibles</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Usa Tab al entrar a una página para mostrar el enlace «Saltar al contenido principal».</li>
+                        <li><kbd className="bg-gray-200 px-2 py-1 rounded">Esc</kbd> - Cerrar modales</li>
                       </ul>
                     </div>
                   </div>
@@ -181,33 +180,34 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div className="bg-purple-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-purple-700 mb-2">Estructura Semántica</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• HTML5 semántico apropiado (header, nav, main, section, article)</li>
-                        <li>• Jerarquía de encabezados correcta (H1-H6)</li>
-                        <li>• Landmarks ARIA para navegación</li>
-                        <li>• Listas y tablas estructuradas correctamente</li>
+                      <h4 className="font-semibold text-purple-700 mb-2">Objetivos de estructura semántica</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Uso de HTML5 semántico (header, nav, main, section, article)</li>
+                        <li>Jerarquía de encabezados coherente (H1-H6)</li>
+                        <li>Landmarks ARIA para navegación</li>
+                        <li>Listas y tablas estructuradas</li>
                       </ul>
                     </div>
 
                     <div className="bg-indigo-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-indigo-700 mb-2">Etiquetas y Descripciones</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Texto alternativo descriptivo para todas las imágenes</li>
-                        <li>• Labels asociados correctamente con form controls</li>
-                        <li>• Descripciones ARIA donde es necesario</li>
-                        <li>• Estados dinámicos comunicados (aria-live)</li>
+                      <h4 className="font-semibold text-indigo-700 mb-2">Objetivos de etiquetas y descripciones</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Texto alternativo cuando la imagen aporta información</li>
+                        <li>Etiquetas asociadas con los controles de formulario</li>
+                        <li>Descripciones ARIA donde es necesario</li>
+                        <li>Estados dinámicos comunicados (aria-live)</li>
                       </ul>
                     </div>
 
                     <div className="bg-pink-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-pink-700 mb-2">Lectores Compatibles</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• NVDA (Windows) - Completamente compatible</li>
-                        <li>• JAWS (Windows) - Completamente compatible</li>
-                        <li>• VoiceOver (macOS/iOS) - Completamente compatible</li>
-                        <li>• TalkBack (Android) - Completamente compatible</li>
-                        <li>• Orca (Linux) - Compatible</li>
+                      <h4 className="font-semibold text-pink-700 mb-2">Tecnologías para verificar</h4>
+                      <p className="text-gray-600 text-sm mb-2">Pendiente de verificación con lectores de pantalla en dispositivos reales.</p>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>NVDA (Windows)</li>
+                        <li>JAWS (Windows)</li>
+                        <li>VoiceOver (macOS/iOS)</li>
+                        <li>TalkBack (Android)</li>
+                        <li>Orca (Linux)</li>
                       </ul>
                     </div>
                   </div>
@@ -226,21 +226,21 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-semibold text-orange-600 mb-3">Áreas de Click Grandes</h4>
-                      <ul className="space-y-2 text-gray-600" role="list">
-                        <li>• Botones de mínimo 44x44 píxeles</li>
-                        <li>• Espaciado adecuado entre elementos clickables</li>
-                        <li>• Enlaces con área de click extendida</li>
-                        <li>• Tolerancia para clicks imprecisos</li>
+                      <h4 className="font-semibold text-orange-600 mb-3">Objetivos de áreas de interacción</h4>
+                      <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                        <li>Procurar objetivos táctiles amplios y separados</li>
+                        <li>Espaciado adecuado entre elementos clickables</li>
+                        <li>Enlaces con área de click extendida</li>
+                        <li>Tolerancia para clicks imprecisos</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-orange-600 mb-3">Tiempos y Movimientos</h4>
-                      <ul className="space-y-2 text-gray-600" role="list">
-                        <li>• Sin límites de tiempo estrictos</li>
-                        <li>• Drag and drop opcional</li>
-                        <li>• Alternativas para gestos complejos</li>
-                        <li>• Cancelación de acciones accidentales</li>
+                      <h4 className="font-semibold text-orange-600 mb-3">Objetivos de tiempos y movimientos</h4>
+                      <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                        <li>Sin límites de tiempo estrictos</li>
+                        <li>Alternativas a arrastrar y soltar cuando se use</li>
+                        <li>Alternativas para gestos complejos</li>
+                        <li>Cancelación de acciones accidentales</li>
                       </ul>
                     </div>
                   </div>
@@ -248,8 +248,7 @@ const Accessibility: React.FC = () => {
                   <Alert className="border-orange-200 bg-orange-50">
                     <MousePointer className="h-4 w-4 text-orange-600" />
                     <AlertDescription className="text-orange-800">
-                      <strong>Para usuarios con dispositivos de asistencia:</strong> Todos los elementos 
-                      interactivos son accesibles mediante switch control, eye tracking y otros dispositivos adaptativos.
+                      <strong>Dispositivos de asistencia:</strong> falta verificar el funcionamiento con controles por interruptor, seguimiento ocular y otros dispositivos adaptativos.
                     </AlertDescription>
                   </Alert>
                 </CardContent>
@@ -267,32 +266,32 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div className="bg-red-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-red-700 mb-2">Navegación Consistente</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Layout y navegación consistentes en todas las páginas</li>
-                        <li>• Breadcrumbs para orientación</li>
-                        <li>• Menús y patrones de navegación predecibles</li>
-                        <li>• Indicadores de ubicación actual</li>
+                      <h4 className="font-semibold text-red-700 mb-2">Objetivos de navegación consistente</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Estructura y navegación consistentes</li>
+                        <li>Referencias para orientarse dentro del sitio</li>
+                        <li>Menús y patrones de navegación predecibles</li>
+                        <li>Indicadores de ubicación actual</li>
                       </ul>
                     </div>
 
                     <div className="bg-green-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-green-700 mb-2">Contenido Claro</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Lenguaje simple y directo</li>
-                        <li>• Instrucciones claras y específicas</li>
-                        <li>• Organización lógica de la información</li>
-                        <li>• Iconos descriptivos con texto alternativo</li>
+                      <h4 className="font-semibold text-green-700 mb-2">Objetivos de contenido claro</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Lenguaje simple y directo</li>
+                        <li>Instrucciones claras y específicas</li>
+                        <li>Organización lógica de la información</li>
+                        <li>Iconos acompañados de una etiqueta cuando sea necesario</li>
                       </ul>
                     </div>
 
                     <div className="bg-blue-50 p-4 rounded-lg">
-                      <h4 className="font-semibold text-blue-700 mb-2">Ayuda y Retroalimentación</h4>
-                      <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                        <li>• Mensajes de error descriptivos y constructivos</li>
-                        <li>• Confirmaciones para acciones importantes</li>
-                        <li>• Ayuda contextual disponible</li>
-                        <li>• Prevención de errores comunes</li>
+                      <h4 className="font-semibold text-blue-700 mb-2">Objetivos de ayuda y retroalimentación</h4>
+                      <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                        <li>Mensajes de error descriptivos y constructivos</li>
+                        <li>Confirmaciones para acciones importantes</li>
+                        <li>Ayuda contextual disponible</li>
+                        <li>Prevención de errores comunes</li>
                       </ul>
                     </div>
                   </div>
@@ -311,32 +310,32 @@ const Accessibility: React.FC = () => {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-semibold text-teal-600 mb-3">Diseño Responsivo</h4>
-                      <ul className="space-y-2 text-gray-600" role="list">
-                        <li>• Adaptación completa a pantallas pequeñas</li>
-                        <li>• Botones de tamaño apropiado para touch</li>
-                        <li>• Menús de navegación optimizados</li>
-                        <li>• Contenido reorganizado para móvil</li>
+                      <h4 className="font-semibold text-teal-600 mb-3">Objetivos de diseño adaptable</h4>
+                      <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                        <li>Adaptación a pantallas pequeñas</li>
+                        <li>Botones de tamaño apropiado para touch</li>
+                        <li>Menús de navegación optimizados</li>
+                        <li>Contenido reorganizado para móvil</li>
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-teal-600 mb-3">Tecnologías Asistivas Móviles</h4>
-                      <ul className="space-y-2 text-gray-600" role="list">
-                        <li>• Compatible con VoiceOver (iOS)</li>
-                        <li>• Compatible con TalkBack (Android)</li>
-                        <li>• Soporte para Switch Control</li>
-                        <li>• Voice Control compatible</li>
+                      <h4 className="font-semibold text-teal-600 mb-3">Tecnologías asistivas por verificar</h4>
+                      <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                        <li>VoiceOver (iOS)</li>
+                        <li>TalkBack (Android)</li>
+                        <li>Switch Control</li>
+                        <li>Voice Control</li>
                       </ul>
                     </div>
                   </div>
                   
                   <div className="bg-teal-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-teal-700 mb-2">Gestos y Orientación</h4>
-                    <ul className="space-y-1 text-gray-600 text-sm" role="list">
-                      <li>• Funciona en orientación portrait y landscape</li>
-                      <li>• Gestos simples y estándar</li>
-                      <li>• Alternativas para gestos complejos</li>
-                      <li>• No hay dependencia de movimientos del dispositivo</li>
+                    <h4 className="font-semibold text-teal-700 mb-2">Objetivos de gestos y orientación</h4>
+                    <ul className="space-y-1 text-gray-600 text-sm list-disc pl-5" role="list">
+                      <li>Verificar el uso en orientación vertical y horizontal</li>
+                      <li>Gestos simples y estándar</li>
+                      <li>Alternativas para gestos complejos</li>
+                      <li>No hay dependencia de movimientos del dispositivo</li>
                     </ul>
                   </div>
                 </CardContent>
@@ -356,23 +355,23 @@ const Accessibility: React.FC = () => {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-semibold text-gray-700 mb-3">Herramientas Utilizadas</h4>
-                  <ul className="space-y-2 text-gray-600" role="list">
-                    <li>• WAVE Web Accessibility Evaluator</li>
-                    <li>• axe DevTools</li>
-                    <li>• Lighthouse Accessibility Audit</li>
-                    <li>• Color Contrast Analyzers</li>
-                    <li>• Validadores de HTML y ARIA</li>
+                  <h4 className="font-semibold text-gray-700 mb-3">Herramientas previstas para la revisión</h4>
+                  <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                    <li>WAVE Web Accessibility Evaluator</li>
+                    <li>axe DevTools</li>
+                    <li>Lighthouse Accessibility Audit</li>
+                    <li>Color Contrast Analyzers</li>
+                    <li>Validadores de HTML y ARIA</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-700 mb-3">Pruebas con Usuarios</h4>
-                  <ul className="space-y-2 text-gray-600" role="list">
-                    <li>• Usuarios de lectores de pantalla</li>
-                    <li>• Navegación solo con teclado</li>
-                    <li>• Usuarios con baja visión</li>
-                    <li>• Dispositivos móviles con tecnologías asistivas</li>
-                    <li>• Revisión por expertos en accesibilidad</li>
+                  <h4 className="font-semibold text-gray-700 mb-3">Pruebas con usuarios pendientes</h4>
+                  <ul className="space-y-2 text-gray-600 list-disc pl-5" role="list">
+                    <li>Usuarios de lectores de pantalla</li>
+                    <li>Navegación solo con teclado</li>
+                    <li>Usuarios con baja visión</li>
+                    <li>Dispositivos móviles con tecnologías asistivas</li>
+                    <li>Revisión por expertos en accesibilidad</li>
                   </ul>
                 </div>
               </div>
@@ -392,8 +391,7 @@ const Accessibility: React.FC = () => {
               <div className="text-center bg-indigo-50 p-6 rounded-lg">
                 <p className="text-gray-700 leading-relaxed mb-6">
                   Si encuentras barreras de accesibilidad en nuestro sitio, por favor contáctanos. 
-                  Nos comprometemos a responder y resolver problemas de accesibilidad con la mayor 
-                  prioridad posible.
+                  Tu reporte puede ayudarnos a identificar las barreras que debemos revisar y priorizar.
                 </p>
                 <div className="space-y-4">
                   <p className="text-indigo-800">
@@ -404,8 +402,7 @@ const Accessibility: React.FC = () => {
                     </a>
                   </p>
                   <p className="text-gray-600 text-sm">
-                    Incluye detalles sobre el problema, tu navegador/dispositivo, y la tecnología 
-                    asistiva que utilizas (si aplica).
+                    Si lo deseas, incluye la página, los pasos para observar el problema y tu navegador o tecnología asistiva. No envíes datos personales o de salud.
                   </p>
                 </div>
               </div>

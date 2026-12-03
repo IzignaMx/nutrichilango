@@ -122,6 +122,30 @@ try {
       console.log(`Chromium: entrada y recarga verificadas para ${route}.`);
     }
 
+    // NUT-051: comprobar que la cuadrícula de pestañas cabe y navega por teclado.
+    for (const width of [360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(origin + '/accessibility/');
+      await page.getByRole('heading', { name: 'Accesibilidad', exact: true }).waitFor();
+      await page.getByText(/No se ha acreditado la conformidad completa/).waitFor();
+      const tabs = page.getByRole('tablist');
+      const listBounds = await tabs.boundingBox();
+      assert.ok(listBounds, `Lista de pestañas visible a ${width}px`);
+      for (const tab of await tabs.getByRole('tab').all()) {
+        const bounds = await tab.boundingBox();
+        assert.ok(bounds && bounds.x >= listBounds.x && bounds.y >= listBounds.y
+          && bounds.x + bounds.width <= listBounds.x + listBounds.width + 1
+          && bounds.y + bounds.height <= listBounds.y + listBounds.height + 1,
+        `Pestaña dentro de su lista a ${width}px`);
+      }
+      await page.getByRole('tab', { name: 'Visual', exact: true }).focus();
+      await page.keyboard.press('ArrowRight');
+      await page.getByRole('tab', { name: 'Teclado', selected: true }).waitFor();
+      await page.getByText(/Saltar al contenido principal»/).waitFor();
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    console.log('Chromium: pestañas de accesibilidad contenidas y navegación por teclado a 360, 390 y 430 px.');
+
     await page.goto(origin + '/emprendimientos/');
     await page.getByRole('heading', { name: 'Nómada psy kitchen', exact: true }).waitFor();
     await page.getByText(/Última consulta automática verificada: 28 de noviembre de 2026/).waitFor();
