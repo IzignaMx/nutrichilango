@@ -30,4 +30,4 @@ src/
 - **Gráficas**: Recharts
 - **Enrutamiento**: React Router DOM
 - **Estado**: TanStack React Query
-- **Accesibilidad**: Cumplimiento WCAG 2.1 AA
+- **Accesibilidad**: Objetivo WCAG 2.2 AA; auditoría integral pendiente

@@ -47,7 +47,7 @@ Se decidió utilizar variables de CSS en `index.css` mapeadas en `tailwind.confi
 
 ### 2. Accesibilidad Primero (A11y)
 
-Cada componente debe cumplir con WCAG 2.1 AA. El uso de `shadcn/ui` (basado en Radix) garantiza primitivas accesibles por defecto.
+El objetivo de cada componente es WCAG 2.2 AA. `shadcn/ui` (basado en Radix) facilita primitivas accesibles, pero su uso no sustituye la verificación del componente y sus recorridos.
 
 ### 3. Tipado Estricto de Datos Nutricionales
 
