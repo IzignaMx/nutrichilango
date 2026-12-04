@@ -54,17 +54,22 @@ const DishFilters: React.FC<DishFiltersProps> = ({
   onSortChange,
   totalResults
 }) => {
+  const searchRef = React.useRef<HTMLInputElement>(null);
+
   return (
     <Card className="bg-white/90 backdrop-blur-sm overflow-hidden">
       <CardContent className="p-4 sm:p-6 space-y-4">
         <div className="space-y-2">
           <label htmlFor="dish-search" className="text-sm font-medium text-foreground">Buscar platillos o ingredientes</label>
           <div className="flex flex-wrap items-center gap-2">
-            <input id="dish-search" type="search" value={searchQuery}
+            <input ref={searchRef} id="dish-search" type="search" value={searchQuery}
               onChange={event => onSearchChange(event.target.value)}
               placeholder="Ej. tacos, soya, lentejas"
               className="min-w-0 flex-1 rounded-md border bg-background p-2 text-sm focus-visible:ring-2 focus-visible:ring-ring" />
-            {searchQuery && <button type="button" onClick={() => onSearchChange('')} className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring">Limpiar búsqueda</button>}
+            {searchQuery && <button type="button" onClick={() => {
+              onSearchChange('');
+              searchRef.current?.focus();
+            }} className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring">Limpiar búsqueda</button>}
           </div>
           <p className="text-xs text-muted-foreground">Busca nombres de platillos e ingredientes de las recetas vegetales. El filtro de ingrediente principal es independiente.</p>
         </div>
