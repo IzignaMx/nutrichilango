@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import BusinessDirectory from './BusinessDirectory';
 
@@ -30,5 +30,21 @@ describe('Directorio de emprendimientos', () => {
     expect(screen.getByText(/zona de atención por confirmar/i)).toBeTruthy();
     expect(screen.queryByText(/antes del lanzamiento/i)).toBeNull();
   });
+  it('filtra por categoría y permite recuperar el directorio completo', () => {
+    render(<BusinessDirectory />);
+    const stores = screen.getByRole('button', { name: /Tiendas/i });
+    fireEvent.click(stores);
+    expect(stores.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('status').textContent).toBe('0 fichas encontradas');
+    expect(screen.queryByRole('heading', { name: 'Nómada psy kitchen' })).toBeNull();
+    expect(screen.getByText('Aún no hay fichas en esta categoría.')).toBeTruthy();
+    const products = screen.getByRole('button', { name: /Productos/i });
+    fireEvent.click(products);
+    expect(products.getAttribute('aria-pressed')).toBe('true');
+    expect(stores.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getByRole('status').textContent).toBe('1 ficha encontrada');
+    expect(screen.getByRole('heading', { name: 'Nómada psy kitchen' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar todas' }));
+    expect(products.getAttribute('aria-pressed')).toBe('false');
+  });
 });
-
