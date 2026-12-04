@@ -29,6 +29,7 @@ interface DishFiltersProps {
   onDifficultyChange: (difficulty: 'easy' | 'medium' | 'hard' | 'all') => void;
   sortBy: 'price' | 'health' | 'prep-time';
   onSortChange: (sort: 'price' | 'health' | 'prep-time') => void;
+  onResetCatalogFilters: () => void;
   totalResults: number;
 }
 
@@ -52,6 +53,7 @@ const DishFilters: React.FC<DishFiltersProps> = ({
   onDifficultyChange,
   sortBy,
   onSortChange,
+  onResetCatalogFilters,
   totalResults
 }) => {
   const searchRef = React.useRef<HTMLInputElement>(null);
@@ -194,7 +196,8 @@ const DishFilters: React.FC<DishFiltersProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-center lg:justify-end">
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-3">
+            <button type="button" onClick={onResetCatalogFilters} className="text-sm underline focus-visible:ring-2 focus-visible:ring-ring">Restablecer filtros del catálogo</button>
             <Badge variant="secondary" role="status" className="text-xs sm:text-sm whitespace-nowrap">
               {totalResults} {totalResults === 1 ? 'platillo encontrado' : 'platillos encontrados'}
             </Badge>

@@ -38,6 +38,21 @@ const DishesComparison: React.FC = () => {
   const [confirmations, setConfirmations] = useState<Confirmations>({});
   const [prioritizeConfirmed, setPrioritizeConfirmed] = useState(false);
   const hasConfirmations = Object.values(confirmations).some(value => value !== 'unknown');
+  const resetCatalogFilters = () => {
+    setSearchQuery('');
+    setSelectedIngredient('all');
+    setSelectedCategory('all');
+    setSelectedDifficulty('all');
+    setTimeLimit('all');
+    setBudgetLimit('all');
+    setExcludedEquipment([]);
+    setTechnique('all');
+    if (params.has('objetivo')) {
+      const next = new URLSearchParams(params);
+      next.delete('objetivo');
+      setParams(next, { replace: true });
+    }
+  };
   const linkedRecipe = resolveRecipeLink(params, dishesData);
   const clearRecipeLink = () => {
     const next = new URLSearchParams(params);
@@ -203,6 +218,7 @@ const DishesComparison: React.FC = () => {
             onDifficultyChange={setSelectedDifficulty}
             sortBy={sortBy}
             onSortChange={setSortBy}
+            onResetCatalogFilters={resetCatalogFilters}
             totalResults={filteredDishes.length}
           />
 
