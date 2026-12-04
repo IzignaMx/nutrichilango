@@ -161,3 +161,16 @@ it('aplica presupuesto histórico y equipo mediante los mismos filtros editables
   render(<MemoryRouter initialEntries={['/dishes-comparison?objetivo=sin-horno']}><DishesComparison /></MemoryRouter>);
   expect((screen.getByRole('checkbox', { name: /^Horno$/ }) as HTMLInputElement).checked).toBe(true);
 });
+
+it('devuelve el foco a la búsqueda cuando el botón de limpiar desaparece', () => {
+  render(<MemoryRouter><DishesComparison /></MemoryRouter>);
+  const search = screen.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' });
+  fireEvent.change(search, { target: { value: 'sin coincidencia' } });
+  const clear = screen.getByRole('button', { name: 'Limpiar búsqueda' });
+  clear.focus();
+  expect(document.activeElement).toBe(clear);
+  fireEvent.click(clear);
+  expect(screen.queryByRole('button', { name: 'Limpiar búsqueda' })).toBeNull();
+  expect(document.activeElement).toBe(search);
+  expect(screen.getByText('35 platillos encontrados', { exact: true })).toBeTruthy();
+});
