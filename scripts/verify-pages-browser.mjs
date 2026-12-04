@@ -197,7 +197,11 @@ try {
     await page.getByText('Principal: Soya texturizada', { exact: true }).waitFor();
     await dishSearch.fill('lasana tofu');
     await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Limpiar búsqueda' }).click();
+    await dishSearch.focus();
+    await page.keyboard.press('Tab');
+    await page.getByRole('button', { name: 'Limpiar búsqueda' }).and(page.locator(':focus')).waitFor();
+    await page.keyboard.press('Enter');
+    await dishSearch.and(page.locator(':focus')).waitFor();
     await page.getByText('17 platillos encontrados', { exact: true }).waitFor();
     await dishSearch.fill('tinga');
     const maxTime = page.getByRole('combobox', { name: 'Tiempo indicado máximo' });
@@ -269,6 +273,24 @@ try {
     assert.equal(new URL(page.url()).searchParams.has('receta'), false);
     await page.getByRole('heading', { name: /Revoluciona Tu Cocina Mexicana/ }).and(page.locator(':focus')).waitFor();
     console.log('Chromium: búsqueda, filtros combinados, escalado y enlace directo verificados.');
+
+    // NUT-011/051: conservar el foco al retirar un control condicional de búsqueda.
+    for (const width of [360, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(origin + '/dishes-comparison/');
+      const search = page.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' });
+      await search.fill('lasana tofu');
+      await page.getByText('1 platillo encontrado', { exact: true }).waitFor();
+      await search.focus();
+      await page.keyboard.press('Tab');
+      await page.getByRole('button', { name: 'Limpiar búsqueda' }).and(page.locator(':focus')).waitFor();
+      await page.keyboard.press('Enter');
+      await search.and(page.locator(':focus')).waitFor();
+      assert.equal(await search.inputValue(), '');
+      await page.getByText('35 platillos encontrados', { exact: true }).waitFor();
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    console.log('Chromium: retorno de foco al limpiar búsqueda a 360, 390 y 430 px.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
