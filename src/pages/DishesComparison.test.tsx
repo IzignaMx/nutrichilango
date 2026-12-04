@@ -174,3 +174,34 @@ it('devuelve el foco a la búsqueda cuando el botón de limpiar desaparece', () 
   expect(document.activeElement).toBe(search);
   expect(screen.getByText('35 platillos encontrados', { exact: true })).toBeTruthy();
 });
+
+it('restablece filtros del catálogo y conserva la despensa y sus confirmaciones', () => {
+  useNutriStore.getState().setGeneratedPantry(PANTRY_PRODUCTS.filter(p => p.id === 'pro-001'));
+  render(<MemoryRouter initialEntries={['/dishes-comparison?despensa=1&objetivo=sin-horno']}><DishesComparison /></MemoryRouter>);
+  fireEvent.click(screen.getByText('Confirmar lo que tengo en casa (opcional)'));
+  const availability = screen.getByRole('combobox', { name: 'Disponibilidad: Tofu firme' }) as HTMLSelectElement;
+  fireEvent.change(availability, { target: { value: 'available' } });
+  const search = screen.getByRole('searchbox', { name: 'Buscar platillos o ingredientes' }) as HTMLInputElement;
+  fireEvent.change(search, { target: { value: 'no existe' } });
+  const time = screen.getByRole('combobox', { name: 'Tiempo indicado máximo' }) as HTMLSelectElement;
+  const budget = screen.getByRole('combobox', { name: 'Presupuesto estimado por porción' }) as HTMLSelectElement;
+  const technique = screen.getByRole('combobox', { name: 'Técnica de preparación mencionada' }) as HTMLSelectElement;
+  fireEvent.change(time, { target: { value: '15' } });
+  fireEvent.change(budget, { target: { value: '10' } });
+  fireEvent.change(technique, { target: { value: 'sauteed' } });
+  expect(screen.getByText('No se encontraron platillos')).toBeTruthy();
+  const reset = screen.getByRole('button', { name: 'Restablecer filtros del catálogo' });
+  reset.focus();
+  fireEvent.click(reset);
+  expect(search.value).toBe('');
+  expect(time.value).toBe('all');
+  expect(budget.value).toBe('all');
+  expect(technique.value).toBe('all');
+  expect((screen.getByRole('checkbox', { name: /^Horno$/ }) as HTMLInputElement).checked).toBe(false);
+  expect(screen.queryByText(/Meta de inicio:/)).toBeNull();
+  expect((screen.getByRole('checkbox', { name: /ingrediente principal de mi lista/i }) as HTMLInputElement).checked).toBe(true);
+  expect(availability.value).toBe('available');
+  expect(screen.getAllByText('Principal: Tofu', { exact: true })).toHaveLength(2);
+  expect(useNutriStore.getState().generatedPantry.map(p => p.id)).toEqual(['pro-001']);
+  expect(document.activeElement).toBe(reset);
+});

@@ -288,9 +288,20 @@ try {
       await search.and(page.locator(':focus')).waitFor();
       assert.equal(await search.inputValue(), '');
       await page.getByText('35 platillos encontrados', { exact: true }).waitFor();
+      await search.fill('lasana tofu');
+      const timeLimit = page.getByRole('combobox', { name: 'Tiempo indicado máximo' });
+      await timeLimit.selectOption('15');
+      await page.getByText('No se encontraron platillos', { exact: true }).waitFor();
+      const reset = page.getByRole('button', { name: 'Restablecer filtros del catálogo' });
+      await reset.focus();
+      await page.keyboard.press('Enter');
+      await reset.and(page.locator(':focus')).waitFor();
+      assert.equal(await search.inputValue(), '');
+      assert.equal(await timeLimit.inputValue(), 'all');
+      await page.getByText('35 platillos encontrados', { exact: true }).waitFor();
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    console.log('Chromium: retorno de foco al limpiar búsqueda a 360, 390 y 430 px.');
+    console.log('Chromium: retorno de foco al limpiar búsqueda a 360, 390 y 430 px; restablecimiento de filtros a 360 y 430 px.');
 
     await page.goto(origin + '/');
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
