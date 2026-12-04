@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -6,6 +6,8 @@ import { directoryBusinesses } from '@/data/businesses/directory';
 import { Mail, Star, MapPin, Globe, Users } from 'lucide-react';
 
 const BusinessDirectory: React.FC = () => {
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+  const visibleBusinesses = categoryFilter ? directoryBusinesses.filter(business => business.category === categoryFilter) : directoryBusinesses;
   const categories = [
     'Restaurantes',
     'Tiendas',
@@ -60,7 +62,8 @@ Idea de colaboración (ej. receta patrocinada, cupón, contenido educativo):`)}`
         {/* Categories Preview */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
           {categories.map((category) => (
-            <Card key={category} className="text-center ">
+            <Card key={category} className="text-center">
+              <button type="button" aria-pressed={categoryFilter === category} onClick={() => setCategoryFilter(current => current === category ? null : category)} className="w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary aria-pressed:bg-primary/10">
               <CardContent className="p-4">
                 <div className="w-12 h-12 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
                   <div className="w-6 h-6 bg-primary/20 rounded-sm" />
@@ -68,6 +71,7 @@ Idea de colaboración (ej. receta patrocinada, cupón, contenido educativo):`)}`
                 <p className="font-medium text-sm">{category}</p>
                 <p className="text-xs text-muted-foreground mt-1">{directoryBusinesses.filter(business => business.category === category).length} fichas</p>
               </CardContent>
+              </button>
             </Card>
           ))}
         </div>
@@ -77,8 +81,13 @@ Idea de colaboración (ej. receta patrocinada, cupón, contenido educativo):`)}`
           <h2 id="business-directory-heading" className="text-2xl font-bold text-center mb-8 text-foreground">
             Emprendimientos Destacados
           </h2>
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <p role="status" className="text-sm text-muted-foreground">{visibleBusinesses.length} {visibleBusinesses.length === 1 ? "ficha encontrada" : "fichas encontradas"}</p>
+            <Button variant="outline" onClick={() => setCategoryFilter(null)} disabled={categoryFilter === null}>Mostrar todas</Button>
+          </div>
+          {visibleBusinesses.length === 0 && <p className="text-center text-muted-foreground py-8">Aún no hay fichas en esta categoría.</p>}
           <div className="grid gap-6">
-            {directoryBusinesses.map((business) => (
+            {visibleBusinesses.map((business) => (
               <Card key={business.id} className="overflow-hidden grid md:grid-cols-[2fr_3fr]">
                 <figure className="bg-muted p-4 flex flex-col items-center justify-center">
                   <img src={business.photo.src} width={business.photo.width} height={business.photo.height}
