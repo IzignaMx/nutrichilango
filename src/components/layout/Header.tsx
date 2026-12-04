@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { useNutriStore } from '@/store/useNutriStore';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 
 const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { theme, setTheme } = useTheme();
   const generatedPantry = useNutriStore(useCallback(state => state.generatedPantry, []));
 
@@ -50,7 +51,12 @@ const Header: React.FC = () => {
   );
 
   return (
-    <header className="bg-header text-header-foreground py-3 md:py-4 shadow-lg border-b border-white/10 sticky top-0 z-50 backdrop-blur-sm">
+    <header onKeyDown={(event) => {
+      if (event.key === 'Escape' && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }} className="bg-header text-header-foreground py-3 md:py-4 shadow-lg border-b border-white/10 sticky top-0 z-50 backdrop-blur-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between min-h-[60px]">
         
         <Link to="/" className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
@@ -80,7 +86,7 @@ const Header: React.FC = () => {
           <Button variant="ghost" size="icon" onClick={toggleTheme} className="flex-shrink-0">
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            <span className="sr-only">Toggle theme</span>
+            <span className="sr-only">Cambiar tema</span>
           </Button>
         </div>
 
@@ -89,9 +95,9 @@ const Header: React.FC = () => {
           <Button variant="ghost" size="icon" onClick={toggleTheme} className="flex-shrink-0">
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            <span className="sr-only">Toggle theme</span>
+            <span className="sr-only">Cambiar tema</span>
           </Button>
-          <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+          <Button variant="ghost" size="icon" ref={menuButton} aria-label="Menú de navegación" aria-expanded={isMobileMenuOpen} aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined} onClick={() => setIsMobileMenuOpen(open => !open)}>
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
         </div>
@@ -101,7 +107,7 @@ const Header: React.FC = () => {
       {isMobileMenuOpen && (
         <div className="lg:hidden border-t border-white/20 bg-header/95 backdrop-blur-md">
           <div className="container mx-auto px-4 sm:px-6 py-4">
-            <nav className="space-y-1">
+            <nav id="mobile-navigation" aria-label="Navegación móvil" className="space-y-1">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-header-accent uppercase tracking-wider mb-2">Principal</p>
                 {mainNavItems.map((item) => (
