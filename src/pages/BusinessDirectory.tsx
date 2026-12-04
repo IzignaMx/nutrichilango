@@ -63,14 +63,12 @@ Idea de colaboración (ej. receta patrocinada, cupón, contenido educativo):`)}`
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
           {categories.map((category) => (
             <Card key={category} className="text-center">
-              <button type="button" aria-pressed={categoryFilter === category} onClick={() => setCategoryFilter(current => current === category ? null : category)} className="w-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary aria-pressed:bg-primary/10">
-              <CardContent className="p-4">
-                <div className="w-12 h-12 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
-                  <div className="w-6 h-6 bg-primary/20 rounded-sm" />
-                </div>
-                <p className="font-medium text-sm">{category}</p>
-                <p className="text-xs text-muted-foreground mt-1">{directoryBusinesses.filter(business => business.category === category).length} fichas</p>
-              </CardContent>
+              <button type="button" aria-pressed={categoryFilter === category} onClick={() => setCategoryFilter(current => current === category ? null : category)} className="w-full p-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary aria-pressed:bg-primary/10">
+                <span aria-hidden="true" className="w-12 h-12 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
+                  <span className="w-6 h-6 bg-primary/20 rounded-sm" />
+                </span>
+                <span className="block font-medium text-sm">{category}</span>
+                <span className="block text-xs text-muted-foreground mt-1">{directoryBusinesses.filter(business => business.category === category).length} fichas</span>
               </button>
             </Card>
           ))}
