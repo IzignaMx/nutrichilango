@@ -73,8 +73,8 @@ const About: React.FC = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed">
-                  Diseñamos para todos, cumpliendo estándares de accesibilidad 
-                  WCAG 2.1 AA y considerando diversas necesidades económicas.
+                  Diseñamos para todas las personas, con el objetivo de cumplir WCAG 2.2 AA 
+                  (conformidad completa aún no acreditada) y considerando diversas necesidades económicas.
                 </p>
               </CardContent>
             </Card>
