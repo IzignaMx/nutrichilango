@@ -5,7 +5,7 @@ Este documento define las reglas de compromiso y convenciones de código para ag
 ## 🤖 Reglas de Oro
 
 1. **Priorizar el Sistema de Diseño**: Nunca utilices clases de colores de Tailwind arbitrarias (ej. `bg-green-500`). Utiliza SIEMPRE los tokens semánticos definidos en `DESIGN_SYSTEM.md` (ej. `bg-brand-primary`).
-2. **Accesibilidad Obligatoria**: Todo componente nuevo debe ser accesible (cumpliendo WCAG 2.1 AA). Usa componentes de `shadcn/ui` cuando sea posible.
+2. **Accesibilidad Obligatoria**: Todo componente nuevo debe cumplir los criterios aplicables de WCAG 2.2 AA y verificarse; no afirmar conformidad completa sin evaluación integral. Usa componentes de `shadcn/ui` cuando sea posible.
 3. **Documentación en Español**: Todas las actualizaciones de documentación, comentarios públicos y mensajes de commit deben estar en español.
 
 ## 💻 Convenciones de Código
