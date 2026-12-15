@@ -18,15 +18,15 @@ describe('Fechas del pie de página', () => {
     vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-29T06:00:00Z'));
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => evidence })));
     render(<MemoryRouter><Footer /></MemoryRouter>);
-    expect(await screen.findByText(/Última consulta automática verificada: 28 de noviembre de 2026/)).toBeTruthy();
+    expect(await screen.findByText(/Última consulta automática verificada \(Profeco\): 28 de noviembre de 2026/)).toBeTruthy();
     expect(screen.getByText(/Cobertura de Profeco: 31 de octubre de 2026/)).toBeTruthy();
-    expect(screen.getByText(/Última verificación de precios publicada: 28 de noviembre de 2026/)).toBeTruthy();
+    expect(screen.getByText(/Última auditoría de fuente publicada \(Profeco\): 28 de noviembre de 2026/)).toBeTruthy();
   });
 
   it('no inventa fecha si el archivo no existe o es inválido', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ ...evidence, status: { ...evidence.status, coverageEnd: '2027-02-30' }}) })));
     render(<MemoryRouter><Footer /></MemoryRouter>);
-    expect(await screen.findByText(/Última consulta automática verificada: no disponible/)).toBeTruthy();
-    expect(screen.getByText(/Última verificación de precios publicada: no disponible/)).toBeTruthy();
+    expect(await screen.findByText(/Última consulta automática verificada \(Profeco\): no disponible/)).toBeTruthy();
+    expect(screen.getByText(/Última auditoría de fuente publicada \(Profeco\): no disponible/)).toBeTruthy();
   });
 });
