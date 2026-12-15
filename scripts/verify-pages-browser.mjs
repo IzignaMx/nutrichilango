@@ -148,9 +148,9 @@ try {
 
     await page.goto(origin + '/emprendimientos/');
     await page.getByRole('heading', { name: 'Nómada psy kitchen', exact: true }).waitFor();
-    await page.getByText(/Última consulta automática verificada: 28 de noviembre de 2026/).waitFor();
+    await page.getByText(/Última consulta automática verificada \(Profeco\): 28 de noviembre de 2026/).waitFor();
     await page.getByText(/Cobertura de Profeco: 31 de octubre de 2026/).waitFor();
-    await page.getByText(/Última verificación de precios publicada: 28 de noviembre de 2026/).waitFor();
+    await page.getByText(/Última auditoría de fuente publicada \(Profeco\): 28 de noviembre de 2026/).waitFor();
     const nomadaPhoto = page.getByRole('img', { name: /charolas de comida/i });
     await nomadaPhoto.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.images].some(img => img.alt.includes('Charolas de comida') && img.complete && img.naturalWidth === 480 && img.naturalHeight === 640));
@@ -304,6 +304,8 @@ try {
     console.log('Chromium: retorno de foco al limpiar búsqueda a 360, 390 y 430 px; restablecimiento de filtros a 360 y 430 px.');
 
     await page.goto(origin + '/');
+    await page.getByText(/No hay comparaciones vigentes para estos filtros/).waitFor();
+    await page.getByRole('button', { name: 'Referencias históricas y recetas' }).click();
     await page.getByRole('heading', { name: 'Comparaciones de Productos', exact: true }).waitFor();
     assert.equal(await page.getByText('🎯 Promoción', { exact: true }).count(), 0);
     assert.equal(await page.getByText(/¡OFERTA ESPECIAL!/).count(), 0);
