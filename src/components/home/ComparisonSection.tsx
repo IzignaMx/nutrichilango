@@ -60,7 +60,7 @@ const ComparisonSection: React.FC<ComparisonSectionProps> = ({
           <Info className="h-4 w-4 text-blue-600" />
           <AlertDescription className="text-blue-800">
             Última observación publicada: {formatPriceObservationDate(siteMetadata.lastUpdated)}. Cada producto puede tener una fecha distinta.
-            Los precios pueden variar según la ubicación específica de la tienda.
+            Los precios pueden variar según la ubicación específica de la tienda. Solo se muestran comparaciones con evidencia de ambas presentaciones de los últimos 14 días, disponibilidad registrada y unidades compatibles. Las referencias históricas y recetas estimadas no constituyen cotizaciones vigentes.
           </AlertDescription>
         </Alert>
 
