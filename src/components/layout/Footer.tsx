@@ -141,10 +141,10 @@ const Footer: React.FC = () => {
           <div className="text-sm text-primary-foreground/70">
             <p>© {currentYear} NutriChilango. Todos los derechos reservados.</p>
             <p className="mt-1">
-              Última verificación de precios publicada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
+              Última auditoría de fuente publicada (Profeco): {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
             <p className="mt-1">
-              Última consulta automática verificada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
+              Última consulta automática verificada (Profeco): {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
             {audit && <p className="mt-1">
               Cobertura de Profeco: {formatPriceObservationDate(`${audit.coverageEnd}T12:00:00Z`)} (fecha de cobertura de la fuente, no vigencia de precios).

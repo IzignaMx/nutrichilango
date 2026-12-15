@@ -35,3 +35,6 @@ scan-secrets.mjs
 tsc_output.txt
 lint_output.txt
 .agent/*
+
+# Local commercial evidence (not for public repository)
+.commercial-evidence/

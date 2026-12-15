@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import ts from 'typescript';
+import { reviewCatalog } from './lib/commercial-review.mjs';
+const source = fs.readFileSync(new URL('../src/data/prices/economicOffers.ts',import.meta.url),'utf8');
+const { outputText } = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+const { economicOffers } = await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+const args = process.argv.slice(2);
+if (args.length > 1) throw new Error('Usage: node scripts/review-commercial-offers.mjs [observations.json]');
+const observations = args.length ? JSON.parse(fs.readFileSync(args[0],'utf8')) : [];
+if (!Array.isArray(observations)) throw new Error('Observations must be an array');
+console.log(JSON.stringify(reviewCatalog(economicOffers,observations),null,2));

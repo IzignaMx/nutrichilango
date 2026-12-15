@@ -7,6 +7,7 @@ import { MapPin, ChefHat, BarChart3 } from 'lucide-react';
 import ProductSection from './ProductSection';
 import PromotionNotice from './PromotionNotice';
 import EconomicOptions from './EconomicOptions';
+import { isVerifiedComparison } from '@/data/verified-price';
 import { economicGroup } from '@/data/prices/economicOffers';
 import { recipeCostEvidence } from '@/data/prices/recipeCostEvidence';
 import ComparisonAnalysis from './ComparisonAnalysis';
@@ -131,6 +132,7 @@ const ComparisonCard: React.FC<ComparisonCardProps> = ({
         </div>
       </CardHeader>
       <CardContent>
+        {!isVerifiedComparison(product) && <p className="mb-3 text-sm font-medium text-amber-800">Referencia histórica o estimada. No acredita precio ni disponibilidad vigente.</p>}
         {group && <EconomicOptions group={group} />}
         {group ? (
           <details className="mt-4">

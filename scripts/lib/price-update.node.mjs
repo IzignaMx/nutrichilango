@@ -208,8 +208,12 @@ test('recalcula equivalencia y usa la observación más reciente, no el orden o 
     withFixture(rows, ({ result, after, metadataAfter, payloadUnchanged, rerun, rerunUnchanged }) => {
       assert.equal(result.status, 0, result.stderr);
       const product = after[0].products[0];
-      assert.deepEqual(product.traditional, { price: 110, pricePerUnit: 484.58, unit: authorized.observedUnit, lastUpdated: validObservation.scrapedAt });
+      assert.deepEqual(product.traditional, { price: 110, pricePerUnit: 484.58, unit: authorized.observedUnit, lastUpdated: validObservation.scrapedAt,
+        url: validObservation.source.productUrl,
+        priceEvidence: { observedAt: validObservation.scrapedAt, observedUnit: validObservation.observedUnit, currency: 'MXN', price: 110, ...validObservation.source } });
       assert.equal(product.plantBased.price, 25);
+      assert.equal(product.plantBased.url, newerOtherSide.source.productUrl);
+      assert.deepEqual(product.plantBased.priceEvidence, { observedAt: newerOtherSide.scrapedAt, observedUnit: newerOtherSide.observedUnit, currency: 'MXN', price: 25, ...newerOtherSide.source });
       assert.equal(product.plantBased.pricePerUnit, null);
       assert.equal(product.priceDifferencePercent, -77.3);
       assert.ok(metadataAfter.includes(newerOtherSide.scrapedAt));
