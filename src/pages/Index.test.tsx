@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Index from './Index';
@@ -18,6 +18,9 @@ describe('Portada de NutriChilango', () => {
     // The browser smoke test independently verifies visible headings and the real selector.
     const count = () => [...container.querySelectorAll('[aria-label="Tabla de comparaciones de productos"] h3')]
       .filter(h => h.textContent?.includes(' vs ')).length;
+    expect(count()).toBe(0);
+    expect(screen.getByText(/No hay comparaciones vigentes para estos filtros/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Referencias históricas y recetas' }));
     const all = count();
     expect(all).toBeGreaterThan(0);
     expect(search.getByText(all + ' comparaciones', { exact: true })).toBeTruthy();
