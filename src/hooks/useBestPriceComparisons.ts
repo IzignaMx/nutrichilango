@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { Store, Product, OptimizedComparison } from '@/data/types';
 import { ANIMAL_BASED_KEYWORDS, PLANT_BASED_KEYWORDS, INVALID_COMPARISON_PAIRS } from '@/data/constants';
 
-export const useBestPriceComparisons = (stores: Store[], comparisonFilter: string = 'all') => {
+export const useBestPriceComparisons = (stores: Store[], comparisonFilter: string = 'all', mode: 'verified' | 'historical' = 'verified') => {
   return useMemo(() => {
     
     // Filtrar por tipo de comparación si se especifica
@@ -101,7 +101,7 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
 
       // Aplicar filtros de validación menos estrictos
       const validVariants = productVariants.filter(variant => 
-        isValidComparison(variant) && isVerifiedComparison(variant)
+        isValidComparison(variant) && (mode === 'verified' ? isVerifiedComparison(variant) : !isVerifiedComparison(variant))
       );
 
       if (validVariants.length === 0) {
@@ -111,7 +111,7 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
       // Seleccionar el mejor producto del grupo
       let bestVariant = validVariants[0];
 
-      validVariants.forEach(variant => {
+      if (mode === 'verified') validVariants.forEach(variant => {
         // Priorizar siempre el menor precio en plant-based
         const plantPrice = compareSameBasis(variant.plantBased, bestVariant.plantBased);
         const traditionalPrice = compareSameBasis(variant.traditional, bestVariant.traditional);
@@ -151,7 +151,7 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
     });
     
     return optimizedComparisons;
-  }, [stores, comparisonFilter]);
+  }, [stores, comparisonFilter, mode]);
 };
 
 
