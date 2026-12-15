@@ -5,7 +5,7 @@ import { fetchEvidence } from './lib/commercial-fetch.mjs';
 import { extractCandidates } from './lib/commercial-jsonld.mjs';
 const args=process.argv.slice(2);
 const limit=Number(args[0]??5);
-if(args.length>2 || !Number.isInteger(limit)||limit<1||limit>41) throw new Error('Usage: node scripts/collect-commercial-batch.mjs [limit 1-41] [output directory]');
+if(args.length>2 || !Number.isInteger(limit)||limit<1||limit>100) throw new Error('Usage: node scripts/collect-commercial-batch.mjs [limit 1-100] [output directory]');
 const dir=path.resolve(args[1]??'.commercial-evidence');
 await fs.mkdir(dir,{recursive:true});
 const source=await fs.readFile(new URL('../src/data/prices/economicOffers.ts',import.meta.url),'utf8');
