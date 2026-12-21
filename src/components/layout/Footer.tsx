@@ -10,6 +10,9 @@ import { useProfecoPublication } from '@/data/profeco-publication';
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const audit = useProfecoPublication()?.status;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(Date.now()));
+  const part = (type: string) => today.find(value => value.type === type)?.value;
+  const coverageAge = audit ? (Date.parse(`${part('year')}-${part('month')}-${part('day')}T00:00:00Z`) - Date.parse(`${audit.coverageEnd}T00:00:00Z`)) / 86400000 : null;
 
   return (
     <footer className="bg-gradient-to-r from-brand-primary to-brand-primary-light text-primary-foreground mt-8 md:mt-16" role="contentinfo">
@@ -146,6 +149,7 @@ const Footer: React.FC = () => {
             <p className="mt-1">
               Última consulta automática verificada (Profeco): {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
+            {coverageAge !== null && coverageAge >= 45 && <p className="mt-1 font-semibold" role="status">Cobertura histórica de Profeco vencida ({coverageAge} días). No acredita precios vigentes. <a className="underline" href="https://github.com/IzignaMx/nutrichilango/actions">Consultar estado de las auditorías</a>.</p>}
             {audit && <p className="mt-1">
               Cobertura de Profeco: {formatPriceObservationDate(`${audit.coverageEnd}T12:00:00Z`)} (fecha de cobertura de la fuente, no vigencia de precios).
             </p>}
