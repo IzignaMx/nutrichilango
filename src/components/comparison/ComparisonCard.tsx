@@ -70,7 +70,8 @@ const ComparisonCard: React.FC<ComparisonCardProps> = ({
   expandedNutrition,
   onToggleNutrition
 }) => {
-  const group = economicGroup(product);
+  const verified = isVerifiedComparison(product);
+  const group = verified ? null : economicGroup(product);
   const homemade = product.comparisonType === 'animal-vs-homemade' || product.comparisonType === 'commercial-vs-homemade';
   const recipe = product.plantBased.recipe;
   const cost = homemade && recipe ? recipeCostEvidence(recipe) : null;
@@ -132,7 +133,7 @@ const ComparisonCard: React.FC<ComparisonCardProps> = ({
         </div>
       </CardHeader>
       <CardContent>
-        {!isVerifiedComparison(product) && <p className="mb-3 text-sm font-medium text-amber-800">Referencia histórica o estimada. No acredita precio ni disponibilidad vigente.</p>}
+        {!verified && <p className="mb-3 text-sm font-medium text-amber-800">Referencia histórica o estimada. No acredita precio ni disponibilidad vigente.</p>}
         {group && <EconomicOptions group={group} />}
         {group ? (
           <details className="mt-4">
