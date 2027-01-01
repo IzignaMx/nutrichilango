@@ -36,6 +36,19 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(reused["evidenceRun"], 123)
         self.assertEqual(reused["status"]["checkedAt"], "2026-11-29T05:17:19.123Z")
 
+    def test_stale_source_blocks_live_and_cache_without_refreshing_history(self):
+        previous = publication.build(META, ARCHIVE, None, NOW, 123)
+        original = copy.deepcopy(previous)
+        now = NOW.replace(month=12, day=28)
+        source = {**META["sources"][0], "coverageStatus": "review-stale", "coverageAgeDays": 58,
+                  "coverageReviewThresholdDays": 45, "publisherUpdatedDate": "2026-11-25"}
+        metadata = {**META, "checkedAt": now.isoformat(), "sources": [source]}
+        for cached in (False, True):
+            archive = {**ARCHIVE, "cacheReused": True} if cached else {**ARCHIVE, "checkedAt": now.isoformat()}
+            with self.subTest(cached=cached), self.assertRaisesRegex(ValueError, "Stale source coverage"):
+                publication.build(metadata, archive, previous, now, 124)
+            self.assertEqual(previous, original)
+
     def test_missing_conflicting_or_invalid_evidence_fails_closed(self):
         for change in ("conflict", "missing", "duplicate", "wrong-presentation"):
             bad = copy.deepcopy(ARCHIVE)

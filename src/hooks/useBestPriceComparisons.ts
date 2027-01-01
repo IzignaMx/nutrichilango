@@ -1,13 +1,16 @@
 import { documentedPromotions } from '@/data/promotionEvidence';
 import { compareSameBasis, parsePackage } from '@/data/price-normalization.mjs';
-import { isVerifiedComparison } from '@/data/verified-price';
+import { useRefreshAt } from './useRefreshAt';
+import { isVerifiedComparison, MAX_PRICE_AGE_DAYS } from '@/data/verified-price';
 import { useMemo } from 'react';
 import { Store, Product, OptimizedComparison } from '@/data/types';
 import { ANIMAL_BASED_KEYWORDS, PLANT_BASED_KEYWORDS, INVALID_COMPARISON_PAIRS } from '@/data/constants';
 
 export const useBestPriceComparisons = (stores: Store[], comparisonFilter: string = 'all', mode: 'verified' | 'historical' = 'verified') => {
-  return useMemo(() => {
-    
+  const now = Date.now();
+  const { comparisons, nextExpiry } = useMemo(() => {
+    let nextExpiry = Infinity;
+
     // Filtrar por tipo de comparación si se especifica
     let filteredStores = stores;
     if (comparisonFilter !== 'all') {
@@ -99,10 +102,16 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
     Object.values(productGroups).forEach(productVariants => {
       if (productVariants.length === 0) return;
 
-      // Aplicar filtros de validación menos estrictos
-      const validVariants = productVariants.filter(variant => 
-        isValidComparison(variant) && (mode === 'verified' ? isVerifiedComparison(variant) : !isVerifiedComparison(variant))
-      );
+      const validVariants = productVariants.filter(variant => {
+        if (!isValidComparison(variant)) return false;
+        const verified = isVerifiedComparison(variant, now);
+        if (verified) {
+          const oldest = Math.min(Date.parse(variant.traditional.lastUpdated!), Date.parse(variant.plantBased.lastUpdated!));
+          // El límite de vigencia es inclusivo en ambos lados del par.
+          nextExpiry = Math.min(nextExpiry, oldest + MAX_PRICE_AGE_DAYS * 86400000 + 1);
+        }
+        return verified === (mode === 'verified');
+      });
 
       if (validVariants.length === 0) {
         return;
@@ -150,8 +159,10 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
       }
     });
     
-    return optimizedComparisons;
-  }, [stores, comparisonFilter, mode]);
+    return { comparisons: optimizedComparisons, nextExpiry };
+  }, [stores, comparisonFilter, mode, now]);
+  useRefreshAt(nextExpiry);
+  return comparisons;
 };
 
 

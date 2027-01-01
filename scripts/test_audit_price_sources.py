@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import tempfile
 import unittest
 from unittest.mock import patch
 from datetime import date
@@ -58,16 +60,38 @@ class AuditTest(unittest.TestCase):
         dictionary = ("Variable,Tipo de dato,Nombre corto,Descripción\n" +
                       "".join(f"{field},texto,corto,desc\n" for field in sorted(audit.REQUIRED))).encode()
         headers = {"Content-Length": "100", "Content-Type": "application/vnd.rar"}
-        for today, expected in [(date(2026, 12, 14), "within-review-window"),
-                                (date(2026, 12, 15), "review-stale")]:
+        for today, age, expected in [(date(2026, 12, 14), 44, "within-review-window"),
+                                     (date(2026, 12, 15), 45, "review-stale"),
+                                     (date(2026, 12, 28), 58, "review-stale")]:
             with self.subTest(today=today), patch.object(audit, "request", side_effect=[METADATA.encode(), dictionary, headers]):
                 result = audit.collect(today)
+                self.assertEqual(result["status"], "metadata-verified")
                 self.assertEqual(result["coverageStatus"], expected)
                 self.assertFalse(result["publicationEligible"])
                 self.assertEqual(result["pricesValidated"], 0)
-                self.assertIn("45 días", audit.source_summary(result))
-                self.assertIn("No se modificó el catálogo", audit.source_summary(result))
-        self.assertIn("No se verificaron metadatos", audit.source_summary({"status": "unavailable"}))
+                summary = audit.source_summary(result)
+                for text in ("2026-10-31", "2026-11-25", f"{age} días", "45 días", "No se modificó el catálogo"):
+                    self.assertIn(text, summary)
+                self.assertNotIn("Error operativo", summary)
+                self.assertEqual("Fuente desactualizada" in summary, expected == "review-stale")
+                if expected == "review-stale":
+                    self.assertIn("Precio actual no disponible", summary)
+
+    def test_operational_error_does_not_claim_stale_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report, summary = Path(tmp) / "report.json", Path(tmp) / "summary.md"
+            with patch.dict(audit.os.environ, GITHUB_STEP_SUMMARY=str(summary)), \
+                    patch.object(audit, "request", side_effect=TimeoutError), patch("builtins.print"):
+                self.assertEqual(audit.main(report), 1)
+            source = json.loads(report.read_text())["sources"][0]
+            self.assertEqual(source["status"], "unavailable")
+            self.assertNotIn("coverageStatus", source)
+            self.assertFalse(source["publicationEligible"])
+            message = summary.read_text()
+            self.assertIn("Error operativo", message)
+            self.assertIn("No se verificaron metadatos", message)
+            self.assertIn("Precio actual no disponible", message)
+            self.assertNotIn("Fuente desactualizada", message)
 
 
 if __name__ == "__main__":

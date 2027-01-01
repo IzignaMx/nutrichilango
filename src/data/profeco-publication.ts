@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useRefreshAt } from '@/hooks/useRefreshAt';
 import { parsePriceAuditStatus, type PriceAuditStatus } from './price-audit-status';
 import seed from './prices/profeco-observations.json';
 
@@ -44,22 +45,35 @@ export function parseProfecoPublication(value: unknown): ProfecoPublication | nu
   if (mapped.size !== identities.size) return null;
   return data as unknown as ProfecoPublication;
 }
+
+// La auditoría de metadatos cuenta días civiles UTC a partir de coverageEnd.
+const DAY_MS = 86400000;
+const COVERAGE_REVIEW_DAYS = 45;
+
 export function useProfecoPublication() {
-  const [publication, setPublication] = useState<ProfecoPublication | null>(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 5000);
-    void (async () => {
-      try {
-        const response = await fetch('/profeco-published.json', { cache: 'no-store', signal: controller.signal });
-        if (!response.ok) return;
-        const parsed = parseProfecoPublication(await response.json());
-        if (!controller.signal.aborted) setPublication(parsed);
-      } catch {
-        // Preserve static historical references when no verified publication is available.
-      } finally { window.clearTimeout(timeout); }
-    })();
-    return () => { window.clearTimeout(timeout); controller.abort(); };
-  }, []);
-  return publication;
+  const { data: publication, isError } = useQuery({
+    queryKey: ['profeco-published'],
+    networkMode: 'always',
+    refetchOnWindowFocus: false,
+    retry: false,
+    retryOnMount: false,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const response = await fetch('/profeco-published.json', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      if (!response.ok) throw new Error('Publicación de Profeco inaccesible');
+      const parsed = parseProfecoPublication(await response.json());
+      if (!parsed) throw new Error('Publicación de Profeco inválida');
+      return parsed;
+    },
+  });
+
+  const today = Math.floor(Date.now() / DAY_MS);
+  useRefreshAt(publication ? (today + 1) * DAY_MS : Infinity);
+  const age = publication ? today - Date.parse(publication.status.coverageEnd) / DAY_MS : null;
+  const notice = isError
+    ? 'Error operativo al consultar o validar la publicación de Profeco. Precio actual no disponible.'
+    : age !== null && age >= COVERAGE_REVIEW_DAYS
+      ? `Fuente desactualizada (${age} días). Precio actual no disponible. Solo se muestran referencias históricas de Profeco.`
+      : null;
+  return { publication, notice };
 }

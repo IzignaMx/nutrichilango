@@ -9,12 +9,13 @@ const labels: Record<string, string> = {
 };
 
 export default function ProfecoObservations() {
-  const publication = useProfecoPublication();
+  const { publication, notice } = useProfecoPublication();
   const observations = publication ?? historical;
   const dates = observations.rows.map(row => row.observedDate).sort();
   return (
     <section id="observaciones-profeco" aria-labelledby="profeco-observations-heading" className="mb-16 space-y-4 scroll-mt-24">
       <h2 id="profeco-observations-heading" className="text-2xl font-bold text-foreground">Observaciones históricas de Profeco en CDMX</h2>
+      {notice && <p className="font-semibold text-foreground">{notice}</p>}
       <p className="text-muted-foreground">{publication ? 'Publicación verificada' : 'Selección histórica inicial'} de {observations.rows.length} registros de cuatro productos. Son precios al menudeo captados del {dates[0]} al {dates[dates.length - 1]}, no ofertas vigentes ni una búsqueda exhaustiva del menor precio. Confirma disponibilidad y precio en el establecimiento. Los importes no sustituyen los estimados de despensa.</p>
       <p className="text-sm text-muted-foreground">Moneda interpretada como pesos mexicanos según las publicaciones del programa QQP; el diccionario del archivo no contiene un campo de moneda. <a className="underline" href="https://www.gob.mx/profeco/prensa/quien-es-quien-en-los-precios-del-frijol-negro-y-el-arroz?idiom=es-MX">Referencia oficial en pesos</a>.</p>
       {Object.entries(labels).map(([id, label]) => (
