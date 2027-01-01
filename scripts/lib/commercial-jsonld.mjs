@@ -1,6 +1,6 @@
-import { load } from 'cheerio';
+import { JSDOM } from 'jsdom';
 export function extractCandidates(html) {
-  const $=load(html);
+  const fragment = JSDOM.fragment(html);
   const products=[];
   function visit(node) {
     if(Array.isArray(node)) { node.forEach(visit); return; }
@@ -9,9 +9,9 @@ export function extractCandidates(html) {
     if(node['@graph']) visit(node['@graph']);
     if(node.mainEntity) visit(node.mainEntity);
   }
-  $('script[type="application/ld+json"]').each((_,el)=>{
-    try { visit(JSON.parse($(el).text())); } catch { /* malformed evidence is not accepted */ }
-  });
+  for (const script of fragment.querySelectorAll('script[type="application/ld+json"]')) {
+    try { visit(JSON.parse(script.textContent)); } catch { /* Se ignoran bloques malformados. */ }
+  }
   return products.flatMap(product=>[product.offers].flat().filter(Boolean)
     .filter(offer=>[offer['@type']].flat().includes('Offer'))
     .map(offer=>({name:product.name??null,sku:product.sku??null,gtin:product.gtin??product.gtin13??product.gtin14??null,
