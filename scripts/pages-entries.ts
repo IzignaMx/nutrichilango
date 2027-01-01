@@ -1,4 +1,4 @@
-import { load } from 'cheerio';
+import { JSDOM } from 'jsdom';
 import type { Plugin } from 'vite';
 
 // Solo rutas públicas conocidas: no convertir los errores 404 en respuestas 200.
@@ -18,18 +18,19 @@ export function pagesEntries(): Plugin {
         this.error('Falta index.html para generar las entradas de GitHub Pages.');
       }
       const template = typeof entry.source === 'string' ? entry.source : Buffer.from(entry.source).toString('utf8');
-      const $ = load(template);
-      const canonical = $('head link[rel="canonical"]');
-      const openGraphUrl = $('head meta[property="og:url"]');
-      const homepage = canonical.attr('href');
+      const dom = new JSDOM(template);
+      const { head } = dom.window.document;
+      const canonical = head.querySelectorAll('link[rel="canonical"]');
+      const openGraphUrl = head.querySelectorAll('meta[property="og:url"]');
+      const homepage = canonical[0]?.getAttribute('href');
       if (!homepage || canonical.length !== 1 || openGraphUrl.length !== 1) {
         this.error('Las entradas de GitHub Pages requieren una URL canónica y una etiqueta og:url.');
       }
       for (const route of pagesRoutes) {
         const url = new URL(route + '/', homepage).href;
-        canonical.attr('href', url);
-        openGraphUrl.attr('content', url);
-        this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: $.html() });
+        canonical[0].setAttribute('href', url);
+        openGraphUrl[0].setAttribute('content', url);
+        this.emitFile({ type: 'asset', fileName: `${route.slice(1)}/index.html`, source: dom.serialize() });
       }
     },
   };
