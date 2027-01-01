@@ -111,15 +111,16 @@ def collect(today):
 def source_summary(source):
     lines = ["## Cobertura de Profeco QQP"]
     if source["status"] == "metadata-verified":
-        lines.extend([f"Última fecha de cobertura: {source['coverageEnd']}.",
-                      f"Antigüedad de cobertura: {source['coverageAgeDays']} días al consultar."])
+        lines.extend([f"Cobertura hasta el {source['coverageEnd']}. Profeco modificó la fuente el {source['publisherUpdatedDate']}.",
+                      f"La cobertura tenía {source['coverageAgeDays']} días al consultar. "
+                      f"El umbral de revisión es de {source['coverageReviewThresholdDays']} días."])
         if source["coverageStatus"] == "review-stale":
-            lines.append("⚠️ Cobertura alcanzó o superó el umbral operativo de 45 días; revisar fuente antes de promover datos.")
+            lines.append("Fuente desactualizada (review-stale). Precio actual no disponible. Se conserva el historial sin publicar un lote nuevo.")
         else:
-            lines.append("Cobertura dentro del umbral operativo de revisión de 45 días; no implica precios vigentes.")
+            lines.append("La cobertura está dentro del umbral de revisión. Esto no acredita precios vigentes.")
     else:
-        lines.append("No se verificaron metadatos; revisar el reporte de evidencia.")
-    lines.append("No se modificó el catálogo. La elegibilidad de publicación sigue pendiente.")
+        lines.append("Error operativo al consultar o validar la fuente. No se verificaron metadatos. Precio actual no disponible.")
+    lines.append("No se modificó el catálogo.")
     return "\n".join(lines) + "\n"
 
 

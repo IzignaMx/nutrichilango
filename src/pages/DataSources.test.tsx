@@ -1,12 +1,16 @@
 // @vitest-environment jsdom
-import React from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import DataSources from './DataSources';
 afterEach(cleanup);
 
+function renderSources() {
+  render(<QueryClientProvider client={new QueryClient()}><DataSources /></QueryClientProvider>);
+}
+
 it('distingue las fuentes de referencia de una actualización de precios activa', () => {
-  render(<DataSources />);
+  renderSources();
   const prices = screen.getByRole('region', { name: 'Fuentes de Precios' });
   expect(prices.textContent).toMatch(/actualización automática de precios del catálogo comparativo está en pausa/i);
   expect(prices.textContent).toMatch(/ni garantizamos una frecuencia de actualización/i);
@@ -15,7 +19,7 @@ it('distingue las fuentes de referencia de una actualización de precios activa'
 });
 
 it('permite abrir fuentes oficiales y distingue referencias de verificación individual', () => {
-  render(<DataSources />);
+  renderSources();
   expect(screen.getByRole('link', { name: 'Profeco QQP' }).getAttribute('href')).toBe('https://datos.profeco.gob.mx/index.php');
   expect(screen.getByRole('link', { name: 'USDA FoodData Central' }).getAttribute('href')).toBe('https://fdc.nal.usda.gov/');
   expect(screen.getByText(/esa trazabilidad está pendiente/i)).toBeTruthy();
@@ -23,7 +27,7 @@ it('permite abrir fuentes oficiales y distingue referencias de verificación ind
 });
 
 it('muestra registros históricos separados del catálogo sin afirmar ofertas vigentes', () => {
-  render(<DataSources />);
+  renderSources();
   const section = screen.getByRole('region', { name: 'Observaciones históricas de Profeco en CDMX' });
   expect(section.textContent).toContain('20 registros');
   expect(section.textContent).toContain('no ofertas vigentes');

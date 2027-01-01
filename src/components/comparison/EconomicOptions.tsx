@@ -25,6 +25,7 @@ export default function EconomicOptions({ group }: { group: EconomicGroup }) {
   const firstSide = plantPair ? config.plantSides[0] : 'animal';
   const secondSide = plantPair ? config.plantSides[1] : 'plant';
   const referenceLabel = plantPair ? config.firstLabel : config.animalLabel;
+  const historical = economicOffers.filter(offer => offer.group === group);
   const referencePurchase = rankOffers(economicOffers, group, firstSide, basis, 'purchase')[0];
   const reference = rankOffers(economicOffers, group, firstSide, basis, 'unit')[0];
   const purchase = rankOffers(economicOffers, group, secondSide, basis, 'purchase')[0];
@@ -33,9 +34,10 @@ export default function EconomicOptions({ group }: { group: EconomicGroup }) {
   const referenceUnit = comparableUnitPrice(reference)!;
   const plantUnit = comparableUnitPrice(unit)!;
   const difference = ((plantUnit / referenceUnit - 1) * 100).toFixed(1);
-  const others = economicOffers.filter(offer => offer.group === group && ![referencePurchase?.id, reference.id, purchase.id, unit.id].includes(offer.id));
+  const others = historical.filter(offer => ![referencePurchase?.id, reference.id, purchase.id, unit.id].includes(offer.id));
   return <section aria-label="Opciones económicas observadas" className="space-y-4">
     <h4 className="font-semibold">Opciones económicas observadas</h4>
+    <p role="note" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Referencias históricas: las fechas de consulta no acreditan vigencia comercial. Los mínimos siguientes describen exclusivamente la muestra histórica y no son recomendaciones de compra actuales.</p>
     <p className="text-sm text-muted-foreground">Mínimos entre las ofertas consultadas, no de todo el mercado. Precios en línea, disponibilidad y entrega sujetas a tu código postal. La fecha es de consulta, no de captura de la tienda; las páginas pueden estar almacenadas en caché. No se incluye envío. Comparamos {measure}, no equivalencia nutricional.</p>
     <div className="grid gap-3 md:grid-cols-3">
       <Offer offer={reference} label={`Menor costo por ${unitLabel} de ${referenceLabel}`} />

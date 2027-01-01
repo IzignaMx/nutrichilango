@@ -9,7 +9,8 @@ import { useProfecoPublication } from '@/data/profeco-publication';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
-  const audit = useProfecoPublication()?.status;
+  const { publication, notice } = useProfecoPublication();
+  const audit = publication?.status;
 
   return (
     <footer className="bg-gradient-to-r from-brand-primary to-brand-primary-light text-primary-foreground mt-8 md:mt-16" role="contentinfo">
@@ -141,11 +142,14 @@ const Footer: React.FC = () => {
           <div className="text-sm text-primary-foreground/70">
             <p>© {currentYear} NutriChilango. Todos los derechos reservados.</p>
             <p className="mt-1">
-              Última verificación de precios publicada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
+              Última auditoría de fuente publicada (Profeco): {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
             <p className="mt-1">
-              Última consulta automática verificada: {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
+              Última consulta automática verificada (Profeco): {audit ? formatPriceObservationDate(audit.checkedAt) : 'no disponible'}
             </p>
+            {notice && <p className="mt-1 font-semibold text-primary-foreground" role="status">
+              {notice} <a className="underline" href="https://github.com/IzignaMx/nutrichilango/actions/workflows/profeco-archive-audit.yml">Consultar auditorías de Profeco</a>.
+            </p>}
             {audit && <p className="mt-1">
               Cobertura de Profeco: {formatPriceObservationDate(`${audit.coverageEnd}T12:00:00Z`)} (fecha de cobertura de la fuente, no vigencia de precios).
             </p>}

@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import ts from 'typescript';
+import { fetchEvidence } from './lib/commercial-fetch.mjs';
+import { extractCandidates } from './lib/commercial-jsonld.mjs';
+const args=process.argv.slice(2);
+if(args.length!==1 || !args[0].startsWith('--offer=')) throw new Error('Usage: node scripts/collect-commercial-evidence.mjs --offer=<id>');
+const source=fs.readFileSync(new URL('../src/data/prices/economicOffers.ts',import.meta.url),'utf8');
+const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+const {economicOffers}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+const offer=economicOffers.find(item=>item.id===args[0].slice(8));
+if(!offer) throw new Error('Unknown offer');
+const {html,...result}=await fetchEvidence(offer.url);
+const candidates=html?extractCandidates(html):[];
+console.log(JSON.stringify({offerId:offer.id,...result,reviewStatus:'manual-review-required',candidates},null,2));

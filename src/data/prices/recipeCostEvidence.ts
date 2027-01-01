@@ -24,7 +24,7 @@ const date = '2026-11-28';
 export const recipeIngredientMatches: readonly IngredientMatch[] = [
   { recipeId: 'homemade-tofu-1', name: 'Frijol de soya seco', amount: 200, unit: 'g', offers: [
     { id: 'clickabasto-soya-1kg', name: 'Frijol de soya Click Abasto', priceMXN: 43.2, amount: 1000, unit: 'g', source: 'Click Abasto', url: 'https://clickabasto.com/products/frijol-soya-por-1-kg', consultedOn: date, availability: 'listed' },
-    { id: 'consuma-soya-1kg', name: 'Frijol de soya Ser Orgánico', priceMXN: 81, amount: 1000, unit: 'g', source: 'ConSuma Conciencia', url: 'https://consumaconciencia.com/producto/frijol-soya-500gr-agroecologico-granel-copia/', consultedOn: date, availability: 'listed' },
+    { id: 'consuma-soya-1kg', name: 'Frijol de soya Ser Orgánico', priceMXN: 81, amount: 1000, unit: 'g', source: 'ConSuma Conciencia', url: 'https://consumaconciencia.com/producto/frijol-soya-500gr-agroecologico-granel-copia/', consultedOn: date, availability: 'unknown' },
   ] },
   { recipeId: 'homemade-tofu-1', name: 'Agua', amount: 1500, unit: 'ml', offers: [
     { id: 'walmart-epura-5l', name: 'Agua purificada Epura', priceMXN: 23, amount: 5000, unit: 'ml', source: 'Walmart en línea', url: 'https://www.walmart.com.mx/ip/Agua-Epura-5-l/00750108680113', consultedOn: date, availability: 'listed' },

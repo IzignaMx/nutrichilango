@@ -34,3 +34,7 @@ Se contrastaron los seis archivos de comercios de la revisión `ff6cbf23a798c0c7
 Ejemplo de fila válida como observación **histórica**, no como actualización de un SKU existente: lenteja San Lázaro, bolsa de 500 g, 26.40 MXN, La Comer El Olivar, Álvaro Obregón, 30 de octubre de 2026. No se atribuye a otro comercio, a lentejas rojas/verdes ni a un costo de receta.
 
 Resultado del piloto: cero vinculaciones autorizadas para publicación. Se conservan íntegros los precios, fechas y estimaciones existentes. Cualquier incorporación futura requiere correspondencia explícita de producto, marca, variante, presentación, canal, comercio y sucursal, así como la fecha real de la observación y reglas de antigüedad. Si se desea ampliar los comercios o incluir nuevas observaciones históricas, eso es un cambio de catálogo distinto de actualizar un precio existente; no se realiza como parte de esta comprobación.
+
+## Elegibilidad de comparaciones vigentes
+
+La ventana provisional es de 14 días (dos ciclos semanales de revisión). Ambos lados requieren disponibilidad registrada, evidencia explícita de observación admitida, URL HTTPS, SKU, comercio, canal, moneda MXN, precio y presentación coincidentes, y denominadores compatibles. No se recuperan variantes inválidas cuando no hay resultados. Las recetas estimadas y referencias históricas se conservan como datos, no como cotizaciones vigentes. El actualizador manual conserva la procedencia de observaciones admitidas; no se autoriza ninguna fuente por inferencia. La ventana no garantiza disponibilidad en tiempo real.

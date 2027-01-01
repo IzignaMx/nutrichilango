@@ -53,6 +53,8 @@ function mergePriceIntoStores(updates, locateTarget) {
     variant.price = update.price;
     variant.pricePerUnit = toUnitPrice(update.price, variant.unit);
     variant.lastUpdated = update.scrapedAt;
+    variant.url = update.source.productUrl;
+    variant.priceEvidence = { observedAt: update.scrapedAt, observedUnit: update.observedUnit, currency: update.currency, price: update.price, ...update.source };
     if (product.traditional?.price > 0 && product.plantBased) {
       const traditional = product.traditional.price;
       const plantBased = product.plantBased.price;

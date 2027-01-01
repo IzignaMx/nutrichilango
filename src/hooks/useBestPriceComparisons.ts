@@ -1,12 +1,16 @@
 import { documentedPromotions } from '@/data/promotionEvidence';
-import { compareSameBasis } from '@/data/price-normalization.mjs';
+import { compareSameBasis, parsePackage } from '@/data/price-normalization.mjs';
+import { useRefreshAt } from './useRefreshAt';
+import { isVerifiedComparison, MAX_PRICE_AGE_DAYS } from '@/data/verified-price';
 import { useMemo } from 'react';
 import { Store, Product, OptimizedComparison } from '@/data/types';
 import { ANIMAL_BASED_KEYWORDS, PLANT_BASED_KEYWORDS, INVALID_COMPARISON_PAIRS } from '@/data/constants';
 
-export const useBestPriceComparisons = (stores: Store[], comparisonFilter: string = 'all') => {
-  return useMemo(() => {
-    
+export const useBestPriceComparisons = (stores: Store[], comparisonFilter: string = 'all', mode: 'verified' | 'historical' = 'verified') => {
+  const now = Date.now();
+  const { comparisons, nextExpiry } = useMemo(() => {
+    let nextExpiry = Infinity;
+
     // Filtrar por tipo de comparación si se especifica
     let filteredStores = stores;
     if (comparisonFilter !== 'all') {
@@ -23,7 +27,7 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
     
     filteredStores.forEach(store => {
       store.products.forEach(product => {
-        const key = `${product.category}-${product.comparisonType}-${product.traditional.name}-${product.plantBased.name}`;
+        const key = JSON.stringify([product.category, product.comparisonType, product.traditional.name, product.plantBased.name, parsePackage(product.plantBased.unit)?.basis]);
         if (!productGroups[key]) {
           productGroups[key] = [];
         }
@@ -98,20 +102,25 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
     Object.values(productGroups).forEach(productVariants => {
       if (productVariants.length === 0) return;
 
-      // Aplicar filtros de validación menos estrictos
-      const validVariants = productVariants.filter(variant => 
-        isValidComparison(variant)
-      );
+      const validVariants = productVariants.filter(variant => {
+        if (!isValidComparison(variant)) return false;
+        const verified = isVerifiedComparison(variant, now);
+        if (verified) {
+          const oldest = Math.min(Date.parse(variant.traditional.lastUpdated!), Date.parse(variant.plantBased.lastUpdated!));
+          // El límite de vigencia es inclusivo en ambos lados del par.
+          nextExpiry = Math.min(nextExpiry, oldest + MAX_PRICE_AGE_DAYS * 86400000 + 1);
+        }
+        return verified === (mode === 'verified');
+      });
 
       if (validVariants.length === 0) {
-        // Si no hay variantes válidas, usar todas para evitar página en blanco
-        validVariants.push(...productVariants);
+        return;
       }
 
       // Seleccionar el mejor producto del grupo
       let bestVariant = validVariants[0];
 
-      validVariants.forEach(variant => {
+      if (mode === 'verified') validVariants.forEach(variant => {
         // Priorizar siempre el menor precio en plant-based
         const plantPrice = compareSameBasis(variant.plantBased, bestVariant.plantBased);
         const traditionalPrice = compareSameBasis(variant.traditional, bestVariant.traditional);
@@ -125,11 +134,11 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
         }
       });
 
-      const comparisonKey = `${bestVariant.category}-${bestVariant.comparisonType}-${bestVariant.traditional.name}-${bestVariant.plantBased.name}`;
+      const comparisonKey = JSON.stringify([bestVariant.category, bestVariant.comparisonType, bestVariant.traditional.name, bestVariant.plantBased.name, parsePackage(bestVariant.plantBased.unit)?.basis]);
       
       if (!processedProducts.has(comparisonKey)) {
         const optimizedProduct: OptimizedComparison = {
-          id: `optimized-${JSON.stringify([bestVariant.category, bestVariant.comparisonType, bestVariant.traditional.name, bestVariant.plantBased.name])}`,
+          id: `optimized-${JSON.stringify([bestVariant.category, bestVariant.comparisonType, bestVariant.traditional.name, bestVariant.plantBased.name, parsePackage(bestVariant.plantBased.unit)?.basis])}`,
           category: bestVariant.category,
           traditional: bestVariant.traditional,
           plantBased: bestVariant.plantBased,
@@ -150,8 +159,10 @@ export const useBestPriceComparisons = (stores: Store[], comparisonFilter: strin
       }
     });
     
-    return optimizedComparisons;
-  }, [stores, comparisonFilter]);
+    return { comparisons: optimizedComparisons, nextExpiry };
+  }, [stores, comparisonFilter, mode, now]);
+  useRefreshAt(nextExpiry);
+  return comparisons;
 };
 
 

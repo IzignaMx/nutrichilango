@@ -36,7 +36,19 @@ export interface NutritionInfo {
   fiber?: number;
 }
 
+export interface PriceEvidence {
+  observedAt: string;
+  observedUnit: string;
+  currency: 'MXN';
+  price: number;
+  productUrl: string;
+  sku: string;
+  merchant: string;
+  channel: string;
+}
+
 export interface ProductVariant {
+  priceEvidence?: PriceEvidence;
   name: string;
   brand: string;
   price: number;

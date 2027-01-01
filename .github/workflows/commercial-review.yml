@@ -1,0 +1,36 @@
+name: Auditoría comercial
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 14 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: commercial-review
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/lib/price-commercial-fetch.node.mjs
+      - name: Report reviewed commercial coverage
+        run: |
+          mkdir -p reports
+          if test -f data/updates/commercial-observations.json; then
+            node scripts/review-commercial-offers.mjs data/updates/commercial-observations.json > reports/commercial-coverage.json
+          else
+            node scripts/review-commercial-offers.mjs > reports/commercial-coverage.json
+          fi
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("reports/commercial-coverage.json")); console.log("Total:",r.total,"Counts:",r.counts); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Cobertura comercial\n\n"+JSON.stringify(r.counts)+"\n\nNo se consultaron comercios ni se publicaron precios.\n");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commercial-coverage
+          path: reports/commercial-coverage.json
+          retention-days: 14
